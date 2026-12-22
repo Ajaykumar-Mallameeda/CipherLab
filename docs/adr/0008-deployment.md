@@ -1,0 +1,5 @@
+# ADR 0008 — Deployment
+
+Accepted: Portable containers and PostgreSQL, private backend, HTTPS ingress, independent staging and production. Compose for local development; managed runtime or VM/container platform for deployment based on budget and ownership. Separate migration job and backup before release. No external deployment in P0.
+
+Container hosting such as Cloud Run with Cloud SQL reduces host maintenance and supports immutable revisions, but introduces managed service cost, private service networking and IAM configuration. A single VM with Compose is simpler for a small team and can be cheaper at steady low traffic, while the owner must maintain TLS, uptime, security patches and database backup/restore. A dedicated managed PostgreSQL instance can be paired with either option. References: [Cloud Run container deployment](https://docs.cloud.google.com/run/docs/deploying), [Cloud SQL connection](https://docs.cloud.google.com/sql/docs/postgres/connect-run), [Compose production guidance](https://docs.docker.com/compose/how-tos/production/).

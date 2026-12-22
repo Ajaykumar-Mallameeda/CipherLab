@@ -1,0 +1,22 @@
+{
+  "name": "cipherlab",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @cipherlab/web",
+    "build": "npm run build -w @cipherlab/web",
+    "lint": "npm run lint -w @cipherlab/web",
+    "typecheck": "npm run typecheck -w @cipherlab/web",
+    "test": "npm run test -w @cipherlab/web",
+    "e2e": "npm run e2e -w @cipherlab/web",
+    "contracts": "npm run contracts -w @cipherlab/web",
+    "setup": "npm ci && uv sync --project apps/api --locked",
+    "migrate": "docker compose run --rm migrate",
+    "seed": "docker compose exec api python -m app.seed",
+    "reset-development-database": "node scripts/reset-development-database.mjs",
+    "format": "prettier --write \"apps/web/**/*.{ts,tsx,mjs,css,json}\" \"packages/**/*.{ts,css}\" \"tests/e2e/**/*.ts\" package.json",
+    "format:check": "prettier --check \"apps/web/**/*.{ts,tsx,mjs,css,json}\" \"packages/**/*.{ts,css}\" \"tests/e2e/**/*.ts\" package.json"
+  }
+}

@@ -1,0 +1,7 @@
+# Hardware integration contract
+
+Virtual adapter returns deterministic calculation results and ordered lifecycle events. Physical adapter advertises no capabilities and returns failure with an explicit unavailable message. No real device is connected or simulated as operational.
+
+Future adapter contract requires capabilities, validation, execution, normalized results, cancellation and timeout. Small synchronous virtual calculations can check cancellation before starting. Longer operations require cooperative cancellation, deadline and exclusive device ownership. Lifecycle: created → validated → running → completed or failed; queued, cancelled and timed_out are reserved for asynchronous implementations. Failures may also occur at validation. Event sequence belongs to execution, not rendering.
+
+Obtain device models, operating system/driver support, interface and protocol, command schema, input bounds, calibration, units, response format, latency, error codes, firmware version, authentication, safety constraints, concurrent operator behavior and authorized access environment. Evaluate WebUSB/WebSerial (local browser permissions), local companion/gateway (authenticated outbound connection), or network-connected laboratory service (private network and identity). A hosted API cannot directly access USB devices on a student's workstation. Select only after specifications and physical access are approved.
