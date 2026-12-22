@@ -55,13 +55,25 @@ def seed(db: Session):
                 category_id=category.id,
                 slug="rsa",
                 name="RSA",
-                description="Textbook RSA key generation and message exchange. Sixteen source scenes await migration.",
+                description="Textbook RSA key generation and message exchange. Two orientation scenes are available; fourteen source scenes await migration.",
                 availability="metadata",
                 scene_count=16,
             )
             db.add(module)
             db.flush()
             db.add(Lesson(module_id=module.id, slug="orientation", title="RSA orientation"))
+    module = db.scalar(select(Module).where(Module.slug == "rsa"))
+    if module is not None:
+        if (
+            module.description
+            == "Textbook RSA key generation and message exchange. Sixteen source scenes await migration."
+        ):
+            module.description = "Textbook RSA key generation and message exchange. Two orientation scenes are available; fourteen source scenes await migration."
+        for slug, title in [("start", "Two keys, two roles"), ("actors", "Meet Alice and Bob")]:
+            if not db.scalar(
+                select(Lesson).where(Lesson.module_id == module.id, Lesson.slug == slug)
+            ):
+                db.add(Lesson(module_id=module.id, slug=slug, title=title))
     db.commit()
 
 

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import type { Category, Module, Lesson, Progress } from "@/lib/types";
+import { Orientation } from "./orientation";
 export function Curriculum({ domain }: { domain: string }) {
   const [data, setData] = useState<{
     categories: Category[];
@@ -49,7 +50,12 @@ function ModuleCard({ module, domain }: { module: Module; domain: string }) {
     <article>
       <h3 className="font-bold text-xl">{module.name}</h3>
       <p>{module.description}</p>
-      <p>{module.scene_count} source scenes · Metadata available</p>
+      <p>
+        {module.scene_count} source scenes
+        {module.slug === "rsa"
+          ? " · Two interactive orientation scenes"
+          : " · Curriculum planned"}
+      </p>
       {error && <p role="alert">{error}</p>}
       {lessons?.map((lesson) => (
         <Link
@@ -76,6 +82,10 @@ export function LessonView({
   const [progress, setProgress] = useState<Progress>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sceneData, setSceneData] = useState<{
+    lessons: Lesson[];
+    records: Progress[];
+  }>();
   useEffect(() => {
     Promise.all([
       api<Module[]>(`/modules?domain=${encodeURIComponent(domain)}`),
@@ -87,10 +97,24 @@ export function LessonView({
         if (!found || !modules.some((m) => m.slug === module))
           throw new Error("Lesson not found");
         setData(found);
+        setSceneData({ lessons, records });
         setProgress(records.find((p) => p.lesson_id === found.id));
       })
       .catch((e) => setError(e.message));
   }, [domain, module, lesson]);
+  if (
+    sceneData &&
+    module === "rsa" &&
+    ["orientation", "start", "actors"].includes(lesson)
+  )
+    return (
+      <Orientation
+        lessons={sceneData.lessons}
+        records={sceneData.records}
+        initial={lesson}
+        domain={domain}
+      />
+    );
   async function save() {
     if (!data) return;
     setBusy(true);

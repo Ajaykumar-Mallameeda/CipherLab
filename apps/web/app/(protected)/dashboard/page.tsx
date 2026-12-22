@@ -12,18 +12,25 @@ export default function Dashboard() {
       .catch((e) => setError(e.message));
   }, []);
   return (
-    <main>
+    <main className="domain-home">
       <h1>Choose your workspace</h1>
-      <p>Explore cybersecurity domains.</p>
+      <p className="domain-intro">
+        Learn the foundations of cybersecurity, explore guided learning paths
+        and practice with virtual experiments. Choose a domain to open its
+        dedicated workspace.
+      </p>
       {error && (
         <p role="alert" className="error">
           {error}
         </p>
       )}
       {!domains && !error && <p role="status">Loading domains…</p>}
-      <div className="grid">
+      <div className="domain-grid">
         {domains?.map((domain) => (
-          <article className="panel stack" key={domain.id}>
+          <article
+            className={`panel domain-card ${domain.availability}`}
+            key={domain.id}
+          >
             <h2>{domain.name}</h2>
             <p>{domain.description}</p>
             {domain.availability === "available" ? (

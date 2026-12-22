@@ -1,10 +1,10 @@
 # CipherLab
 
-P0 full-stack engineering foundation. The approved Wise HTML remains at the repository root. Interactive curriculum migration follows in a later phase.
+CipherLab P1 extends the verified P0 full-stack foundation with the Wise-inspired product shell, domain selection, computed RSA preview and two browser-interactive orientation scenes. The approved Wise HTML remains at the repository root. Full RSA and experiment migration remains P2.
 
 ## Quick start (Windows or Linux)
 
-Install Node 24, npm, Python 3.11 or 3.12, uv, and Docker Desktop or Docker Engine with Compose. Start Docker. Copy `.env.example` to `.env` (`Copy-Item .env.example .env` on PowerShell, `cp .env.example .env` on Linux). This enables the local development account. Run `docker compose up --build` and open http://localhost:3000. The migration service upgrades the schema and seeds the catalog before API startup. Sign in using the development button, open Cryptography, select RSA orientation, mark metadata reviewed and reload to check persistence.
+Install Node 24, npm, Python 3.11 or 3.12, uv, and Docker Desktop or Docker Engine with Compose. Start Docker. Copy `.env.example` to `.env` (`Copy-Item .env.example .env` on PowerShell, `cp .env.example .env` on Linux). This enables the local development account. Run `docker compose up --build` and open http://localhost:3000. The migration service upgrades the schema and seeds the catalog before API startup. Sign in using the development button, open Cryptography, try a new plaintext, open Learning Paths and RSA orientation, inspect Alice and Bob, complete the orientation review, and reload to check persistence.
 
 If port 3000 is occupied, set `WEB_PORT=3200` and `PUBLIC_ORIGIN=http://localhost:3200` in `.env`; set `PLAYWRIGHT_BASE_URL` to the same origin for browser tests. For native development, choose an unused API port and configure `API_INTERNAL_URL` accordingly before starting Next.
 

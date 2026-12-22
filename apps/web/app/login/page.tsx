@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorMessage } from "@/components/ui";
+import { ThemeButton } from "@/components/theme-button";
 export default function Login() {
   const router = useRouter();
   const [options, setOptions] = useState<{
@@ -35,8 +36,17 @@ export default function Login() {
         <Link className="brand" href="/">
           CipherLab
         </Link>
+        <ThemeButton />
       </header>
-      <main className="login">
+      <main className="entry-shell">
+        <section>
+          <h1>Learn cybersecurity by doing.</h1>
+          <p>
+            Discover the mathematics behind encryption and practice in
+            interactive virtual laboratories. Your learning progress stays with
+            your account.
+          </p>
+        </section>
         <section className="panel stack">
           <h1>Welcome to CipherLab</h1>
           <p>Sign in to access your learning workspaces.</p>
@@ -46,6 +56,9 @@ export default function Login() {
             <a className="button primary" href="/api/v1/auth/google">
               Continue with Google
             </a>
+          )}
+          {options && !options.google && (
+            <p>Google sign-in integration pending.</p>
           )}
           {options?.development && (
             <>

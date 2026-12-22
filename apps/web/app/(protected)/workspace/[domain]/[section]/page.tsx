@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { LabFoundation } from "@/components/lab-foundation";
 const sections: Record<string, string> = {
   studio: "Experiment Studio",
   playground: "Security Playground",
@@ -17,9 +18,7 @@ export default async function Section({
   return (
     <main>
       <h1>{sections[section]}</h1>
-      <section className="panel">
-        <p>This workspace section is planned for curriculum migration.</p>
-      </section>
+      <LabFoundation section={section} />
     </main>
   );
 }
