@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-22T03:56:10.527Z",
+        "reason": "Owner-approved Wise Unified prototype embeds Inter; P0 explicitly requires preserving its typography and visual identity."
+      }
+    ]
+  }
+}
