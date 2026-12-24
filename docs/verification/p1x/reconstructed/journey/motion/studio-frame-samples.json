@@ -1,0 +1,2554 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "states": {
+    "original-no-preference": {
+      "frames": [
+        {
+          "time": 476,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9455286067286504
+            },
+            {
+              "property": "background-color",
+              "progress": 0.9065988950977902
+            }
+          ]
+        },
+        {
+          "time": 484.3,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.959233073602023
+            },
+            {
+              "property": "background-color",
+              "progress": 0.928121067183861
+            }
+          ]
+        },
+        {
+          "time": 492.6,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9701630576225951
+            },
+            {
+              "property": "background-color",
+              "progress": 0.9453126604501133
+            }
+          ]
+        },
+        {
+          "time": 500.9,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9788188016000237
+            },
+            {
+              "property": "background-color",
+              "progress": 0.9590605067942426
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0
+            }
+          ]
+        },
+        {
+          "time": 509.4,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9857293243264985
+            },
+            {
+              "property": "background-color",
+              "progress": 0.9702601462414024
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0
+            }
+          ]
+        },
+        {
+          "time": 517.6,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9908245193164105
+            },
+            {
+              "property": "background-color",
+              "progress": 0.9788031182773301
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0.012709230796935388
+            }
+          ]
+        },
+        {
+          "time": 526,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9946895570280437
+            },
+            {
+              "property": "background-color",
+              "progress": 0.985646096072628
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0.025632307720012425
+            }
+          ]
+        },
+        {
+          "time": 534.3,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9973573935284944
+            },
+            {
+              "property": "background-color",
+              "progress": 0.9908153807035465
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0.03840153848924315
+            }
+          ]
+        },
+        {
+          "time": 542.7,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9990547386905247
+            },
+            {
+              "property": "background-color",
+              "progress": 0.994682978770718
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0.05132461541232002
+            }
+          ]
+        },
+        {
+          "time": 550.9,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9998676412856622
+            },
+            {
+              "property": "background-color",
+              "progress": 0.9973269696634769
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0.06394000002770461
+            }
+          ]
+        },
+        {
+          "time": 559.3,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9990373846634911
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0.07686307695078165
+            }
+          ]
+        },
+        {
+          "time": 567.6,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0.9998667423563159
+            },
+            {
+              "property": "packet-cross",
+              "progress": 0.08963230772001238
+            }
+          ]
+        },
+        {
+          "time": 576,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.10255538464308925
+            }
+          ]
+        },
+        {
+          "time": 584.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.11532461541232014
+            }
+          ]
+        },
+        {
+          "time": 592.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.128247692335397
+            }
+          ]
+        },
+        {
+          "time": 600.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.1408630769507816
+            }
+          ]
+        },
+        {
+          "time": 609.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.15378615387385847
+            }
+          ]
+        },
+        {
+          "time": 617.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.16655538464308936
+            }
+          ]
+        },
+        {
+          "time": 626,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.17947846156616623
+            }
+          ]
+        },
+        {
+          "time": 634.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.19224769233539696
+            }
+          ]
+        },
+        {
+          "time": 642.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.20501692310462769
+            }
+          ]
+        },
+        {
+          "time": 650.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.21778615387385858
+            }
+          ]
+        },
+        {
+          "time": 659.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.23070923079693545
+            }
+          ]
+        },
+        {
+          "time": 667.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.24347846156616618
+            }
+          ]
+        },
+        {
+          "time": 676,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.25640153848924324
+            }
+          ]
+        },
+        {
+          "time": 684.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.26917076925847394
+            }
+          ]
+        },
+        {
+          "time": 692.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.2820938461815508
+            }
+          ]
+        },
+        {
+          "time": 700.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.2947092307969354
+            }
+          ]
+        },
+        {
+          "time": 709.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.30763230772001243
+            }
+          ]
+        },
+        {
+          "time": 717.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.3204015384892432
+            }
+          ]
+        },
+        {
+          "time": 726,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.33332461541232006
+            }
+          ]
+        },
+        {
+          "time": 734.2,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.34594000002770464
+            }
+          ]
+        },
+        {
+          "time": 742.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.3588630769507817
+            }
+          ]
+        },
+        {
+          "time": 750.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.3716323077200124
+            }
+          ]
+        },
+        {
+          "time": 759.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.38455538464308925
+            }
+          ]
+        },
+        {
+          "time": 767.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.39732461541232
+            }
+          ]
+        },
+        {
+          "time": 775.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.41009384618155087
+            }
+          ]
+        },
+        {
+          "time": 784.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.42301692310462774
+            }
+          ]
+        },
+        {
+          "time": 792.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.4359400000277046
+            }
+          ]
+        },
+        {
+          "time": 800.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.4485553846430892
+            }
+          ]
+        },
+        {
+          "time": 809.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.46147846156616623
+            }
+          ]
+        },
+        {
+          "time": 817.8,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.4745553846430893
+            }
+          ]
+        },
+        {
+          "time": 826,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.48717076925847386
+            }
+          ]
+        },
+        {
+          "time": 834.5,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.500247692335397
+            }
+          ]
+        },
+        {
+          "time": 842.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.5128630769507816
+            }
+          ]
+        },
+        {
+          "time": 850.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.5254784615661662
+            }
+          ]
+        },
+        {
+          "time": 859.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.5384015384892431
+            }
+          ]
+        },
+        {
+          "time": 867.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.551170769258474
+            }
+          ]
+        },
+        {
+          "time": 876,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.5640938461815508
+            }
+          ]
+        },
+        {
+          "time": 884.4,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.5770169231046277
+            }
+          ]
+        },
+        {
+          "time": 892.8,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.5899400000277047
+            }
+          ]
+        },
+        {
+          "time": 901.1,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.6027092307969355
+            }
+          ]
+        },
+        {
+          "time": 909.2,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.6151707692584739
+            }
+          ]
+        },
+        {
+          "time": 917.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.6280938461815507
+            }
+          ]
+        },
+        {
+          "time": 925.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.6408630769507815
+            }
+          ]
+        },
+        {
+          "time": 934.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.6537861538738585
+            }
+          ]
+        },
+        {
+          "time": 942.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.6665553846430893
+            }
+          ]
+        },
+        {
+          "time": 950.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.67932461541232
+            }
+          ]
+        },
+        {
+          "time": 959.2,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.6920938461815509
+            }
+          ]
+        },
+        {
+          "time": 967.5,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.7048630769507817
+            }
+          ]
+        },
+        {
+          "time": 975.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.7177861538738585
+            }
+          ]
+        },
+        {
+          "time": 984.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.7307092307969354
+            }
+          ]
+        },
+        {
+          "time": 992.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.7434784615661663
+            }
+          ]
+        },
+        {
+          "time": 1001,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.756401538489243
+            }
+          ]
+        },
+        {
+          "time": 1009.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.769170769258474
+            }
+          ]
+        },
+        {
+          "time": 1017.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.7820938461815509
+            }
+          ]
+        },
+        {
+          "time": 1026.1,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.7950169231046278
+            }
+          ]
+        },
+        {
+          "time": 1034.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.8076323077200124
+            }
+          ]
+        },
+        {
+          "time": 1042.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.8204015384892431
+            }
+          ]
+        },
+        {
+          "time": 1051,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.83332461541232
+            }
+          ]
+        },
+        {
+          "time": 1059.4,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.8462476923353969
+            }
+          ]
+        },
+        {
+          "time": 1067.8,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.859170769258474
+            }
+          ]
+        },
+        {
+          "time": 1076.1,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.8719400000277048
+            }
+          ]
+        },
+        {
+          "time": 1084.4,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.8847092307969355
+            }
+          ]
+        },
+        {
+          "time": 1092.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.8974784615661662
+            }
+          ]
+        },
+        {
+          "time": 1100.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9100938461815508
+            }
+          ]
+        },
+        {
+          "time": 1109.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9230169231046277
+            }
+          ]
+        },
+        {
+          "time": 1117.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9357861538738584
+            }
+          ]
+        },
+        {
+          "time": 1125.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9485553846430891
+            }
+          ]
+        },
+        {
+          "time": 1134.2,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9613246154123202
+            }
+          ]
+        },
+        {
+          "time": 1142.5,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9740938461815509
+            }
+          ]
+        },
+        {
+          "time": 1150.8,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9868630769507817
+            }
+          ]
+        },
+        {
+          "time": 1159.2,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 0.9997861538738585
+            }
+          ]
+        },
+        {
+          "time": 1167.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1175.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1184.2,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1192.6,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1200.9,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1209.4,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1217.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1226,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1234.3,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1242.8,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1251,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1259.5,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1267.7,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1276,
+          "animations": [
+            {
+              "property": "packet-cross",
+              "progress": 1
+            }
+          ]
+        }
+      ],
+      "reducedMotion": "no-preference"
+    },
+    "current-no-preference": {
+      "frames": [
+        {
+          "time": 275.2,
+          "animations": []
+        },
+        {
+          "time": 283.6,
+          "animations": []
+        },
+        {
+          "time": 291.9,
+          "animations": []
+        },
+        {
+          "time": 300.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0
+            }
+          ]
+        },
+        {
+          "time": 308.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.012932307676340501
+            }
+          ]
+        },
+        {
+          "time": 316.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.025701538445571315
+            }
+          ]
+        },
+        {
+          "time": 325.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.038470769214802046
+            }
+          ]
+        },
+        {
+          "time": 333.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.051393846137879
+            }
+          ]
+        },
+        {
+          "time": 342.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.06447076921480209
+            }
+          ]
+        },
+        {
+          "time": 350.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.07708615383018667
+            }
+          ]
+        },
+        {
+          "time": 358.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.0898553845994174
+            }
+          ]
+        },
+        {
+          "time": 367,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.10277846152249435
+            }
+          ]
+        },
+        {
+          "time": 375.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.11554769229172517
+            }
+          ]
+        },
+        {
+          "time": 383.8,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.12862461536864817
+            }
+          ]
+        },
+        {
+          "time": 391.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.14108615383018672
+            }
+          ]
+        },
+        {
+          "time": 400.4,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.15416307690710973
+            }
+          ]
+        },
+        {
+          "time": 408.5,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.16662461536864817
+            }
+          ]
+        },
+        {
+          "time": 417.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.1798553845994175
+            }
+          ]
+        },
+        {
+          "time": 425.4,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.19262461536864822
+            }
+          ]
+        },
+        {
+          "time": 433.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.2052399999840328
+            }
+          ]
+        },
+        {
+          "time": 442,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.21816307690710976
+            }
+          ]
+        },
+        {
+          "time": 450.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.2309323076763405
+            }
+          ]
+        },
+        {
+          "time": 458.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.2437015384455713
+            }
+          ]
+        },
+        {
+          "time": 467,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.2566246153686482
+            }
+          ]
+        },
+        {
+          "time": 475.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.269393846137879
+            }
+          ]
+        },
+        {
+          "time": 483.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.2823169230609559
+            }
+          ]
+        },
+        {
+          "time": 491.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.29493230767634054
+            }
+          ]
+        },
+        {
+          "time": 500.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.3078553845994174
+            }
+          ]
+        },
+        {
+          "time": 508.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.3206246153686483
+            }
+          ]
+        },
+        {
+          "time": 517,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.33354769229172515
+            }
+          ]
+        },
+        {
+          "time": 525.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.34616307690710973
+            }
+          ]
+        },
+        {
+          "time": 533.5,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.3589323076763405
+            }
+          ]
+        },
+        {
+          "time": 541.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.3718553845994175
+            }
+          ]
+        },
+        {
+          "time": 550.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.3846246153686482
+            }
+          ]
+        },
+        {
+          "time": 558.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.3975476922917251
+            }
+          ]
+        },
+        {
+          "time": 566.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.41031692306095585
+            }
+          ]
+        },
+        {
+          "time": 575.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.4230861538301867
+            }
+          ]
+        },
+        {
+          "time": 583.5,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.4358553845994175
+            }
+          ]
+        },
+        {
+          "time": 592,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.44893230767634046
+            }
+          ]
+        },
+        {
+          "time": 600.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.46154769229172504
+            }
+          ]
+        },
+        {
+          "time": 608.5,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.47431692306095596
+            }
+          ]
+        },
+        {
+          "time": 616.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.48723999998403283
+            }
+          ]
+        },
+        {
+          "time": 625.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.4998553845994174
+            }
+          ]
+        },
+        {
+          "time": 633.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.5129323076763406
+            }
+          ]
+        },
+        {
+          "time": 641.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.5257015384455713
+            }
+          ]
+        },
+        {
+          "time": 650.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.5386246153686481
+            }
+          ]
+        },
+        {
+          "time": 658.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.5515476922917251
+            }
+          ]
+        },
+        {
+          "time": 666.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.5641630769071098
+            }
+          ]
+        },
+        {
+          "time": 675.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.5770861538301867
+            }
+          ]
+        },
+        {
+          "time": 683.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.5898553845994174
+            }
+          ]
+        },
+        {
+          "time": 692,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.6027784615224943
+            }
+          ]
+        },
+        {
+          "time": 700.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.6155476922917251
+            }
+          ]
+        },
+        {
+          "time": 708.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.6283169230609559
+            }
+          ]
+        },
+        {
+          "time": 717.4,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.6418553845994175
+            }
+          ]
+        },
+        {
+          "time": 725.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.6540092307532634
+            }
+          ]
+        },
+        {
+          "time": 733.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.6667784615224944
+            }
+          ]
+        },
+        {
+          "time": 742,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.6797015384455712
+            }
+          ]
+        },
+        {
+          "time": 750.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.692470769214802
+            }
+          ]
+        },
+        {
+          "time": 758.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7052399999840329
+            }
+          ]
+        },
+        {
+          "time": 766.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7180092307532636
+            }
+          ]
+        },
+        {
+          "time": 775.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7307784615224944
+            }
+          ]
+        },
+        {
+          "time": 783.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7437015384455712
+            }
+          ]
+        },
+        {
+          "time": 791.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7564707692148022
+            }
+          ]
+        },
+        {
+          "time": 800.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7692399999840328
+            }
+          ]
+        },
+        {
+          "time": 808.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7821630769071097
+            }
+          ]
+        },
+        {
+          "time": 816.8,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.7947784615224943
+            }
+          ]
+        },
+        {
+          "time": 825.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8077015384455714
+            }
+          ]
+        },
+        {
+          "time": 833.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8206246153686482
+            }
+          ]
+        },
+        {
+          "time": 841.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8330861538301867
+            }
+          ]
+        },
+        {
+          "time": 850.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8460092307532635
+            }
+          ]
+        },
+        {
+          "time": 858.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8590861538301867
+            }
+          ]
+        },
+        {
+          "time": 866.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8715476922917251
+            }
+          ]
+        },
+        {
+          "time": 875.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8847784615224943
+            }
+          ]
+        },
+        {
+          "time": 883.4,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.8972399999840327
+            }
+          ]
+        },
+        {
+          "time": 891.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.9100092307532637
+            }
+          ]
+        },
+        {
+          "time": 900.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.9229323076763405
+            }
+          ]
+        },
+        {
+          "time": 908.5,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.9358553845994174
+            }
+          ]
+        },
+        {
+          "time": 916.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.9487784615224945
+            }
+          ]
+        },
+        {
+          "time": 925.2,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.9615476922917251
+            }
+          ]
+        },
+        {
+          "time": 933.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.974470769214802
+            }
+          ]
+        },
+        {
+          "time": 941.8,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.9870861538301866
+            }
+          ]
+        },
+        {
+          "time": 950.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 0.9998553845994174
+            }
+          ]
+        },
+        {
+          "time": 958.6,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 966.9,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 975.3,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 983.5,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 991.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1000.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1008.4,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1016.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1025,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1033.4,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1041.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1050,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1058.4,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1066.7,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1075.1,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        },
+        {
+          "time": 1083.5,
+          "animations": [
+            {
+              "property": "_9OLs7q_packet-cross",
+              "progress": 1
+            }
+          ]
+        }
+      ],
+      "reducedMotion": "no-preference"
+    },
+    "original-reduce": {
+      "frames": [
+        {
+          "time": 329.2,
+          "animations": []
+        },
+        {
+          "time": 337.5,
+          "animations": []
+        },
+        {
+          "time": 345.9,
+          "animations": []
+        },
+        {
+          "time": 354.2,
+          "animations": []
+        },
+        {
+          "time": 362.5,
+          "animations": []
+        },
+        {
+          "time": 370.7,
+          "animations": []
+        },
+        {
+          "time": 379.1,
+          "animations": []
+        },
+        {
+          "time": 387.6,
+          "animations": []
+        },
+        {
+          "time": 395.8,
+          "animations": []
+        },
+        {
+          "time": 404.1,
+          "animations": []
+        },
+        {
+          "time": 412.4,
+          "animations": []
+        },
+        {
+          "time": 420.8,
+          "animations": []
+        },
+        {
+          "time": 429.1,
+          "animations": []
+        },
+        {
+          "time": 437.6,
+          "animations": []
+        },
+        {
+          "time": 445.8,
+          "animations": []
+        },
+        {
+          "time": 454.2,
+          "animations": []
+        },
+        {
+          "time": 462.4,
+          "animations": []
+        },
+        {
+          "time": 470.8,
+          "animations": []
+        },
+        {
+          "time": 479.2,
+          "animations": []
+        },
+        {
+          "time": 487.5,
+          "animations": []
+        },
+        {
+          "time": 495.9,
+          "animations": []
+        },
+        {
+          "time": 504.2,
+          "animations": []
+        },
+        {
+          "time": 512.6,
+          "animations": []
+        },
+        {
+          "time": 520.8,
+          "animations": []
+        },
+        {
+          "time": 529.3,
+          "animations": []
+        },
+        {
+          "time": 537.6,
+          "animations": []
+        },
+        {
+          "time": 545.8,
+          "animations": []
+        },
+        {
+          "time": 554.2,
+          "animations": []
+        },
+        {
+          "time": 562.6,
+          "animations": []
+        },
+        {
+          "time": 570.7,
+          "animations": []
+        },
+        {
+          "time": 579.1,
+          "animations": []
+        },
+        {
+          "time": 587.5,
+          "animations": []
+        },
+        {
+          "time": 595.8,
+          "animations": []
+        },
+        {
+          "time": 604.1,
+          "animations": []
+        },
+        {
+          "time": 787.5,
+          "animations": []
+        },
+        {
+          "time": 796,
+          "animations": []
+        },
+        {
+          "time": 804.2,
+          "animations": []
+        },
+        {
+          "time": 812.4,
+          "animations": []
+        },
+        {
+          "time": 820.8,
+          "animations": []
+        },
+        {
+          "time": 829.2,
+          "animations": []
+        },
+        {
+          "time": 837.5,
+          "animations": []
+        },
+        {
+          "time": 845.8,
+          "animations": []
+        },
+        {
+          "time": 854.1,
+          "animations": []
+        },
+        {
+          "time": 862.4,
+          "animations": []
+        },
+        {
+          "time": 870.7,
+          "animations": []
+        },
+        {
+          "time": 879,
+          "animations": []
+        },
+        {
+          "time": 887.3,
+          "animations": []
+        },
+        {
+          "time": 912.3,
+          "animations": []
+        },
+        {
+          "time": 920.8,
+          "animations": []
+        },
+        {
+          "time": 929,
+          "animations": []
+        },
+        {
+          "time": 937.3,
+          "animations": []
+        },
+        {
+          "time": 945.6,
+          "animations": []
+        },
+        {
+          "time": 954,
+          "animations": []
+        },
+        {
+          "time": 962.4,
+          "animations": []
+        },
+        {
+          "time": 970.7,
+          "animations": []
+        },
+        {
+          "time": 979.1,
+          "animations": []
+        },
+        {
+          "time": 987.4,
+          "animations": []
+        },
+        {
+          "time": 995.9,
+          "animations": []
+        },
+        {
+          "time": 1004.1,
+          "animations": []
+        },
+        {
+          "time": 1012.5,
+          "animations": []
+        },
+        {
+          "time": 1021,
+          "animations": []
+        },
+        {
+          "time": 1029.1,
+          "animations": []
+        },
+        {
+          "time": 1037.7,
+          "animations": []
+        },
+        {
+          "time": 1046,
+          "animations": []
+        },
+        {
+          "time": 1054.2,
+          "animations": []
+        },
+        {
+          "time": 1062.5,
+          "animations": []
+        },
+        {
+          "time": 1070.8,
+          "animations": []
+        },
+        {
+          "time": 1079.1,
+          "animations": []
+        },
+        {
+          "time": 1087.4,
+          "animations": []
+        },
+        {
+          "time": 1095.6,
+          "animations": []
+        },
+        {
+          "time": 1104,
+          "animations": []
+        },
+        {
+          "time": 1112.3,
+          "animations": []
+        },
+        {
+          "time": 1120.6,
+          "animations": []
+        },
+        {
+          "time": 1129.1,
+          "animations": []
+        },
+        {
+          "time": 1137.4,
+          "animations": []
+        }
+      ],
+      "reducedMotion": "reduce"
+    },
+    "current-reduce": {
+      "frames": [
+        {
+          "time": 235.4,
+          "animations": []
+        },
+        {
+          "time": 243.8,
+          "animations": []
+        },
+        {
+          "time": 252.1,
+          "animations": [
+            {
+              "property": "background-color",
+              "progress": 0
+            },
+            {
+              "property": "color",
+              "progress": 0
+            },
+            {
+              "property": "background-color",
+              "progress": 0
+            },
+            {
+              "property": "color",
+              "progress": 0
+            }
+          ]
+        },
+        {
+          "time": 260.4,
+          "animations": []
+        },
+        {
+          "time": 268.7,
+          "animations": []
+        },
+        {
+          "time": 277.1,
+          "animations": []
+        },
+        {
+          "time": 285.4,
+          "animations": []
+        },
+        {
+          "time": 293.8,
+          "animations": []
+        },
+        {
+          "time": 302.2,
+          "animations": []
+        },
+        {
+          "time": 310.4,
+          "animations": []
+        },
+        {
+          "time": 318.8,
+          "animations": []
+        },
+        {
+          "time": 327.1,
+          "animations": []
+        },
+        {
+          "time": 335.6,
+          "animations": []
+        },
+        {
+          "time": 343.8,
+          "animations": []
+        },
+        {
+          "time": 352.2,
+          "animations": []
+        },
+        {
+          "time": 360.6,
+          "animations": []
+        },
+        {
+          "time": 368.9,
+          "animations": []
+        },
+        {
+          "time": 377.1,
+          "animations": []
+        },
+        {
+          "time": 385.4,
+          "animations": []
+        },
+        {
+          "time": 393.9,
+          "animations": []
+        },
+        {
+          "time": 402.2,
+          "animations": []
+        },
+        {
+          "time": 410.5,
+          "animations": []
+        },
+        {
+          "time": 418.9,
+          "animations": []
+        },
+        {
+          "time": 427.1,
+          "animations": []
+        },
+        {
+          "time": 435.5,
+          "animations": []
+        },
+        {
+          "time": 443.9,
+          "animations": []
+        },
+        {
+          "time": 452.3,
+          "animations": []
+        },
+        {
+          "time": 460.5,
+          "animations": []
+        },
+        {
+          "time": 468.8,
+          "animations": []
+        },
+        {
+          "time": 477.2,
+          "animations": []
+        },
+        {
+          "time": 485.5,
+          "animations": []
+        },
+        {
+          "time": 493.9,
+          "animations": []
+        },
+        {
+          "time": 502,
+          "animations": []
+        },
+        {
+          "time": 510.5,
+          "animations": []
+        },
+        {
+          "time": 518.8,
+          "animations": []
+        },
+        {
+          "time": 527.1,
+          "animations": []
+        },
+        {
+          "time": 535.4,
+          "animations": []
+        },
+        {
+          "time": 543.7,
+          "animations": []
+        },
+        {
+          "time": 552,
+          "animations": []
+        },
+        {
+          "time": 560.3,
+          "animations": []
+        },
+        {
+          "time": 568.7,
+          "animations": []
+        },
+        {
+          "time": 577.1,
+          "animations": []
+        },
+        {
+          "time": 585.4,
+          "animations": []
+        },
+        {
+          "time": 593.8,
+          "animations": []
+        },
+        {
+          "time": 602.1,
+          "animations": []
+        },
+        {
+          "time": 610.4,
+          "animations": []
+        },
+        {
+          "time": 618.7,
+          "animations": []
+        },
+        {
+          "time": 627,
+          "animations": []
+        },
+        {
+          "time": 635.4,
+          "animations": []
+        },
+        {
+          "time": 643.8,
+          "animations": []
+        },
+        {
+          "time": 652.1,
+          "animations": []
+        },
+        {
+          "time": 660.5,
+          "animations": []
+        },
+        {
+          "time": 668.9,
+          "animations": []
+        },
+        {
+          "time": 677.1,
+          "animations": []
+        },
+        {
+          "time": 685.6,
+          "animations": []
+        },
+        {
+          "time": 693.7,
+          "animations": []
+        },
+        {
+          "time": 702.2,
+          "animations": []
+        },
+        {
+          "time": 710.4,
+          "animations": []
+        },
+        {
+          "time": 718.9,
+          "animations": []
+        },
+        {
+          "time": 727.1,
+          "animations": []
+        },
+        {
+          "time": 735.3,
+          "animations": []
+        },
+        {
+          "time": 743.7,
+          "animations": []
+        },
+        {
+          "time": 752.1,
+          "animations": []
+        },
+        {
+          "time": 760.5,
+          "animations": []
+        },
+        {
+          "time": 768.9,
+          "animations": []
+        },
+        {
+          "time": 777.2,
+          "animations": []
+        },
+        {
+          "time": 785.5,
+          "animations": []
+        },
+        {
+          "time": 793.7,
+          "animations": []
+        },
+        {
+          "time": 802,
+          "animations": []
+        },
+        {
+          "time": 810.4,
+          "animations": []
+        },
+        {
+          "time": 818.7,
+          "animations": []
+        },
+        {
+          "time": 827,
+          "animations": []
+        },
+        {
+          "time": 835.4,
+          "animations": []
+        },
+        {
+          "time": 843.8,
+          "animations": []
+        },
+        {
+          "time": 852.2,
+          "animations": []
+        },
+        {
+          "time": 860.3,
+          "animations": []
+        },
+        {
+          "time": 868.8,
+          "animations": []
+        },
+        {
+          "time": 877.3,
+          "animations": []
+        },
+        {
+          "time": 885.6,
+          "animations": []
+        },
+        {
+          "time": 893.9,
+          "animations": []
+        },
+        {
+          "time": 902.3,
+          "animations": []
+        },
+        {
+          "time": 910.4,
+          "animations": []
+        },
+        {
+          "time": 918.7,
+          "animations": []
+        },
+        {
+          "time": 927.1,
+          "animations": []
+        },
+        {
+          "time": 935.3,
+          "animations": []
+        },
+        {
+          "time": 943.6,
+          "animations": []
+        },
+        {
+          "time": 952,
+          "animations": []
+        },
+        {
+          "time": 960.3,
+          "animations": []
+        },
+        {
+          "time": 968.7,
+          "animations": []
+        },
+        {
+          "time": 977.2,
+          "animations": []
+        },
+        {
+          "time": 985.3,
+          "animations": []
+        },
+        {
+          "time": 993.7,
+          "animations": []
+        },
+        {
+          "time": 1002,
+          "animations": []
+        },
+        {
+          "time": 1010.3,
+          "animations": []
+        },
+        {
+          "time": 1018.6,
+          "animations": []
+        },
+        {
+          "time": 1027,
+          "animations": []
+        },
+        {
+          "time": 1035.3,
+          "animations": []
+        },
+        {
+          "time": 1043.7,
+          "animations": []
+        }
+      ],
+      "reducedMotion": "reduce"
+    }
+  }
+}

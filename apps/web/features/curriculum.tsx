@@ -53,7 +53,7 @@ function ModuleCard({ module, domain }: { module: Module; domain: string }) {
       <p>
         {module.scene_count} source scenes
         {module.slug === "rsa"
-          ? " · Two interactive orientation scenes"
+          ? " · Guided RSA operations"
           : " · Curriculum planned"}
       </p>
       {error && <p role="alert">{error}</p>}
@@ -105,7 +105,25 @@ export function LessonView({
   if (
     sceneData &&
     module === "rsa" &&
-    ["orientation", "start", "actors"].includes(lesson)
+    [
+      "orientation",
+      "start",
+      "actors",
+      "primes",
+      "modulus",
+      "totient",
+      "exponent",
+      "inverse",
+      "keys",
+      "share",
+      "encrypt",
+      "send",
+      "decrypt",
+      "authority",
+      "trust",
+      "assessment",
+      "summary",
+    ].includes(lesson)
   )
     return (
       <Orientation

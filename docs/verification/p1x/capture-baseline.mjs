@@ -6,7 +6,9 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 
-const root = "docs/verification/p1x/baseline";
+const root = process.argv.includes("--reconstructed")
+  ? "docs/verification/p1x/reconstructed/journey"
+  : "docs/verification/p1x/baseline";
 const reference = resolve("template-03-Wise-Unified.html");
 const sourceHash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const expectedHash = "83a91ddd5141b6335ca954bddc73a05adc54fe6592b2dbf9aebcf97608aa28b7";
@@ -234,6 +236,7 @@ try {
       await capture(page, "studio-replay-paused");
       await steps.last().click();
       await page.getByRole("button", { name: "Save experiment", exact: true }).click();
+      if (page === current) await page.getByText("Saved to your local notebook.", { exact: true }).waitFor();
       if (page === original) await openOriginal("notebook");
       else await openCurrent("/notebook");
       await page.getByRole("button", { name: "Export JSON", exact: true }).waitFor();
@@ -419,7 +422,15 @@ try {
         if (name === "playground") {
           await current.locator("select").filter({ has: current.locator('option[value="normal"]') }).selectOption("normal");
         }
-        if (name === "sandbox") await current.getByRole("button", { name: "Direct", exact: true }).click();
+        if (name === "sandbox") {
+          const presets = current.getByText("Presets", { exact: true });
+          if (await presets.count()) await presets.click();
+          const quickLayouts = current.getByText("Quick layouts", { exact: true });
+          if (await quickLayouts.count()) await quickLayouts.click();
+          await current.getByRole("button", { name: "Direct", exact: true }).click();
+          if (await quickLayouts.count()) await quickLayouts.click();
+          if (await presets.count()) await presets.click();
+        }
         await capture(current, state);
       });
     }

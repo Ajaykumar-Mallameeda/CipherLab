@@ -5,20 +5,32 @@ const sections: Record<string, string> = {
   playground: "Security Playground",
   sandbox: "Sandbox",
   challenges: "Challenges",
-  notebook: "Notebook",
+  notebook: "Experiment Notebook",
   resources: "Resources",
+  pki: "PKI and certificate trust",
 };
 export default async function Section({
   params,
+  searchParams,
 }: {
-  params: Promise<{ section: string }>;
+  params: Promise<{ section: string; domain: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { section } = await params;
+  const [{ section, domain }, query] = await Promise.all([
+    params,
+    searchParams,
+  ]);
   if (!sections[section]) notFound();
   return (
-    <main>
-      <h1>{sections[section]}</h1>
-      <LabFoundation section={section} />
+    <main className="lab-section">
+      {!["studio", "playground", "sandbox", "notebook", "pki"].includes(
+        section,
+      ) && <h1>{sections[section]}</h1>}
+      <LabFoundation
+        key={JSON.stringify(query)}
+        section={section}
+        domain={domain}
+      />
     </main>
   );
 }

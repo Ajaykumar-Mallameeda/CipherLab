@@ -108,8 +108,14 @@ class LessonProgress(Base):
         ForeignKey("lessons.id", ondelete="RESTRICT"), primary_key=True
     )
     status: Mapped[str] = mapped_column(String(20))
+    assessment_score: Mapped[int | None] = mapped_column(nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
-    __table_args__ = (CheckConstraint("status in ('started','reviewed')"),)
+    __table_args__ = (
+        CheckConstraint("status in ('started','reviewed')"),
+        CheckConstraint(
+            "assessment_score between 0 and 3", name="ck_lesson_progress_assessment_score"
+        ),
+    )
 
 
 engine = create_engine(

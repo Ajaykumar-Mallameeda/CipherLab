@@ -1,0 +1,1722 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "samplesPerCondition": 10,
+  "routes": {
+    "original:coldBrowserContext": {
+      "medianReadyMs": 154.99334999999996,
+      "p95ReadyMs": 278.06780000000026,
+      "medianRenderReadyMs": 145,
+      "p95RenderReadyMs": 267.60000002384186,
+      "samples": [
+        {
+          "readyMs": 143.67129999999997,
+          "navigation": {
+            "responseStart": 0.2999999523162842,
+            "domContentLoaded": 74.29999995231628,
+            "load": 75.19999992847443,
+            "resourceCount": 0,
+            "renderReadyMs": 133.19999992847443,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 96
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 96
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.00773
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.126152
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3090920
+            }
+          ]
+        },
+        {
+          "readyMs": 168.35500000000002,
+          "navigation": {
+            "responseStart": 0.20000004768371582,
+            "domContentLoaded": 72.90000009536743,
+            "load": 73.80000007152557,
+            "resourceCount": 0,
+            "renderReadyMs": 154.20000004768372,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 96
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 96
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.009049
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.158477
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3084964
+            }
+          ]
+        },
+        {
+          "readyMs": 140.9688000000001,
+          "navigation": {
+            "responseStart": 0.3999999761581421,
+            "domContentLoaded": 77.60000002384186,
+            "load": 78.70000004768372,
+            "resourceCount": 0,
+            "renderReadyMs": 132.60000002384186,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 104
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 104
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.007481
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.125907
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3068648
+            }
+          ]
+        },
+        {
+          "readyMs": 278.06780000000026,
+          "navigation": {
+            "responseStart": 0.5,
+            "domContentLoaded": 88.39999997615814,
+            "load": 89.5,
+            "resourceCount": 0,
+            "renderReadyMs": 267.60000002384186,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 260
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 260
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.011036
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.138198
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3062716
+            }
+          ]
+        },
+        {
+          "readyMs": 153.89269999999988,
+          "navigation": {
+            "responseStart": 0.30000007152557373,
+            "domContentLoaded": 91.30000007152557,
+            "load": 91.90000009536743,
+            "resourceCount": 0,
+            "renderReadyMs": 144.70000004768372,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 104
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 104
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 5
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 14
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.007853
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.139141
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3076772
+            }
+          ]
+        },
+        {
+          "readyMs": 161.0898000000002,
+          "navigation": {
+            "responseStart": 0.30000007152557373,
+            "domContentLoaded": 82,
+            "load": 83.60000002384186,
+            "resourceCount": 0,
+            "renderReadyMs": 151.80000007152557,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 120
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 120
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.012211
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.138671
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3057016
+            }
+          ]
+        },
+        {
+          "readyMs": 156.09400000000005,
+          "navigation": {
+            "responseStart": 0.3999999761581421,
+            "domContentLoaded": 82.79999995231628,
+            "load": 83.69999992847443,
+            "resourceCount": 0,
+            "renderReadyMs": 145.29999995231628,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 112
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 112
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.009392
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.137876
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3085060
+            }
+          ]
+        },
+        {
+          "readyMs": 202.4416000000001,
+          "navigation": {
+            "responseStart": 0.2999999523162842,
+            "domContentLoaded": 86.39999997615814,
+            "load": 87.5,
+            "resourceCount": 0,
+            "renderReadyMs": 190.39999997615814,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 116
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 116
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.010633
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.18777
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3070888
+            }
+          ]
+        },
+        {
+          "readyMs": 144.3015000000005,
+          "navigation": {
+            "responseStart": 0.3999999761581421,
+            "domContentLoaded": 77.79999995231628,
+            "load": 78.89999997615814,
+            "resourceCount": 0,
+            "renderReadyMs": 133.59999990463257,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 104
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 104
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.008122
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.129201
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3062088
+            }
+          ]
+        },
+        {
+          "readyMs": 138.67029999999977,
+          "navigation": {
+            "responseStart": 0.6000000238418579,
+            "domContentLoaded": 77.29999995231628,
+            "load": 78.20000004768372,
+            "resourceCount": 0,
+            "renderReadyMs": 130.29999995231628,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 100
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 100
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.007882
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.12546
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 3069640
+            }
+          ]
+        }
+      ]
+    },
+    "original:warmSameTab": {
+      "medianReadyMs": 74.4027500000002,
+      "p95ReadyMs": 127.6947999999993,
+      "medianRenderReadyMs": 71.65000003576279,
+      "p95RenderReadyMs": 125.89999997615814,
+      "samples": [
+        {
+          "readyMs": 86.5019000000002,
+          "navigation": {
+            "responseStart": 0.6000000238418579,
+            "domContentLoaded": 37.10000002384186,
+            "load": 37.60000002384186,
+            "resourceCount": 0,
+            "renderReadyMs": 83.79999995231628,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 52
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 52
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.006257
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.066266
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 5207108
+            }
+          ]
+        },
+        {
+          "readyMs": 56.754400000000714,
+          "navigation": {
+            "responseStart": 0.2999999523162842,
+            "domContentLoaded": 19,
+            "load": 19.399999976158142,
+            "resourceCount": 0,
+            "renderReadyMs": 62.39999997615814,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 28
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.003849
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.041816
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 7533484
+            }
+          ]
+        },
+        {
+          "readyMs": 62.54199999999946,
+          "navigation": {
+            "responseStart": 0.2999999523162842,
+            "domContentLoaded": 24.100000023841858,
+            "load": 24.399999976158142,
+            "resourceCount": 0,
+            "renderReadyMs": 62.10000002384186,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 40
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 40
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.004216
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.044742
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 8830020
+            }
+          ]
+        },
+        {
+          "readyMs": 58.96280000000024,
+          "navigation": {
+            "responseStart": 0.3999999761581421,
+            "domContentLoaded": 20.100000023841858,
+            "load": 20.600000023841858,
+            "resourceCount": 0,
+            "renderReadyMs": 67.60000002384186,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 28
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.005006
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.04757
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 10482668
+            }
+          ]
+        },
+        {
+          "readyMs": 127.6947999999993,
+          "navigation": {
+            "responseStart": 0.30000007152557373,
+            "domContentLoaded": 61.300000071525574,
+            "load": 62.5,
+            "resourceCount": 0,
+            "renderReadyMs": 125.89999997615814,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 88
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 88
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.005669
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.103963
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 12807576
+            }
+          ]
+        },
+        {
+          "readyMs": 60.09850000000006,
+          "navigation": {
+            "responseStart": 0.2999999523162842,
+            "domContentLoaded": 20.5,
+            "load": 20.899999976158142,
+            "resourceCount": 0,
+            "renderReadyMs": 60.39999997615814,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 28
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.004955
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.043754
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 15128032
+            }
+          ]
+        },
+        {
+          "readyMs": 77.12830000000031,
+          "navigation": {
+            "responseStart": 0.3999999761581421,
+            "domContentLoaded": 26.700000047683716,
+            "load": 27.200000047683716,
+            "resourceCount": 0,
+            "renderReadyMs": 75.70000004768372,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 44
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 44
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.004944
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.059992
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 17449240
+            }
+          ]
+        },
+        {
+          "readyMs": 95.41359999999986,
+          "navigation": {
+            "responseStart": 0.2999999523162842,
+            "domContentLoaded": 51.299999952316284,
+            "load": 51.60000002384186,
+            "resourceCount": 0,
+            "renderReadyMs": 93.69999992847443,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 64
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 64
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 13
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.016091
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.077923
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 17856988
+            }
+          ]
+        },
+        {
+          "readyMs": 95.92870000000039,
+          "navigation": {
+            "responseStart": 0.6000000238418579,
+            "domContentLoaded": 42.10000002384186,
+            "load": 42.39999997615814,
+            "resourceCount": 0,
+            "renderReadyMs": 86.19999992847443,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 56
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 56
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.004802
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.062157
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 20184764
+            }
+          ]
+        },
+        {
+          "readyMs": 71.67720000000008,
+          "navigation": {
+            "responseStart": 0.40000009536743164,
+            "domContentLoaded": 20.100000023841858,
+            "load": 20.300000071525574,
+            "resourceCount": 0,
+            "renderReadyMs": 66.20000004768372,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 32
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 32
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 12
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.004535
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.050936
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 22507180
+            }
+          ]
+        }
+      ]
+    },
+    "reconstructed:coldBrowserContext": {
+      "medianReadyMs": 214.04405000000042,
+      "p95ReadyMs": 494.8078999999998,
+      "medianRenderReadyMs": 200.50000005960464,
+      "p95RenderReadyMs": 486,
+      "samples": [
+        {
+          "readyMs": 241.60339999999997,
+          "navigation": {
+            "responseStart": 10,
+            "domContentLoaded": 27.90000009536743,
+            "load": 89.60000002384186,
+            "resourceCount": 24,
+            "renderReadyMs": 232.10000002384186,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 44
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 44
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.041152
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.19403
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 6363788
+            }
+          ]
+        },
+        {
+          "readyMs": 210.94830000000002,
+          "navigation": {
+            "responseStart": 7.399999976158142,
+            "domContentLoaded": 29.199999928474426,
+            "load": 107.10000002384186,
+            "resourceCount": 24,
+            "renderReadyMs": 199.10000002384186,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 44
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 44
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 5
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 7
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.034836
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.178657
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 7055892
+            }
+          ]
+        },
+        {
+          "readyMs": 239.66109999999935,
+          "navigation": {
+            "responseStart": 8.100000023841858,
+            "domContentLoaded": 29,
+            "load": 86.19999992847443,
+            "resourceCount": 24,
+            "renderReadyMs": 226.10000002384186,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 52
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 52
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.037153
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.21561
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 6379972
+            }
+          ]
+        },
+        {
+          "readyMs": 494.8078999999998,
+          "navigation": {
+            "responseStart": 7.100000023841858,
+            "domContentLoaded": 33.5,
+            "load": 76.89999997615814,
+            "resourceCount": 24,
+            "renderReadyMs": 486,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 36
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 36
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 6
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 8
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.045195
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.229438
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 6609988
+            }
+          ]
+        },
+        {
+          "readyMs": 175.66019999999935,
+          "navigation": {
+            "responseStart": 6.300000071525574,
+            "domContentLoaded": 25.5,
+            "load": 84.60000002384186,
+            "resourceCount": 24,
+            "renderReadyMs": 167.20000004768372,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 40
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 40
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 5
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 7
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.031284
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.161174
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 7185580
+            }
+          ]
+        },
+        {
+          "readyMs": 188.46429999999964,
+          "navigation": {
+            "responseStart": 7.299999952316284,
+            "domContentLoaded": 28.799999952316284,
+            "load": 89.59999990463257,
+            "resourceCount": 23,
+            "renderReadyMs": 179.69999992847443,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 52
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 52
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.032577
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.166373
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 7073656
+            }
+          ]
+        },
+        {
+          "readyMs": 450.8814000000002,
+          "navigation": {
+            "responseStart": 7.899999976158142,
+            "domContentLoaded": 42.199999928474426,
+            "load": 94.10000002384186,
+            "resourceCount": 24,
+            "renderReadyMs": 441.39999997615814,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 48
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 48
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 6
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 8
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.042387
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.192219
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 6517760
+            }
+          ]
+        },
+        {
+          "readyMs": 207.84269999999924,
+          "navigation": {
+            "responseStart": 9.599999904632568,
+            "domContentLoaded": 27.899999976158142,
+            "load": 113.5,
+            "resourceCount": 28,
+            "renderReadyMs": 197,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 48
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 48
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 5
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 7
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.034334
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.166001
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 7290788
+            }
+          ]
+        },
+        {
+          "readyMs": 217.13980000000083,
+          "navigation": {
+            "responseStart": 7.300000071525574,
+            "domContentLoaded": 28.200000047683716,
+            "load": 91.60000002384186,
+            "resourceCount": 28,
+            "renderReadyMs": 201.90000009536743,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 52
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 52
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 5
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 7
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.043792
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.202885
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 6481680
+            }
+          ]
+        },
+        {
+          "readyMs": 183.54849999999897,
+          "navigation": {
+            "responseStart": 6.600000023841858,
+            "domContentLoaded": 26,
+            "load": 82.89999997615814,
+            "resourceCount": 27,
+            "renderReadyMs": 172.5,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 52
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 52
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 5
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 7
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.033925
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.165702
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 7326320
+            }
+          ]
+        }
+      ]
+    },
+    "reconstructed:warmSameTab": {
+      "medianReadyMs": 87.15009999999984,
+      "p95ReadyMs": 879.4539999999997,
+      "medianRenderReadyMs": 72.69999998807907,
+      "p95RenderReadyMs": 384.09999990463257,
+      "samples": [
+        {
+          "readyMs": 91.90869999999995,
+          "navigation": {
+            "responseStart": 15.800000071525574,
+            "domContentLoaded": 42.39999997615814,
+            "load": 47,
+            "resourceCount": 25,
+            "renderReadyMs": 78.89999997615814,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 52
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 52
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 3
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.013102
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.070899
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 10897600
+            }
+          ]
+        },
+        {
+          "readyMs": 139.00970000000052,
+          "navigation": {
+            "responseStart": 17.700000047683716,
+            "domContentLoaded": 37.5,
+            "load": 41.40000009536743,
+            "resourceCount": 24,
+            "renderReadyMs": 130,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 96
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 96
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.014553
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.063421
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 14454656
+            }
+          ]
+        },
+        {
+          "readyMs": 879.4539999999997,
+          "navigation": {
+            "responseStart": 8.899999976158142,
+            "domContentLoaded": 33.89999997615814,
+            "load": 34.09999990463257,
+            "resourceCount": 42,
+            "renderReadyMs": 384.09999990463257,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 32
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 32
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 6
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 9
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.023525
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.094124
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 19103320
+            }
+          ]
+        },
+        {
+          "readyMs": 73.04989999999998,
+          "navigation": {
+            "responseStart": 6.600000023841858,
+            "domContentLoaded": 24,
+            "load": 28.100000023841858,
+            "resourceCount": 28,
+            "renderReadyMs": 57.40000009536743,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 40
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 40
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 3
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 5
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.013368
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.057275
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 21741580
+            }
+          ]
+        },
+        {
+          "readyMs": 77.61819999999898,
+          "navigation": {
+            "responseStart": 13.699999928474426,
+            "domContentLoaded": 27.59999990463257,
+            "load": 33.299999952316284,
+            "resourceCount": 28,
+            "renderReadyMs": 63.09999990463257,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 40
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 40
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 3
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 5
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.013986
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.059925
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 26799512
+            }
+          ]
+        },
+        {
+          "readyMs": 147.07340000000113,
+          "navigation": {
+            "responseStart": 14.100000023841858,
+            "domContentLoaded": 29.699999928474426,
+            "load": 33.699999928474426,
+            "resourceCount": 25,
+            "renderReadyMs": 129.19999992847443,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 40
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 40
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.019307
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.069842
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 29129864
+            }
+          ]
+        },
+        {
+          "readyMs": 377.03549999999996,
+          "navigation": {
+            "responseStart": 12.899999976158142,
+            "domContentLoaded": 33,
+            "load": 33.699999928474426,
+            "resourceCount": 26,
+            "renderReadyMs": 370,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 36
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 36
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.015672
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.059992
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 16100728
+            }
+          ]
+        },
+        {
+          "readyMs": 82.39149999999972,
+          "navigation": {
+            "responseStart": 16.200000047683716,
+            "domContentLoaded": 32,
+            "load": 39.10000002384186,
+            "resourceCount": 28,
+            "renderReadyMs": 65.29999995231628,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 40
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 40
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 4
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 6
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.014793
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.061106
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 21661792
+            }
+          ]
+        },
+        {
+          "readyMs": 80.68869999999879,
+          "navigation": {
+            "responseStart": 16.399999976158142,
+            "domContentLoaded": 32.799999952316284,
+            "load": 36.199999928474426,
+            "resourceCount": 28,
+            "renderReadyMs": 65,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 48
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 48
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 3
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 5
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.014676
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.061867
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 27840652
+            }
+          ]
+        },
+        {
+          "readyMs": 81.69830000000002,
+          "navigation": {
+            "responseStart": 15.200000047683716,
+            "domContentLoaded": 29.200000047683716,
+            "load": 33.300000071525574,
+            "resourceCount": 26,
+            "renderReadyMs": 66.5,
+            "paint": [
+              {
+                "name": "first-paint",
+                "startTime": 40
+              },
+              {
+                "name": "first-contentful-paint",
+                "startTime": 40
+              }
+            ]
+          },
+          "metrics": [
+            {
+              "name": "LayoutCount",
+              "value": 3
+            },
+            {
+              "name": "RecalcStyleCount",
+              "value": 5
+            },
+            {
+              "name": "ScriptDuration",
+              "value": 0.01532
+            },
+            {
+              "name": "TaskDuration",
+              "value": 0.059986
+            },
+            {
+              "name": "JSHeapUsedSize",
+              "value": 32252956
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Identity } from "@/lib/types";
 import { SessionHeader } from "@/components/session-header";
+import { IdentityProvider } from "@/components/identity-context";
 export default async function ProtectedLayout({
   children,
 }: {
@@ -21,9 +22,9 @@ export default async function ProtectedLayout({
   if (!response.ok) throw new Error("Session verification unavailable");
   const user: Identity = await response.json();
   return (
-    <>
+    <IdentityProvider key={user.id} user={user}>
       <SessionHeader user={user} />
       {children}
-    </>
+    </IdentityProvider>
   );
 }

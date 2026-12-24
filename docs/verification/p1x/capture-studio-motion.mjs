@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 
-const root = "docs/verification/p1x/baseline/motion";
+const root = process.argv.includes("--reconstructed")
+  ? "docs/verification/p1x/reconstructed/journey/motion"
+  : "docs/verification/p1x/baseline/motion";
 await mkdir(root, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const result = { browser: browser.version(), viewport: { width: 1440, height: 900 }, states: {} };

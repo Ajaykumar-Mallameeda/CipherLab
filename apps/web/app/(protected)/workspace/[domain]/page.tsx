@@ -24,10 +24,10 @@ export default async function Workspace({
               Continue learning →
             </Link>
             <Link className="button" href={`/workspace/${domain}/studio`}>
-              Experiment Studio
+              Open Experiment Studio
             </Link>
             <Link className="button" href={`/workspace/${domain}/sandbox`}>
-              Sandbox
+              Open Sandbox
             </Link>
           </div>
         </section>
@@ -35,19 +35,7 @@ export default async function Workspace({
       </div>
       <div className="dashboard-lower">
         <section className="panel">
-          <h2>Recommended learning</h2>
-          <article className="recommendation">
-            <div>
-              <h3>RSA orientation</h3>
-              <p>Explore two keys and meet the sender and recipient.</p>
-            </div>
-            <Link
-              className="button"
-              href={`/workspace/${domain}/learn/rsa/orientation`}
-            >
-              Start lesson
-            </Link>
-          </article>
+          <h2>Recommended experiments</h2>
           {[
             [
               "studio",
@@ -70,8 +58,11 @@ export default async function Workspace({
                 <h3>{title}</h3>
                 <p>{description}</p>
               </div>
-              <Link className="button" href={`/workspace/${domain}/${id}`}>
-                Planned
+              <Link
+                className="button"
+                href={`/workspace/${domain}/${id}${id === "sandbox" ? "?preset=relay" : id === "studio" ? "?preset=standard" : "?scenario=tamper"}`}
+              >
+                Open experiment
               </Link>
             </article>
           ))}
@@ -79,7 +70,7 @@ export default async function Workspace({
         <aside className="stack">
           <section className="panel">
             <h2>Learning progress</h2>
-            <OrientationProgress />
+            <OrientationProgress domain={domain} />
             <Link
               className="button"
               href={`/workspace/${domain}/learn/rsa/orientation`}
@@ -90,9 +81,15 @@ export default async function Workspace({
           <section className="panel">
             <h2>Hardware availability</h2>
             <p>
-              Virtual learning available. Physical integration pending device
+              Virtual execution available. Physical integration pending device
               specifications.
             </p>
+            <Link
+              className="button"
+              href={`/workspace/${domain}/resources#hardware`}
+            >
+              Hardware Lab
+            </Link>
           </section>
         </aside>
       </div>

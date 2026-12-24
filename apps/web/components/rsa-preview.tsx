@@ -23,10 +23,33 @@ export function RsaPreview() {
           aria-describedby="preview-range"
         />
         <span aria-hidden="true" className="amount-icon">
-          ✉
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m4 7 8 6 8-6" />
+          </svg>
         </span>
       </label>
-      <div className="calculation">↓ &nbsp; m^17 mod 3233</div>
+      <div className="calculation">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          aria-hidden="true"
+        >
+          <path d="M12 4v15m-6-6 6 6 6-6" />
+        </svg>
+        <code>m^17 mod 3233</code>
+      </div>
       <div className="amount result">
         <span>Ciphertext</span>
         <output aria-live="polite">{result?.ciphertext ?? "—"}</output>
