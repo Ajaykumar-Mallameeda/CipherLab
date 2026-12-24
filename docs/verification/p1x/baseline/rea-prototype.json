@@ -1,0 +1,298 @@
+{
+  "controlledReplay": {
+    "evidenceId": "ev_a10d652282d6eebfe2ae6f08662315cb1db797fbcf1067b7018a45f3ad0ec0c1",
+    "browser": {
+      "mode": "launch",
+      "process_ownership": "provider-owned",
+      "cleanup": "terminated-owned-process",
+      "product": "Chromium",
+      "version": "159.0.8154.113"
+    },
+    "scenario": {
+      "start_origin": "http://127.0.0.1:3211",
+      "action_count": 2,
+      "secret_references": [],
+      "network_content": {
+        "request_body": false,
+        "response_body": false,
+        "header_values": false
+      },
+      "event_families": [],
+      "limits": {
+        "max_events": 10000,
+        "max_event_allocation_bytes": 4194304,
+        "max_total_event_allocation_bytes": 16777216,
+        "max_network_transactions": 1024,
+        "max_network_body_bytes": 65536,
+        "max_network_body_allocation_bytes": 1048576,
+        "max_network_header_allocation_bytes": 1048576,
+        "max_network_metadata_allocation_bytes": 1048576
+      }
+    },
+    "duration_ms": 3007,
+    "completeness": {
+      "status": "complete",
+      "equality_eligible": true,
+      "missing_sections": [],
+      "truncated_sections": []
+    },
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "scenario_start",
+        "action": "goto_start",
+        "status": "completed",
+        "error": null,
+        "elapsed_ms": 869,
+        "before_url": {
+          "url": "about:blank",
+          "origin": null,
+          "query_parameter_names": [],
+          "redacted": false
+        },
+        "after_url": {
+          "url": "http://127.0.0.1:3211/template-03-Wise-Unified.html",
+          "origin": "http://127.0.0.1:3211",
+          "query_parameter_names": [],
+          "redacted": false
+        },
+        "events": {
+          "sequence_start": 1,
+          "sequence_end": 0
+        },
+        "sections": {
+          "captured": [],
+          "missing": [],
+          "truncated": []
+        },
+        "completeness": "complete"
+      },
+      {
+        "step_index": 1,
+        "step_id": "enter",
+        "action": "click",
+        "status": "completed",
+        "error": null,
+        "elapsed_ms": 404,
+        "after_url": {
+          "url": "http://127.0.0.1:3211/template-03-Wise-Unified.html",
+          "origin": "http://127.0.0.1:3211",
+          "query_parameter_names": [],
+          "redacted": false
+        },
+        "events": {
+          "sequence_start": 1,
+          "sequence_end": 0
+        },
+        "sections": {
+          "captured": [],
+          "missing": [],
+          "truncated": []
+        },
+        "completeness": "complete"
+      },
+      {
+        "step_index": 2,
+        "step_id": "dashboard",
+        "action": "wait_for",
+        "status": "completed",
+        "error": null,
+        "elapsed_ms": 6,
+        "after_url": {
+          "url": "http://127.0.0.1:3211/template-03-Wise-Unified.html",
+          "origin": "http://127.0.0.1:3211",
+          "query_parameter_names": [],
+          "redacted": false
+        },
+        "events": {
+          "sequence_start": 1,
+          "sequence_end": 0
+        },
+        "sections": {
+          "captured": [
+            "url"
+          ],
+          "missing": [],
+          "truncated": []
+        },
+        "completeness": "complete"
+      }
+    ],
+    "final_accessibility": {
+      "focus_step_index": 2,
+      "focus": "last-step",
+      "step_index": null,
+      "accessibility": {
+        "state": "not_requested"
+      }
+    },
+    "events": {
+      "retained": 0,
+      "dropped": 0,
+      "by_kind": [],
+      "omissions": {
+        "by_kind": [],
+        "network_transactions": 0,
+        "network_transaction_range": null
+      }
+    },
+    "network": {
+      "selected": false,
+      "transactions": null,
+      "without_request": 0,
+      "ambiguous_transactions": 0,
+      "failed_transactions": 0,
+      "by_origin": [],
+      "by_resource_type": [],
+      "by_status_class": []
+    },
+    "limitation_count": 7
+  },
+  "passiveInspection": {
+    "evidenceId": "ev_6c9ddacb26b91b8e9332ee8b3f83cf2b1db8238d77cbfb7e8ee0fb39a76816ba",
+    "browser": {
+      "product": "Chrome/159.0.8154.113",
+      "protocol_version": "1.3",
+      "revision": "537.36 (@d5259508ce2741a8a95a777bc5322901f84ffbf2)",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "js_version": "15.9.128.73"
+    },
+    "target": {
+      "target_id": "B79DF4E5ED26EBABF97C721FB4A86BA9",
+      "type": "page",
+      "title": "Cipher Lab · Template 03",
+      "url": "http://127.0.0.1:3211/template-03-Wise-Unified.html",
+      "origin": "http://127.0.0.1:3211",
+      "attached": null
+    },
+    "capture_window": {
+      "started_at": "2026-12-24T08:01:18.715Z",
+      "ended_at": "2026-12-24T08:01:19.315Z",
+      "observation_ms": 500
+    },
+    "completeness": {
+      "status": "policy_filtered",
+      "conditions": [
+        "attach_limited",
+        "policy_filtered"
+      ],
+      "policy_filtered_sections": [
+        "console_text",
+        "json_body_shapes",
+        "resources",
+        "script_sources",
+        "scripts",
+        "storage_keys",
+        "websocket_shapes"
+      ],
+      "attach_limited_sections": [
+        "console_events",
+        "metadata",
+        "network_requests",
+        "websocket_connections",
+        "websocket_frames",
+        "workers"
+      ],
+      "truncated_sections": [],
+      "unavailable_sections": [],
+      "excluded": [
+        {
+          "section": "console_text",
+          "reason": "not_approved",
+          "count": null
+        },
+        {
+          "section": "json_body_shapes",
+          "reason": "not_approved",
+          "count": null
+        },
+        {
+          "section": "resources",
+          "reason": "unsupported_url",
+          "count": 2
+        },
+        {
+          "section": "script_sources",
+          "reason": "not_approved",
+          "count": 1
+        },
+        {
+          "section": "scripts",
+          "reason": "unattributed_origin",
+          "count": 25
+        },
+        {
+          "section": "storage_keys",
+          "reason": "not_approved",
+          "count": null
+        },
+        {
+          "section": "websocket_shapes",
+          "reason": "not_approved",
+          "count": null
+        }
+      ],
+      "dropped_events": {
+        "scripts": 0,
+        "network_requests": 0,
+        "console_events": 0,
+        "websocket_connections": 0,
+        "websocket_frames": 0,
+        "webmcp_tools": 0,
+        "timeline_events": 0,
+        "total": 0
+      }
+    },
+    "dom": {
+      "total_nodes": 1263,
+      "node_value_length_unit": "utf16-code-units"
+    },
+    "accessibility": {
+      "total_nodes": 468,
+      "text_capture": {
+        "status": "included",
+        "retained_bytes": 3039,
+        "excluded_fields": 0
+      }
+    },
+    "network": {
+      "coverage_started_at": "2026-12-24T08:01:18.749Z",
+      "prior_activity_available": false
+    },
+    "console": {
+      "coverage_started_at": "2026-12-24T08:01:18.723Z",
+      "prior_activity_available": false
+    },
+    "storage": {
+      "origin": "http://127.0.0.1:3211",
+      "usage_bytes": 0,
+      "quota_bytes": 1015880035
+    },
+    "counts": {
+      "dom_nodes": 1263,
+      "accessibility_nodes": 468,
+      "console_events": 0,
+      "console_events_by_type": {},
+      "network_requests": 0,
+      "websocket_connections": 0,
+      "scripts": 1,
+      "resources": 0,
+      "frames": 1,
+      "workers": 0,
+      "metadata_responses": 0,
+      "agent_hints": 0,
+      "metadata_dom_urls": 16,
+      "storage_keys": 0,
+      "storage_fingerprints": 0
+    },
+    "limitations": [
+      "Browser host platform and architecture were not observed.",
+      "CDP discovery could not establish the target's debugger attachment state.",
+      "Observation starts when REA attaches; prior network and console activity is unavailable.",
+      "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+      "Source maps are reported only as declarative URLs and are not fetched.",
+      "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+      "Worker targets are a final inventory snapshot, not worker-session observation. Their attached flag describes any debugging client; this page-session collector does not observe worker network, console, or script events, and short-lived workers may be absent from the snapshot."
+    ]
+  }
+}
