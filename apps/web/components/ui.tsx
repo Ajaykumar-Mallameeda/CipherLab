@@ -5,7 +5,7 @@ import type {
   InputHTMLAttributes,
   SelectHTMLAttributes,
 } from "react";
-import { useRef } from "react";
+import { useId, useRef } from "react";
 
 export function Button({
   className = "",
@@ -18,13 +18,19 @@ export function Panel(props: HTMLAttributes<HTMLElement>) {
 }
 export function Input({
   label,
+  error,
   ...props
-}: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
+}: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
+  const errorId = useId();
   return (
-    <label className="stack">
-      {label}
-      <input {...props} />
-    </label>
+    <div className="stack">
+      <label className="stack">
+        {label}
+        <input {...props} aria-invalid={error ? true : props["aria-invalid"]}
+          aria-describedby={error ? [props["aria-describedby"],errorId].filter(Boolean).join(" ") : props["aria-describedby"]} />
+      </label>
+      {error && <span id={errorId} className="field-error">{error}</span>}
+    </div>
   );
 }
 export function Select({

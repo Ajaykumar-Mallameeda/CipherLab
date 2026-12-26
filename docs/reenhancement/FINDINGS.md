@@ -4,3 +4,4 @@
 |---|---|---|---|
 | RE-H01 | F02, F03, F06, F08, F19, F25 | Direct scene, transfer, resume, review retry and backward compatibility verified | RE-H06 caption and accessibility work; legacy computation remains behind the adapters |
 | RE-H02 | F24 | Local auth gate verified with isolated production negative checks | Google OAuth and staging remain blocked |
+| RE-H03 | F04, F05, F09, F19, F21, F22 | Workbench design, component states and accessible preview verified | Teaching shell continues in RE-H06 |

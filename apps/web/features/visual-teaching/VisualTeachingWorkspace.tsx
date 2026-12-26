@@ -685,6 +685,7 @@ export function VisualTeachingWorkspace() {
                       Prime p
                       <input
                         value={draft.p}
+                      disabled={!loaded}
                         onChange={(e) => {
                           clearResult();
                           setDraft((d) => ({ ...d, p: e.target.value }));
@@ -695,6 +696,7 @@ export function VisualTeachingWorkspace() {
                       Prime q
                       <input
                         value={draft.q}
+                      disabled={!loaded}
                         onChange={(e) => {
                           clearResult();
                           setDraft((d) => ({ ...d, q: e.target.value }));
@@ -705,6 +707,7 @@ export function VisualTeachingWorkspace() {
                       Bits
                       <select
                         value={bits}
+                        disabled={!loaded}
                         onChange={(e) => setBits(Number(e.target.value))}
                       >
                         {[3, 4, 5, 6, 7, 8].map((b) => (
@@ -715,6 +718,7 @@ export function VisualTeachingWorkspace() {
                     <button
                       type="button"
                       className="vt-pb-chip"
+                      disabled={!loaded}
                       onClick={() => {
                         const list = primeChoices(bits);
                         const i = Math.floor(Math.random() * list.length);
@@ -736,6 +740,7 @@ export function VisualTeachingWorkspace() {
                     Public exponent e
                     <input
                       value={draft.e}
+                      disabled={!loaded}
                       onChange={(e) => {
                         clearResult();
                           setDraft((d) => ({ ...d, e: e.target.value }));
@@ -749,6 +754,7 @@ export function VisualTeachingWorkspace() {
                     Plaintext m
                     <input
                       value={draft.m}
+                      disabled={!loaded}
                       onChange={(e) => {
                         clearResult();
                           setDraft((d) => ({ ...d, m: e.target.value }));

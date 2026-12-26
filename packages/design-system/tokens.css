@@ -35,3 +35,86 @@
   --warning: #ffcf85;
   color-scheme: dark;
 }
+:root,
+[data-sandbox-theme="wise"] {
+  --workbench-fg: var(--ink);
+  --workbench-muted: var(--body);
+  --workbench-surface: var(--paper);
+  --workbench-inset: var(--soft);
+  --workbench-line: var(--border);
+  --workbench-focus: var(--focus);
+  --workbench-good: #245516;
+  --workbench-bad: #912320;
+  --workbench-gap: 1rem;
+  --workbench-min-target: 44px;
+}
+[data-theme="dark"] {
+  --workbench-good: #b8ee94;
+  --workbench-bad: #ffb4aa;
+}
+
+.workbench {
+  display: grid;
+  gap: var(--workbench-gap);
+  min-width: 0;
+}
+.workbench-region {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(min(16rem, 100%), 1fr);
+  align-items: start;
+  gap: var(--workbench-gap);
+}
+.workbench-region > * { min-width: 0; }
+.workbench-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem 1rem;
+  font-size: .925rem;
+}
+.workbench-result dt { color: var(--workbench-muted); }
+.workbench-result dd {
+  margin: 0;
+  color: var(--workbench-fg);
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+.workbench-status { color: var(--workbench-fg); font-weight: 650; }
+[data-execution-state="invalid"].workbench-status,
+[data-execution-state="failed"].workbench-status,
+[data-sandbox-theme="wise"] [data-execution-state="invalid"],
+[data-sandbox-theme="wise"] [data-execution-state="failed"] { color: var(--workbench-bad); }
+[data-execution-state="completed"].workbench-status { color: var(--workbench-good); }
+.workbench-actor {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.workbench-actor span { color: var(--workbench-muted); }
+.workbench-trace { padding-inline-start: 1.4em; overflow-wrap: anywhere; }
+.workbench-transport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.workbench-transport > button { min-height: var(--workbench-min-target); }
+.workbench :focus-visible,
+[data-sandbox-theme="wise"] .wise-prototype-host :focus-visible {
+  outline: 3px solid var(--workbench-focus);
+  outline-offset: 3px;
+}
+.workbench [aria-invalid="true"] { border-color: var(--workbench-bad); }
+.workbench .field-error { color: var(--workbench-bad); margin: 0; }
+.workbench dialog {
+  width: min(28rem, calc(100% - 2rem));
+  background: var(--workbench-surface);
+  color: var(--workbench-fg);
+  border: 1px solid var(--workbench-line);
+  border-radius: var(--radius);
+  padding: var(--workbench-gap);
+}
+.workbench dialog::backdrop { background: #0e0f0c80; }
+@media (max-width: 48rem) {
+  .workbench-region { grid-template-columns: minmax(0, 1fr); }
+}
