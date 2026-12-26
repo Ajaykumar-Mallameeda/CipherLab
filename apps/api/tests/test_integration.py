@@ -147,3 +147,21 @@ def test_assessment_persists_server_score():
         finally:
             db.delete(db.get(User, user_id))
             db.commit()
+
+
+def test_expired_session_and_rotation():
+    headers = {"origin": settings.public_origin}
+    with TestClient(app) as client, TestClient(app) as old, Session(engine) as db:
+        first = client.post("/api/v1/auth/development", headers=headers)
+        first.raise_for_status()
+        first_cookie = first.cookies[COOKIE]
+        second = client.post("/api/v1/auth/development", headers=headers)
+        second.raise_for_status()
+        second_cookie = second.cookies[COOKIE]
+        assert second_cookie != first_cookie
+        old.cookies.set(COOKIE, first_cookie)
+        assert old.get("/api/v1/auth/me").status_code == 401
+        row = db.get(LoginSession, token_hash(second_cookie))
+        row.expires_at = utcnow() - timedelta(seconds=1)
+        db.commit()
+        assert client.get("/api/v1/auth/me").status_code == 401

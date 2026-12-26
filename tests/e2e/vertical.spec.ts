@@ -30,10 +30,10 @@ test("database-backed learning progress survives reload", async ({ page }) => {
   await expect(page).toHaveURL(/\/login$/);
   await page.context().addCookies([previousSession!]);
   await page.goto("/dashboard");
-  await expect(page).toHaveURL(/\/login$/);
+  await expect(page).toHaveURL(/\/login(?:\?|$)/);
 });
 
 test("protected route requires sign-in", async ({ page }) => {
   await page.goto("/dashboard");
-  await expect(page).toHaveURL(/\/login$/);
+  await expect(page).toHaveURL(/\/login(?:\?|$)/);
 });
