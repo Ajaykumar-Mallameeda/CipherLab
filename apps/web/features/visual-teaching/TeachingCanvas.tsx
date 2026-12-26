@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { ParticipantIllustration, type ParticipantState } from "./participants";
 import type { SceneMeta } from "./scene-registry";
-import type { SemanticEvent } from "./scene-model";
 
 export interface TeachingValues {
   p?: string;
@@ -96,32 +95,30 @@ export function TeachingCanvas({
   values,
   playing,
   completed,
-  semanticEvent,
+  showCaptions,
   selected,
   onSelect,
+  onTogglePlay,
   onResetView,
+  isFullscreen,
+  onToggleFullscreen,
   speed = 1,
 }: {
   scene: SceneMeta;
   values: TeachingValues;
   playing: boolean;
   completed: boolean;
-  semanticEvent?: SemanticEvent;
+  showCaptions: boolean;
   selected?: string;
   onSelect: (name: string) => void;
+  onTogglePlay: () => void;
   onResetView?: () => void;
+  isFullscreen: boolean;
+  onToggleFullscreen: () => void;
   speed?: number;
 }) {
   const [rot, setRot] = useState(DEFAULT_ROT);
   const [zoom, setZoom] = useState(1);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  useEffect(()=>{
-    const media=matchMedia("(prefers-reduced-motion: reduce)");
-    const update=()=>setReducedMotion(media.matches);
-    update();
-    media.addEventListener("change",update);
-    return ()=>media.removeEventListener("change",update);
-  },[]);
   const dragRef = useRef<{
     x: number;
     y: number;
@@ -132,7 +129,7 @@ export function TeachingCanvas({
   const flowDuration = `${(1.8 / speed).toFixed(2)}s`;
   const packetDuration = `${(2.5 / speed).toFixed(2)}s`;
 
-  const isShare = semanticEvent ? semanticEvent.edge === "bob-alice" : scene.slug === "share";
+  const isShare = scene.slug === "share";
   const isEncrypt = scene.slug === "encrypt";
   const isSend = scene.slug === "send";
   const isDecrypt = scene.slug === "decrypt";
@@ -171,6 +168,9 @@ export function TeachingCanvas({
         : selected === "Bob"
           ? "active"
           : "idle";
+
+  const activeCaption =
+    completed || playing ? scene.captionActive : scene.captionIdle;
 
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if ((e.target as Element).closest(".vt-participant, button")) return;
@@ -219,7 +219,7 @@ export function TeachingCanvas({
 
   return (
     <div
-      className="vt-canvas-shell"
+      className={`vt-canvas-shell ${isFullscreen ? "vt-canvas-fullscreen" : ""}`}
       data-playing={playing}
     >
       {/* Canvas top header bar */}
@@ -228,10 +228,10 @@ export function TeachingCanvas({
           <div className="vt-canvas-kicker">
             <span className="vt-kicker-badge">{scene.category}</span>
             <span className="vt-kicker-step">
-              Scene {scene.number} of 16 · Isometric diagram
+              Scene {scene.number} of 16 · 3D Isometric Stage
             </span>
           </div>
-          <h2>{scene.objective}</h2>
+          <h3>{scene.objective}</h3>
         </div>
         <div className="vt-canvas-metrics">
           {metrics.slice(0, 3).map((m) => (
@@ -256,7 +256,7 @@ export function TeachingCanvas({
       {/* Main large 3D-oriented interactive SVG stage */}
       <div
         className="vt-canvas-stage vt-3d-viewport"
-        onPointerDown={event=>{if(event.pointerType!=="touch")handlePointerDown(event);}}
+        onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={() => {
           dragRef.current = null;
@@ -265,6 +265,10 @@ export function TeachingCanvas({
           dragRef.current = null;
         }}
         onDoubleClick={handleReset}
+        onWheel={(e) => {
+          e.preventDefault();
+          setZoom((z) => Math.max(0.8, Math.min(1.45, z - e.deltaY * 0.001)));
+        }}
       >
         <div
           className="vt-3d-plane"
@@ -276,7 +280,7 @@ export function TeachingCanvas({
             viewBox="0 0 920 440"
             className="vt-canvas-svg"
             role="group"
-            aria-label={`${scene.title} isometric diagram`}
+            aria-label={`${scene.title} 3D isometric visualization`}
           >
             <defs>
               {/* Soft isometric floor diamonds */}
@@ -363,17 +367,17 @@ export function TeachingCanvas({
                   className={playing || completed ? "vt-dash-flow" : ""}
                   style={{
                     animationDuration: flowDuration,
-                    animationPlayState: playing && !reducedMotion ? "running" : "paused",
+                    animationPlayState: playing ? "running" : "paused",
                   }}
                   markerEnd="url(#vt-arrow-green)"
                 />
                 {[
-                  { x: 135, y: 170, title: "Prime p", val: values.p ?? "—", active: semanticEvent ? semanticEvent.operands.includes("p") : scene.number >= 3 },
-                  { x: 135, y: 315, title: "Prime q", val: values.q ?? "—", active: semanticEvent ? semanticEvent.operands.includes("q") : scene.number >= 3 },
-                  { x: 390, y: 170, title: "Modulus n", val: values.n ?? "—", active: semanticEvent ? semanticEvent.operands.includes("n") : scene.number >= 4 },
-                  { x: 390, y: 315, title: "Totient φ(n)", val: values.phi ?? "—", active: semanticEvent ? semanticEvent.operands.includes("phi") : scene.number >= 5 },
-                  { x: 615, y: 170, title: "Public e", val: values.e ?? "—", active: semanticEvent ? semanticEvent.operands.includes("e") : scene.number >= 6 },
-                  { x: 615, y: 315, title: "Private d", val: values.d ?? "—", active: semanticEvent ? semanticEvent.operands.includes("d") : scene.number >= 7 },
+                  { x: 135, y: 170, title: "Prime p", val: values.p ?? "—", active: scene.number >= 3 },
+                  { x: 135, y: 315, title: "Prime q", val: values.q ?? "—", active: scene.number >= 3 },
+                  { x: 390, y: 170, title: "Modulus n", val: values.n ?? "—", active: scene.number >= 4 },
+                  { x: 390, y: 315, title: "Totient φ(n)", val: values.phi ?? "—", active: scene.number >= 5 },
+                  { x: 615, y: 170, title: "Public e", val: values.e ?? "—", active: scene.number >= 6 },
+                  { x: 615, y: 315, title: "Private d", val: values.d ?? "—", active: scene.number >= 7 },
                   { x: 795, y: 170, title: "Public Key", val: values.publicKey ?? "—", active: scene.number >= 8 },
                   { x: 795, y: 315, title: "Private Key", val: values.privateKey ?? "—", active: scene.number >= 8 },
                 ].map((node) => (
@@ -382,7 +386,7 @@ export function TeachingCanvas({
                     className="vt-participant"
                     role="button"
                     tabIndex={0}
-                    onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onSelect(node.title);}}}
+                    aria-label={`${node.title}: ${node.val}`}
                     onClick={() => onSelect(node.title)}
                     style={{ cursor: "pointer" }}
                   >
@@ -439,7 +443,7 @@ export function TeachingCanvas({
                         x="0"
                         y="16"
                         textAnchor="middle"
-                        fill={node.active ? "#edf6e6" : "#a9bd9d"}
+                        fill={node.active ? "#edf6e6" : "#6b7867"}
                         fontSize="15"
                         fontFamily="JetBrains Mono, monospace"
                         fontWeight="700"
@@ -519,7 +523,7 @@ export function TeachingCanvas({
                   className="vt-dash-flow"
                   style={{
                     animationDuration: flowDuration,
-                    animationPlayState: playing && !reducedMotion ? "running" : "paused",
+                    animationPlayState: playing ? "running" : "paused",
                   }}
                   markerEnd="url(#vt-arrow-green)"
                 />
@@ -533,7 +537,7 @@ export function TeachingCanvas({
                 >
                   {values.ciphertext
                     ? `Ciphertext c = ${values.ciphertext}`
-                    : "Encrypted communication pathway"}
+                    : "Encrypted 3D pathway"}
                 </text>
 
                 {/* Return 3D Arched Bob -> Alice public-key pathway */}
@@ -547,7 +551,7 @@ export function TeachingCanvas({
                   className="vt-dash-flow-reverse"
                   style={{
                     animationDuration: flowDuration,
-                    animationPlayState: playing && !reducedMotion ? "running" : "paused",
+                    animationPlayState: playing ? "running" : "paused",
                   }}
                   markerEnd="url(#vt-arrow-soft)"
                 />
@@ -566,14 +570,14 @@ export function TeachingCanvas({
 
                 {/* Floating 3D traveling packet pill along Alice -> Bob arc */}
                 {(playing || completed) &&
-                  (semanticEvent ? semanticEvent.edge === "alice-bob" : (isSend || isEncrypt || isDecrypt || scene.slug === "start" || scene.slug === "actors")) && (
-                    <g transform={playing && !reducedMotion ? undefined : "translate(648 180)"}>
-                      {playing && !reducedMotion && <animateMotion
+                  (isSend || isEncrypt || isDecrypt || scene.slug === "start" || scene.slug === "actors") && (
+                    <g>
+                      <animateMotion
                         dur={packetDuration}
                         repeatCount={playing ? "indefinite" : "1"}
                         fill="freeze"
                         path="M272 180 Q460 72 648 180"
-                      />}
+                      />
                       <rect
                         x="-56"
                         y="-16"
@@ -602,13 +606,13 @@ export function TeachingCanvas({
 
                 {/* Floating 3D traveling public key along Bob -> Alice arc */}
                 {(playing || completed) && isShare && (
-                  <g transform={playing && !reducedMotion ? undefined : "translate(272 238)"}>
-                      {playing && !reducedMotion && <animateMotion
+                  <g>
+                    <animateMotion
                       dur={packetDuration}
                       repeatCount={playing ? "indefinite" : "1"}
                       fill="freeze"
                       path="M648 238 Q460 296 272 238"
-                    />}
+                    />
                     <rect
                       x="-60"
                       y="-16"
@@ -764,13 +768,57 @@ export function TeachingCanvas({
           </svg>
         </div>
 
+        {/* Centered Paused overlay pill */}
+        {!playing && (
+          <button
+            type="button"
+            className="vt-paused-overlay"
+            onClick={onTogglePlay}
+            aria-label="Resume animation"
+          >
+            ▶ Paused
+          </button>
+        )}
+
+        {/* Bottom overlay legend, caption, and camera tools */}
         <div className="vt-canvas-overlay-bottom">
-          <span className="vt-canvas-legend">Drag to tilt view</span>
-          <div className="vt-canvas-tools" aria-label="View controls">
-            <button type="button" className="vt-canvas-btn" onClick={()=>setRot(value=>({...value,y:Math.max(-34,value.y-10)}))}>Tilt left</button>
-            <button type="button" className="vt-canvas-btn" onClick={()=>setRot(value=>({...value,y:Math.min(34,value.y+10)}))}>Tilt right</button>
-            <button type="button" className="vt-canvas-btn" onClick={()=>setZoom(value=>Math.min(1.45,value+0.1))}>Zoom in</button>
-            <button type="button" className="vt-canvas-btn" onClick={handleReset} disabled={!isTransformed}>Reset view</button>
+          <div className="vt-canvas-legend">
+            <span className="vt-dot" />
+            <span>
+              {playing
+                ? "Drag to orbit 3D · scroll to zoom · double-click to reset"
+                : "Paused · drag to orbit 3D · click Resume"}
+            </span>
+          </div>
+          {showCaptions && (
+            <div className="vt-caption-pill" role="status" aria-live="polite">
+              {activeCaption}
+            </div>
+          )}
+          <div className="vt-canvas-tools">
+            <button
+              type="button"
+              className="vt-canvas-btn"
+              onClick={onTogglePlay}
+            >
+              {playing ? "Pause" : "Play"}
+            </button>
+            {isTransformed && (
+              <button
+                type="button"
+                className="vt-canvas-btn"
+                onClick={handleReset}
+              >
+                Reset view
+              </button>
+            )}
+            <button
+              type="button"
+              className="vt-canvas-btn"
+              onClick={onToggleFullscreen}
+            >
+              {isFullscreen ? "Exit" : "Expand"}
+            </button>
           </div>
         </div>
       </div>

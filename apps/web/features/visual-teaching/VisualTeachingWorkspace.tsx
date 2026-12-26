@@ -2,11 +2,6 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useIdentity } from "@/components/identity-context";
-import { defaultDraft, experimentTransfer, lessonPath, sceneIntent, transferLink, validScene, type RsaDraft } from "@/lib/experiment-transfer";
-import type { WorkbenchEvent } from "../../../../packages/contracts/workbench";
 import {
   isPrime,
   primeChoices,
@@ -20,11 +15,7 @@ import { api } from "@/lib/api";
 import type { Lesson, Progress } from "@/lib/types";
 import { rsaScenes } from "./scene-registry";
 import { TeachingCanvas, type TeachingValues } from "./TeachingCanvas";
-import { MathematicsProof } from "./MathematicsProof";
-import { proofEvents, sceneDescriptors, type RendererMode } from "./scene-model";
 import "./teaching.css";
-
-const SpatialProof = dynamic(() => import("./SpatialProof").then(module=>module.SpatialProof), {ssr:false, loading:()=> <p role="status" className="vt-spatial-loading">Loading spatial visualization...</p>});
 
 const quizQuestions = [
   {
@@ -56,145 +47,65 @@ const quizQuestions = [
 ];
 
 export function VisualTeachingWorkspace() {
-  const user = useIdentity();
-  const account = user?.id;
-  const pathname = usePathname();
-  const search = useSearchParams();
-  const router = useRouter();
-  const intent = sceneIntent(pathname, new URLSearchParams(search.toString()));
-  const [resume, setResume] = useState("start");
-  const activeScene = intent ?? resume;
-  const sceneIndex = Math.max(0, rsaScenes.findIndex(({ slug }) => slug === activeScene));
-  const [localReviewed, setLocalReviewed] = useState<Set<string>>(() => new Set());
-  const [records, setRecords] = useState<Progress[]>([]);
+  const [sceneIndex, setSceneIndex] = useState(0);
+  const [completed, setCompleted] = useState<Set<string>>(() => new Set());
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [draft, setDraft] = useState<RsaDraft>(defaultDraft);
+  const [draft, setDraft] = useState({
+    p: "61",
+    q: "53",
+    e: "17",
+    m: "65",
+  });
   const [bits, setBits] = useState(6);
-  const [loaded, setLoaded] = useState(false);
-  const [syncError, setSyncError] = useState("");
-  const [runEvent, setRunEvent] = useState<WorkbenchEvent>();
-  const [pendingReview, setPendingReview] = useState("");
   const [trustCase, setTrustCase] = useState<Scenario>("normal");
   const [trustVerdict, setTrustVerdict] = useState<
     "trusted" | "rejected" | undefined
   >();
-  const [playing, setPlaying] = useState(false);
-  const [cursor, setCursor] = useState(-1);
-  const [renderer, setRenderer] = useState<RendererMode>();
-  const [fallbackMessage, setFallbackMessage] = useState("");
+  const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
+  const [guided, setGuided] = useState(true);
   const [captions, setCaptions] = useState(true);
   const [voiceOn, setVoiceOn] = useState(false);
-  const [voiceSupported, setVoiceSupported] = useState(false);
-  useEffect(()=>{queueMicrotask(()=>setVoiceSupported("speechSynthesis" in window));},[]);
   const [navCollapsed, setNavCollapsed] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
-  const [tab, setTab] = useState<"explain" | "inspect">("explain");
+  const [tab, setTab] = useState<"explain" | "inspect" | "scenes">("explain");
   const [selected, setSelected] = useState<string | undefined>();
+  const [query, setQuery] = useState("");
+  const [opOutput, setOpOutput] = useState("");
   const [opError, setOpError] = useState("");
   const [answers, setAnswers] = useState<number[]>([-1, -1, -1]);
   const [assessmentScore, setAssessmentScore] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const autoTimer = useRef<number | null>(null);
-  const runToken = useRef(0);
-  const expandButton = useRef<HTMLButtonElement>(null);
 
   const scene = rsaScenes[sceneIndex];
-  const descriptor = sceneDescriptors[sceneIndex];
-  const proofEnabled = search.get("hybrid") === "1" && descriptor.proof;
-  const mode = renderer ?? descriptor.mode;
-  const fallback = useCallback(()=>{
-    setRenderer("isometric");
-    setFallbackMessage("Spatial rendering unavailable. Isometric diagram selected; your event and inputs are preserved.");
-  },[]);
 
-  const completed = new Set(localReviewed);
-  for (const record of records) {
-    if (record.status !== "reviewed") continue;
-    const lesson = lessons.find(({ id }) => id === record.lesson_id);
-    if (lesson) completed.add(lesson.slug);
-  }
-
+  // Load lesson metadata & progress from backend (gracefully falls back offline)
   useEffect(() => {
-    let active = true;
-    queueMicrotask(() => {
-      if (!active) return;
-      try {
-        const stored = JSON.parse(localStorage.getItem(`cipherlab-teaching-v1:${account}`) ?? "null");
-        if (stored?.version === 1) {
-          if (validScene(stored.scene)) setResume(stored.scene);
-          if (stored.draft && Object.keys(defaultDraft).every(key => typeof stored.draft[key] === "string" && /^\d{0,9}$/.test(stored.draft[key]))) {
-            const {p,q,e,m} = stored.draft;
-            setDraft({p,q,e,m});
-          }
-          if (Number.isInteger(stored.bits) && stored.bits >= 3 && stored.bits <= 8) setBits(stored.bits);
-          if (Array.isArray(stored.answers) && stored.answers.length === 3 &&
-            stored.answers.every((value: unknown) => typeof value === "number" && [-1, 0, 1, 2].includes(value))) setAnswers(stored.answers);
-          if (validScene(stored.pendingReview)) {
-            setPendingReview(stored.pendingReview);
-            setSyncError("Review pending server sync.");
-          }
-        } else if (stored === null && account) {
-          const legacy = JSON.parse(localStorage.getItem(`cipherlab-wise-unified-v1:${account}`) ?? "null");
-          if (legacy?.version === 1 && legacy.lesson) {
-            const { index, draft: prior } = legacy.lesson;
-            if (Number.isInteger(index) && rsaScenes[index]) setResume(rsaScenes[index].slug);
-            const started = index > 0 || legacy.lesson.done?.length > 0 ||
-              (prior && [prior.p, prior.q, prior.e, prior.message, prior.bits].join(",") !== "5,11,3,7,4");
-            if (started && prior && ["p", "q", "e", "message"].every(key => typeof prior[key] === "string" && /^\d{1,9}$/.test(prior[key]))) {
-              setDraft({p: prior.p, q: prior.q, e: prior.e, m: prior.message});
-              if (/^[3-8]$/.test(prior.bits)) setBits(Number(prior.bits));
-            }
-          }
-        }
-      } catch {
-        // A fresh, visible draft is available if browser storage cannot be read.
-      }
-      setLoaded(true);
-    });
     api<Lesson[]>("/modules/rsa/lessons")
-      .then(value => { if (active) setLessons(value); })
-      .catch(() => { if (active) setSyncError("Lesson metadata unavailable."); });
+      .then(setLessons)
+      .catch(() => {});
     api<Progress[]>("/progress?domain=cryptography")
-      .then(value => {
-        if (!active) return;
-        setRecords(value);
-        const scored = value.find(record => record.assessment_score != null);
-        if (scored) setAssessmentScore(prior => prior ?? scored.assessment_score ?? null);
+      .then((records) => {
+        const done = new Set<string>();
+        for (const r of records) {
+          if (r.assessment_score != null) setAssessmentScore(r.assessment_score);
+          if (r.status === "reviewed") done.add(r.lesson_id);
+        }
+        // Map reviewed lesson IDs to slugs once lessons arrive
+        if (done.size) {
+          setLessons((curr) => {
+            const matched = new Set<string>();
+            for (const l of curr) {
+              if (done.has(l.id)) matched.add(l.slug);
+            }
+            if (matched.size) setCompleted((prev) => new Set([...prev, ...matched]));
+            return curr;
+          });
+        }
       })
-      .catch(() => { if (active) setSyncError("Saved progress unavailable."); });
-    return () => { active = false; };
-  }, [account]);
-
-  useEffect(() => {
-    if (!account || !loaded) return;
-    try {
-      localStorage.setItem(`cipherlab-teaching-v1:${account}`, JSON.stringify({
-        version: 1, scene: activeScene, draft, bits, answers, pendingReview,
-      }));
-    } catch {
-      // The active draft remains available for this visit.
-    }
-  }, [account, activeScene, answers, bits, draft, loaded, pendingReview]);
-
-  function clearResult() {
-    runToken.current++;
-    setCursor(-1);
-    setPlaying(false);
-    setBusy(false);
-    setOpError("");
-    setRunEvent(undefined);
-    setTrustVerdict(undefined);
-  }
-
-  function sendExperiment(target: "studio" | "sandbox") {
-    try {
-      if (!account || !loaded) throw new Error("Wait for your learning draft to load before transferring.");
-      router.push(transferLink(account, experimentTransfer(draft, bits, "teaching", target, scene.slug)));
-    } catch (error) {
-      setOpError((error as Error).message);
-    }
-  }
+      .catch(() => {});
+  }, []);
 
   // Live computed RSA values (never hardcoded!)
   const computed = useMemo(() => {
@@ -258,95 +169,73 @@ export function VisualTeachingWorkspace() {
     };
   }, []);
 
-  const goToScene = useCallback((index: number) => {
-    const next = rsaScenes[Math.max(0, Math.min(rsaScenes.length - 1, index))].slug;
-    if (next !== activeScene) window.history.pushState(null, "", lessonPath(next)+(proofEnabled && sceneDescriptors.find(item=>item.id===next)?.proof ? "?hybrid=1" : ""));
-    setCursor(-1);
-    setRenderer(undefined);
-    setFallbackMessage("");
-    runToken.current++;
-    setPlaying(false);
-    setBusy(false);
-    setOpError("");
-    setRunEvent(undefined);
-    setTrustVerdict(undefined);
-    setSelected(undefined);
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  }, [activeScene, proofEnabled]);
-
-  const semanticEvents = useMemo(()=>proofEnabled && computed.data && runEvent?.operation===scene.slug && runEvent.state==="completed" ? proofEvents(scene.slug,computed.data,runEvent.runId) : [],[proofEnabled,computed.data,runEvent,scene.slug]);
-  const activeSemanticEvent = semanticEvents[cursor];
-  const activeEvent = activeSemanticEvent ?? (runEvent?.operation === scene.slug ? runEvent : undefined);
-  const isPlaying = playing && activeEvent?.state === "completed";
-  const activeCaption = activeEvent?.state === "failed" ? activeEvent.reason ?? "Operation failed" :
-    activeEvent?.state === "completed" ? activeEvent.value ?? scene.captionActive :
-    activeEvent?.state === "running" ? "Computing the current operation." : scene.captionIdle;
-
-  // Playback duration controls visualization only. Calculations determine event outcomes.
+  // Optional guided auto-advance when playing
   useEffect(() => {
-    if (!isPlaying) {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (!playing) {
+      if (autoTimer.current) window.clearTimeout(autoTimer.current);
       return;
     }
-    speak(activeCaption);
-    autoTimer.current = window.setTimeout(() => {
-      if (proofEnabled && cursor < semanticEvents.length - 1) setCursor(value=>value+1);
-      else setPlaying(false);
-    }, (proofEnabled ? 2200 : 4500) / speed);
+    speak(`${scene.title}. ${scene.captionActive}`);
+    if (guided && sceneIndex < rsaScenes.length - 1) {
+      autoTimer.current = window.setTimeout(() => {
+        setSceneIndex((i) => Math.min(rsaScenes.length - 1, i + 1));
+      }, 4500 / speed);
+    }
     return () => {
       if (autoTimer.current) window.clearTimeout(autoTimer.current);
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     };
-  }, [isPlaying, activeCaption, speed, speak, proofEnabled, cursor, semanticEvents.length]);
+  }, [playing, sceneIndex, speed, guided, scene.title, scene.captionActive, speak]);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && fullscreen) {
-        setFullscreen(false);
-        expandButton.current?.focus();
-      }
-      const target = event.target as HTMLElement | null;
-      if (target?.closest("input, textarea, select, button, a, [role=button], [contenteditable=true]")) return;
-      if (event.key === "ArrowRight") goToScene(sceneIndex + 1);
-      if (event.key === "ArrowLeft") goToScene(sceneIndex - 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [fullscreen, goToScene, sceneIndex]);
-
-  async function markLessonReviewed(slug: string) {
-    setPendingReview(slug);
-    setSyncError("Syncing review to your account.");
-    try {
-      const available = lessons.length ? lessons : await api<Lesson[]>("/modules/rsa/lessons");
-      if (!lessons.length) setLessons(available);
-      const lesson = available.find((l) => l.slug === slug);
-      if (!lesson) throw new Error("Lesson metadata unavailable.");
-      await api(`/progress/${lesson.id}`, {method: "PUT", body: JSON.stringify({status: "reviewed"})});
-      setLocalReviewed(previous => new Set([...previous, slug]));
-      setPendingReview("");
-      setSyncError("");
-    } catch {
-      setPendingReview(slug);
-      setSyncError("Review pending. Sync failed.");
+  function goToScene(index: number) {
+    setSceneIndex(Math.max(0, Math.min(rsaScenes.length - 1, index)));
+    setOpOutput("");
+    setOpError("");
+    setSelected(undefined);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
     }
   }
 
-  async function runSceneOperation(review = true, animate = false) {
-    const token = ++runToken.current;
-    if (scene.slug === "assessment" && !review) return;
-    if (review && pendingReview && pendingReview !== scene.slug) {
-      setSyncError("Sync the previous review before marking another scene.");
-      return;
+  // Classroom keyboard shortcuts: Space play/pause, ←/→ step scenes
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(target.tagName)
+      )
+        return;
+      if (e.key === " ") {
+        e.preventDefault();
+        setPlaying((p) => !p);
+      } else if (e.key === "ArrowRight") {
+        setSceneIndex((i) => Math.min(rsaScenes.length - 1, i + 1));
+      } else if (e.key === "ArrowLeft") {
+        setSceneIndex((i) => Math.max(0, i - 1));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  async function markLessonReviewed(slug: string) {
+    setCompleted((prev) => new Set([...prev, slug]));
+    const lesson = lessons.find((l) => l.slug === slug);
+    if (!lesson) return;
+    try {
+      await api(`/progress/${lesson.id}`, {
+        method: "PUT",
+        body: JSON.stringify({ status: "reviewed" }),
+      });
+    } catch {
+      // Keep local completion visible when offline
     }
-    setPlaying(false);
-    setCursor(-1);
+  }
+
+  async function runSceneOperation() {
     setBusy(true);
-    const runId = crypto.randomUUID();
-    setRunEvent({version: 1, runId, sequence: 1, operation: scene.slug, state: "running"});
     setOpError("");
     try {
-      let output: string;
       if (scene.slug === "primes") {
         if (!/^\d{1,9}$/.test(draft.p) || !/^\d{1,9}$/.test(draft.q))
           throw new Error("Enter whole-number primes.");
@@ -354,27 +243,36 @@ export function VisualTeachingWorkspace() {
           q = BigInt(draft.q);
         if (!isPrime(p) || !isPrime(q) || p === q)
           throw new Error("Choose two distinct prime numbers.");
-        output = `p = ${p}, q = ${q}`;
+        setOpOutput(`p = ${p}, q = ${q}`);
       } else if (scene.kind === "trust") {
         const res = rsaExperiment(draft.p, draft.q, draft.e, draft.m);
         const check = await verifyCertificate(
           scene.slug === "authority" ? "normal" : trustCase,
           `(${res.e}, ${res.n})`,
         );
-        if (token !== runToken.current) return;
         setTrustVerdict(check.trusted ? "trusted" : "rejected");
-        output = `${check.trusted ? "Trusted" : "Rejected"} - ${check.record.issuer} - ${check.record.subject}`;
+        setOpOutput(
+          `${check.trusted ? "Trusted" : "Rejected"} · ${check.record.issuer} · ${check.record.subject}`,
+        );
       } else if (scene.slug === "assessment") {
         if (answers.some((a) => a < 0))
           throw new Error("Answer all three questions before submitting.");
         const lesson = lessons.find((l) => l.slug === "assessment");
-        if (!lesson) throw new Error("Assessment metadata unavailable. Try again after reconnecting.");
-        const saved = await api<Progress>(`/progress/${lesson.id}/assessment`, {
-          method: "POST", body: JSON.stringify({ answers }),
-        });
-        if (token !== runToken.current) return;
-        setAssessmentScore(saved.assessment_score ?? null);
-        output = `Score recorded: ${saved.assessment_score ?? 0} / 3`;
+        if (lesson) {
+          const saved = await api<Progress>(`/progress/${lesson.id}/assessment`, {
+            method: "POST",
+            body: JSON.stringify({ answers }),
+          });
+          setAssessmentScore(saved.assessment_score ?? 0);
+          setOpOutput(`Score recorded: ${saved.assessment_score ?? 0} / 3`);
+        } else {
+          const localScore = answers.reduce(
+            (acc, ans, i) => acc + (ans === quizQuestions[i].answer ? 1 : 0),
+            0,
+          );
+          setAssessmentScore(localScore);
+          setOpOutput(`Checked locally: ${localScore} / 3`);
+        }
       } else {
         const res = rsaExperiment(draft.p, draft.q, draft.e, draft.m);
         const map: Record<string, string> = {
@@ -389,45 +287,30 @@ export function VisualTeachingWorkspace() {
           decrypt: `m′ = ${res.recovered} (${res.recovered === String(BigInt(draft.m)) ? "verified" : "mismatch"})`,
           summary: `p=${res.p}, q=${res.q}, n=${res.n}, e=${res.e}, d=${res.d}, c=${res.ciphertext}, m′=${res.recovered}`,
         };
-        output = map[scene.slug] ?? (scene.slug === "start" ? `Bob owns private d = ${res.d}; Alice uses public (${res.e}, ${res.n}).` : `Alice sends ciphertext ${res.ciphertext} to Bob; the channel is observable.`);
+        setOpOutput(map[scene.slug] ?? "Step completed.");
       }
-      if (token !== runToken.current) return;
-      setRunEvent({version: 1, runId, sequence: 2, operation: scene.slug, state: "completed", value: output});
-      if (proofEnabled) setCursor(0);
-      if (animate) setPlaying(true);
-      if (review) await markLessonReviewed(scene.slug);
+      setPlaying(true);
+      await markLessonReviewed(scene.slug);
     } catch (err) {
-      if (token !== runToken.current) return;
-      const reason = (err as Error).message;
-      setRunEvent({version: 1, runId, sequence: 2, operation: scene.slug, state: "failed", reason});
-      setOpError(reason);
+      setOpError((err as Error).message);
     } finally {
-      if (token === runToken.current) setBusy(false);
+      setBusy(false);
     }
   }
 
-  function stepPlayback() {
-    setPlaying(false);
-    if (proofEnabled && semanticEvents.length) setCursor(value=>Math.min(semanticEvents.length-1,value+1));
-    else void runSceneOperation(false);
-  }
-
-  function selectParticipant(name: string) {
-    setSelected(name);
-    setTab("inspect");
-  }
-
-  function togglePlayback() {
-    if (isPlaying) setPlaying(false);
-    else if (activeEvent?.state === "completed") setPlaying(true);
-    else void runSceneOperation(false, true);
-  }
+  const filteredScenes = rsaScenes.filter((s) =>
+    `${s.title} ${s.shortTitle} ${s.category}`
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
 
   const completedCount = Math.min(rsaScenes.length, completed.size);
   const pct = Math.round((completedCount / rsaScenes.length) * 100);
+  const voiceSupported =
+    typeof window !== "undefined" && "speechSynthesis" in window;
 
   return (
-    <div className={`vt-shell ${navCollapsed ? "vt-nav-collapsed" : ""}`} data-execution-state={runEvent?.operation === scene.slug ? runEvent.state : computed.data ? "ready" : "invalid"}>
+    <div className={`vt-shell ${navCollapsed ? "vt-nav-collapsed" : ""}`}>
       {/* Left Curriculum Navigator */}
       <aside className="vt-curriculum" aria-label="Curriculum navigator">
         <div className="vt-course-head">
@@ -442,19 +325,53 @@ export function VisualTeachingWorkspace() {
               ‹
             </button>
           </div>
+          <span className="vt-course-meta">
+            {completedCount} / {rsaScenes.length} scenes reviewed
+          </span>
           <div className="vt-progress-track" aria-hidden="true">
             <div className="vt-progress-fill" style={{ width: `${pct}%` }} />
           </div>
         </div>
 
+        <input
+          type="search"
+          className="vt-search-input"
+          placeholder="Search concepts…"
+          aria-label="Search curriculum scenes"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+
         <div className="vt-chapter">
-          <h3>Asymmetric Cryptography</h3>
-          <p>RSA: 16 guided scenes</p>
-          {[...new Set(rsaScenes.map(item=>item.category))].map(category => (
-            <p key={category} className="vt-chapter-title" data-current={category===scene.category?"true":undefined}>{category}</p>
-          ))}
-          <button type="button" className="vt-pb-chip" onClick={()=>document.querySelector<HTMLButtonElement>('.vt-timeline [aria-current="step"]')?.focus()}>Scene navigator</button>
+          <div className="vt-chapter-title">Asymmetric · RSA</div>
+          {filteredScenes.map((s) => {
+            const idx = s.number - 1;
+            const isCurr = idx === sceneIndex;
+            const isDone = completed.has(s.slug);
+            return (
+              <button
+                key={s.slug}
+                type="button"
+                className="vt-chapter-item"
+                aria-current={isCurr ? "step" : undefined}
+                onClick={() => goToScene(idx)}
+              >
+                <span style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+                  <span
+                    className={`vt-scene-dot ${isDone ? "done" : isCurr ? "active" : ""}`}
+                    aria-hidden="true"
+                  >
+                    {isDone ? "✓" : s.number}
+                  </span>
+                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {s.shortTitle}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
+
         <div className="vt-chapter">
           <div className="vt-chapter-title">Planned chapters</div>
           <button type="button" className="vt-chapter-item" disabled>
@@ -475,7 +392,6 @@ export function VisualTeachingWorkspace() {
               {scene.category}
             </p>
             <h1>{scene.title}</h1>
-            <p className="vt-course-meta">{completedCount} / {rsaScenes.length} scenes reviewed</p>
           </div>
           <div className="vt-header-actions">
             {navCollapsed && (
@@ -494,12 +410,20 @@ export function VisualTeachingWorkspace() {
             >
               Dashboard
             </Link>
-            <button type="button" className="vt-pb-chip" disabled={!loaded} onClick={() => sendExperiment("studio")}>
+            <Link
+              className="vt-pb-chip"
+              style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+              href="/workspace/cryptography/studio"
+            >
               Studio
-            </button>
-            <button type="button" className="vt-pb-chip" disabled={!loaded} onClick={() => sendExperiment("sandbox")}>
+            </Link>
+            <Link
+              className="vt-pb-chip"
+              style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
+              href={`/workspace/cryptography/sandbox?p=${draft.p}&q=${draft.q}&e=${draft.e}&m=${draft.m}`}
+            >
               Sandbox
-            </button>
+            </Link>
             <Link
               className="vt-pb-chip"
               style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
@@ -511,25 +435,24 @@ export function VisualTeachingWorkspace() {
         </header>
 
         {/* Unified Floating Center Card: Canvas + Timeline + Playback Bar (Pic-3) */}
-        <div className={`vt-center-card ${fullscreen ? "vt-expanded" : ""}`}>
-          {proofEnabled && <div className="vt-proof-controls vt-mode-switch" role="group" aria-label="Visualization mode">
-            {([['spatial','Spatial 3D'],['mathematics','Mathematics'],['hybrid','Hybrid'],['isometric','Isometric diagram']] as const).map(([value,label])=><button type="button" key={value} className="vt-pb-chip" aria-pressed={mode===value} onClick={()=>{setRenderer(value);setFallbackMessage("");}}>{label}</button>)}
-          </div>}
-          {fallbackMessage && proofEnabled && <p className="vt-fallback-message" role="status">{fallbackMessage}</p>}
-          {(!proofEnabled || mode === "isometric") ? <TeachingCanvas
+        <div className="vt-center-card">
+          <TeachingCanvas
             scene={scene}
             values={teachingValues}
-            playing={isPlaying}
-            completed={activeEvent?.state === "completed"}
-            semanticEvent={activeSemanticEvent}
+            playing={playing}
+            completed={completed.has(scene.slug)}
+            showCaptions={captions}
             selected={selected}
-            onSelect={selectParticipant}
+            onSelect={(name) => {
+              setSelected(name);
+              setTab("inspect");
+            }}
+            onTogglePlay={() => setPlaying((p) => !p)}
+            isFullscreen={fullscreen}
+            onToggleFullscreen={() => setFullscreen((f) => !f)}
             speed={speed}
-          /> : <div className={`vt-proof-stage ${mode === "hybrid" ? "vt-hybrid-stage" : ""}`}>
-            {(mode === "spatial" || mode === "hybrid") && <SpatialProof event={activeSemanticEvent} playing={isPlaying} speed={speed} selected={selected} onSelect={selectParticipant} onUnavailable={fallback}/>}
-            {(mode === "mathematics" || mode === "hybrid") && <MathematicsProof scene={scene.slug} draft={draft} event={activeSemanticEvent} events={semanticEvents} ready={loaded && !busy} error={computed.error} onChange={(field,value)=>{clearResult();setDraft(prior=>({...prior,[field]:value}));}}/>}
-          </div>}
-          {captions && <section className="vt-caption-area" aria-label="Scene caption" role="region"><strong>Caption</strong><p role="status" data-execution-state={activeEvent?.state} data-run-id={activeEvent?.runId}>{activeCaption}</p></section>}
+          />
+
           {/* Horizontal 16-Scene Timeline */}
           <div className="vt-timeline-wrap">
             <nav className="vt-timeline" aria-label="Lesson scene timeline">
@@ -543,15 +466,13 @@ export function VisualTeachingWorkspace() {
                     type="button"
                     className={`vt-tstep ${isDone ? "done" : ""}`}
                     aria-current={isCurr ? "step" : undefined}
-                    title={s.title}
-                    onKeyDown={event=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault(); const next=event.key==="ArrowLeft"?idx-1:idx+1; goToScene(next); const buttons=event.currentTarget.parentElement?.querySelectorAll("button"); (buttons?.[Math.max(0,Math.min(rsaScenes.length-1,next))] as HTMLButtonElement | undefined)?.focus();}}}
+                    aria-label={`Scene ${s.number}: ${s.title}`}
                     onClick={() => goToScene(idx)}
                   >
-                    <span className="vt-sr-only">Scene {s.number}: </span>
-                    <span className="vt-tstep-circle" aria-hidden="true">
+                    <span className="vt-tstep-circle">
                       {isDone ? "✓" : s.number}
                     </span>
-                    <span>{s.shortTitle}</span>{isDone && <span className="vt-sr-only"> reviewed</span>}
+                    <span>{s.shortTitle}</span>
                   </button>
                 );
               })}
@@ -572,16 +493,28 @@ export function VisualTeachingWorkspace() {
               <span style={{ fontSize: "11.5px", fontWeight: 700, whiteSpace: "nowrap" }}>
                 {sceneIndex + 1}/{rsaScenes.length}
               </span>
-              <button type="button" className="vt-pb-chip" disabled={busy || !loaded || scene.kind === "quiz"} onClick={togglePlayback}>{isPlaying ? "Pause" : "Play"}</button>
-              <button type="button" className="vt-pb-chip" disabled={busy || !loaded || scene.kind === "quiz"} onClick={stepPlayback}>Step</button>
-              {proofEnabled && <><button type="button" className="vt-pb-chip" disabled={cursor<=0 || busy} onClick={()=>{setPlaying(false);setCursor(value=>value-1);}}>Back step</button><button type="button" className="vt-pb-chip" onClick={clearResult}>Reset</button></>}
+              <button
+                type="button"
+                className="vt-play-circle"
+                aria-label={playing ? "Pause animation" : "Play animation"}
+                onClick={() => setPlaying((p) => !p)}
+              >
+                {playing ? "❚❚" : "▶"}
+              </button>
+              <button
+                type="button"
+                className="vt-pb-chip"
+                aria-pressed={guided}
+                onClick={() => setGuided((g) => !g)}
+              >
+                Guided
+              </button>
             </div>
 
             <div className="vt-pb-group">
               <button
                 type="button"
                 className="vt-pb-chip"
-                aria-label="CC captions"
                 aria-pressed={captions}
                 onClick={() => setCaptions((c) => !c)}
               >
@@ -608,8 +541,23 @@ export function VisualTeachingWorkspace() {
                 <option value={1.5}>1.5×</option>
                 <option value={2}>2×</option>
               </select>
-              <button type="button" className="vt-pb-chip" disabled={busy || !loaded || scene.kind === "quiz"} onClick={()=>void runSceneOperation(false,true)}>Replay</button>
-              <button ref={expandButton} type="button" className="vt-pb-chip" onClick={()=>setFullscreen(value=>!value)}>{fullscreen ? "Exit expanded view" : "Expand"}</button>
+              <button
+                type="button"
+                className="vt-pb-chip"
+                onClick={() => {
+                  setPlaying(false);
+                  requestAnimationFrame(() => setPlaying(true));
+                }}
+              >
+                Replay
+              </button>
+              <button
+                type="button"
+                className="vt-pb-chip"
+                onClick={() => setFullscreen((f) => !f)}
+              >
+                {fullscreen ? "Exit" : "Expand"}
+              </button>
               <button
                 type="button"
                 className="button primary"
@@ -626,16 +574,21 @@ export function VisualTeachingWorkspace() {
 
       {/* Right Companion Panel: Explain | Inspect | Scenes */}
       <aside className="vt-companion" aria-label="Lesson companion panel">
-        <div className="vt-tabs" role="group" aria-label="Lesson companion view">
-          {(["explain", "inspect"] as const).map((t) => (
+        <div className="vt-tabs" role="tablist">
+          {(["explain", "inspect", "scenes"] as const).map((t) => (
             <button
               key={t}
               type="button"
+              role="tab"
               className="vt-tab"
-              aria-pressed={tab === t}
+              aria-selected={tab === t}
               onClick={() => setTab(t)}
             >
-              {t === "explain" ? "Explain" : "Inspect"}
+              {t === "explain"
+                ? "Explain"
+                : t === "inspect"
+                  ? "Inspect"
+                  : `Scenes · ${rsaScenes.length}`}
             </button>
           ))}
         </div>
@@ -662,29 +615,24 @@ export function VisualTeachingWorkspace() {
                       Prime p
                       <input
                         value={draft.p}
-                      disabled={!loaded}
-                        onChange={(e) => {
-                          clearResult();
-                          setDraft((d) => ({ ...d, p: e.target.value }));
-                        }}
+                        onChange={(e) =>
+                          setDraft((d) => ({ ...d, p: e.target.value }))
+                        }
                       />
                     </label>
                     <label>
                       Prime q
                       <input
                         value={draft.q}
-                      disabled={!loaded}
-                        onChange={(e) => {
-                          clearResult();
-                          setDraft((d) => ({ ...d, q: e.target.value }));
-                        }}
+                        onChange={(e) =>
+                          setDraft((d) => ({ ...d, q: e.target.value }))
+                        }
                       />
                     </label>
                     <label>
                       Bits
                       <select
                         value={bits}
-                        disabled={!loaded}
                         onChange={(e) => setBits(Number(e.target.value))}
                       >
                         {[3, 4, 5, 6, 7, 8].map((b) => (
@@ -695,12 +643,10 @@ export function VisualTeachingWorkspace() {
                     <button
                       type="button"
                       className="vt-pb-chip"
-                      disabled={!loaded}
                       onClick={() => {
                         const list = primeChoices(bits);
                         const i = Math.floor(Math.random() * list.length);
-                        clearResult();
-                          setDraft((d) => ({
+                        setDraft((d) => ({
                           ...d,
                           p: String(list[i]),
                           q: String(list[(i + 1) % list.length]),
@@ -717,11 +663,9 @@ export function VisualTeachingWorkspace() {
                     Public exponent e
                     <input
                       value={draft.e}
-                      disabled={!loaded}
-                      onChange={(e) => {
-                        clearResult();
-                          setDraft((d) => ({ ...d, e: e.target.value }));
-                      }}
+                      onChange={(e) =>
+                        setDraft((d) => ({ ...d, e: e.target.value }))
+                      }
                     />
                   </label>
                 )}
@@ -731,11 +675,9 @@ export function VisualTeachingWorkspace() {
                     Plaintext m
                     <input
                       value={draft.m}
-                      disabled={!loaded}
-                      onChange={(e) => {
-                        clearResult();
-                          setDraft((d) => ({ ...d, m: e.target.value }));
-                      }}
+                      onChange={(e) =>
+                        setDraft((d) => ({ ...d, m: e.target.value }))
+                      }
                     />
                   </label>
                 )}
@@ -770,12 +712,12 @@ export function VisualTeachingWorkspace() {
                           <button
                             key={opt}
                             type="button"
-                            className={`vt-quiz-option ${answers[qi] === oi ? "selected" : ""}`}
-                            aria-pressed={answers[qi] === oi}
-                            onClick={() => {
-                              clearResult();
-                              setAnswers(prev => prev.map((value, idx) => idx === qi ? oi : value));
-                            }}
+                            className={`vt-quiz-option ${answers[qi] === oi ? "correct" : ""}`}
+                            onClick={() =>
+                              setAnswers((prev) =>
+                                prev.map((v, idx) => (idx === qi ? oi : v)),
+                              )
+                            }
                           >
                             {opt}
                           </button>
@@ -789,7 +731,7 @@ export function VisualTeachingWorkspace() {
                   type="button"
                   className="button primary"
                   style={{ width: "100%", borderRadius: "9999px" }}
-                  disabled={busy || !loaded || !!(pendingReview && pendingReview !== scene.slug)}
+                  disabled={busy}
                   onClick={() => void runSceneOperation()}
                 >
                   {busy
@@ -800,20 +742,13 @@ export function VisualTeachingWorkspace() {
                         ? "Verify certificate"
                         : "Run & mark reviewed"}
                 </button>
-                {syncError && (
-                  <p className="vt-formula-box" role="status">
-                    {syncError} {pendingReview && !busy && (
-                      <button type="button" onClick={() => void markLessonReviewed(pendingReview)}>Retry progress sync</button>
-                    )}
-                  </p>
-                )}
-                {!captions && activeEvent?.state === "completed" && (
-                  <div className="vt-formula-box" role="status" data-execution-state={activeEvent.state} data-run-id={activeEvent.runId}>
-                    {activeEvent.value}
+                {opOutput && (
+                  <div className="vt-formula-box" role="status">
+                    {opOutput}
                   </div>
                 )}
                 {opError && (
-                  <p role="alert" className="vt-error">
+                  <p role="alert" style={{ color: "#a72027", fontWeight: 600 }}>
                     {opError}
                   </p>
                 )}
@@ -889,6 +824,41 @@ export function VisualTeachingWorkspace() {
             </>
           )}
 
+          {tab === "scenes" && (
+            <div style={{ display: "grid", gap: "8px" }}>
+              {rsaScenes.map((s) => {
+                const idx = s.number - 1;
+                const isCurr = idx === sceneIndex;
+                const isDone = completed.has(s.slug);
+                return (
+                  <button
+                    key={s.slug}
+                    type="button"
+                    className="vt-scene-list-item"
+                    aria-current={isCurr ? "step" : undefined}
+                    onClick={() => {
+                      goToScene(idx);
+                      setTab("explain");
+                    }}
+                  >
+                    <span
+                      className={`vt-scene-dot ${isDone ? "done" : isCurr ? "active" : ""}`}
+                    >
+                      {isDone ? "✓" : s.number}
+                    </span>
+                    <div>
+                      <strong style={{ display: "block", fontSize: "13px" }}>
+                        {s.title}
+                      </strong>
+                      <span style={{ fontSize: "12px", color: "var(--body)" }}>
+                        {s.objective}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </aside>
     </div>

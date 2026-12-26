@@ -1,15 +1,11 @@
 import hashlib
-import re
 import secrets
 from datetime import timedelta
 from typing import Annotated
-from urllib.parse import urlencode
 
-from authlib.common.errors import AuthlibBaseError
 from authlib.integrations.starlette_client import OAuth
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
-from httpx import HTTPError
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
@@ -22,8 +18,6 @@ router = APIRouter(prefix="/auth", tags=["identity"])
 DB = Annotated[Session, Depends(get_db)]
 COOKIE = "cipherlab_session"
 TTL = 8 * 3600
-DEV_EMAIL = "learner@cipherlab.invalid"
-PROTECTED_PATH = re.compile(r"/(?:dashboard|settings(?:/components)?|workspace(?:/[a-z0-9-]+)+)/?")
 oauth = OAuth()
 if settings.google_client_id:
     oauth.register(
@@ -33,21 +27,6 @@ if settings.google_client_id:
         server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
         client_kwargs={"scope": "openid email profile"},
     )
-
-
-def safe_destination(value: str | None) -> str:
-    if not isinstance(value, str) or len(value) > 1024:
-        return "/dashboard"
-    if any(ord(char) < 32 or char == "\\" for char in value):
-        return "/dashboard"
-    if not PROTECTED_PATH.fullmatch(re.split(r"[?#]", value, maxsplit=1)[0]):
-        return "/dashboard"
-    return value
-
-
-def google_retry(destination: str) -> RedirectResponse:
-    query = urlencode({"next": destination, "reason": "google"})
-    return RedirectResponse("/login?" + query, status_code=303)
 
 
 def token_hash(token: str) -> str:
@@ -64,19 +43,13 @@ def current_user(request: Request, db: DB) -> User:
     session = db.get(LoginSession, token_hash(token)) if token else None
     if not session or session.expires_at <= utcnow():
         raise HTTPException(401, "Authentication required")
-    user = db.get(User, session.user_id)
-    if not user or (settings.environment == "production" and user.email == DEV_EMAIL):
-        raise HTTPException(401, "Authentication required")
-    return user
+    return db.get(User, session.user_id)
 
 
 CurrentUser = Annotated[User, Depends(current_user)]
 
 
-def establish_session(db: Session, response: Response, user: User, request: Request):
-    previous = request.cookies.get(COOKIE)
-    if previous and (session := db.get(LoginSession, token_hash(previous))):
-        db.delete(session)
+def establish_session(db: Session, response: Response, user: User):
     token = secrets.token_urlsafe(32)
     db.add(
         LoginSession(
@@ -100,69 +73,59 @@ def establish_session(db: Session, response: Response, user: User, request: Requ
 @router.get("/options", response_model=AuthOptions)
 def options():
     return {
-        "development": settings.dev_auth and settings.environment in {"development", "test"},
+        "development": settings.dev_auth and settings.environment != "production",
         "google": bool(settings.google_client_id),
     }
 
 
 @router.post("/development", response_model=Identity, dependencies=[Depends(origin_check)])
-def development_login(request: Request, response: Response, db: DB):
-    if not settings.dev_auth or settings.environment not in {"development", "test"}:
+def development_login(response: Response, db: DB):
+    if not settings.dev_auth or settings.environment == "production":
         raise HTTPException(404, "Development login unavailable")
-    email = DEV_EMAIL
+    email = "learner@cipherlab.invalid"
     db.execute(
         insert(User)
         .values(email=email, display_name="Development learner")
         .on_conflict_do_nothing(index_elements=[User.email])
     )
     user = db.scalar(select(User).where(User.email == email))
-    establish_session(db, response, user, request)
+    establish_session(db, response, user)
     return user
 
 
 @router.get("/google")
-async def google_login(request: Request, next: str | None = None):
-    destination = safe_destination(next)
+async def google_login(request: Request):
     if not settings.google_client_id:
-        return google_retry(destination)
-    try:
-        response = await oauth.google.authorize_redirect(
-            request, settings.public_origin + "/api/v1/auth/google/callback"
-        )
-        request.session["return_to"] = destination
-        return response
-    except (AuthlibBaseError, HTTPError, KeyError, ValueError, TypeError):
-        request.session.clear()
-        return google_retry(destination)
+        raise HTTPException(503, "Google login is not configured")
+    return await oauth.google.authorize_redirect(
+        request, settings.public_origin + "/api/v1/auth/google/callback"
+    )
 
 
 @router.get("/google/callback")
 async def google_callback(request: Request, db: DB):
     if not settings.google_client_id:
-        return google_retry("/dashboard")
-    destination = safe_destination(request.session.get("return_to"))
+        raise HTTPException(503, "Google login is not configured")
     try:
         token = await oauth.google.authorize_access_token(request)
         info = token["userinfo"]
-        if info.get("email_verified") is not True or not info.get("sub") or not info.get("email"):
+        if not info.get("email_verified") or not info.get("sub"):
             raise ValueError("Unverified identity")
-    except (AuthlibBaseError, HTTPError, KeyError, ValueError, TypeError):
-        request.session.clear()
-        return google_retry(destination)
+    except Exception as exc:
+        raise HTTPException(401, "Google identity verification failed") from exc
     identity = db.get(ExternalIdentity, ("google", info["sub"]))
     if identity:
         user = db.get(User, identity.user_id)
     else:
         email = info["email"].lower()
         if db.scalar(select(User).where(User.email == email)):
-            request.session.clear()
-            return google_retry(destination)
+            raise HTTPException(409, "Account linking requires support")
         user = User(email=email, display_name=info.get("name", email)[:200])
         db.add(user)
         db.flush()
         db.add(ExternalIdentity(provider="google", subject=info["sub"], user_id=user.id))
-    response = RedirectResponse(destination, status_code=303)
-    establish_session(db, response, user, request)
+    response = RedirectResponse("/dashboard", status_code=303)
+    establish_session(db, response, user)
     request.session.clear()
     return response
 

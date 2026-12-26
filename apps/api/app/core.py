@@ -1,5 +1,3 @@
-from urllib.parse import urlsplit
-
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -18,22 +16,10 @@ class Settings(BaseSettings):
     def validate_security(self):
         if self.environment not in {"development", "test", "production"}:
             raise ValueError("Invalid environment")
-        origin = urlsplit(self.public_origin)
-        if (
-            origin.scheme not in {"http", "https"}
-            or not origin.hostname
-            or origin.username is not None
-            or origin.password is not None
-            or origin.path
-            or origin.query
-            or origin.fragment
-            or self.public_origin != f"{origin.scheme}://{origin.netloc}"
-        ):
-            raise ValueError("PUBLIC_ORIGIN must be a canonical HTTP(S) origin")
         if self.environment == "production" and (
             self.dev_auth
             or len(self.session_secret) < 32
-            or origin.scheme != "https"
+            or not self.public_origin.startswith("https://")
         ):
             raise ValueError(
                 "Production requires HTTPS, strong session secret and disabled dev auth"

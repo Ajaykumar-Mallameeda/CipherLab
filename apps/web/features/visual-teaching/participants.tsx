@@ -66,6 +66,7 @@ export function ParticipantIllustration({
       className="vt-participant"
       role="button"
       tabIndex={0}
+      aria-label={`${label}${sublabel ? ` (${sublabel})` : ""}${value ? `, ${value}` : ""}`}
       data-role={role}
       data-state={state}
       data-selected={selected}

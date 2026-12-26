@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/api";
-import { safeDestination } from "@/lib/auth-destination";
 import { ErrorMessage } from "@/components/ui";
 import { ThemeButton } from "@/components/theme-button";
 import { DomainVisual } from "@/components/domain-visuals";
@@ -17,8 +16,6 @@ export default function Login() {
   }>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [next, setNext] = useState("/dashboard");
-  const [notice, setNotice] = useState("");
 
   async function loadOptions() {
     setError("");
@@ -32,27 +29,15 @@ export default function Login() {
   }
 
   useEffect(() => {
-    let active = true;
-    const query = new URLSearchParams(window.location.search);
-    void api<{development: boolean; google: boolean}>("/auth/options")
-      .then(value => { if (active) setOptions(value); })
-      .catch(error => { if (active) setError(error.message); });
-    queueMicrotask(() => {
-      if (!active) return;
-      setNext(safeDestination(query.get("next")));
-      if (query.get("reason") === "expired") setNotice("Your session expired. Sign in to continue.");
-      if (query.get("reason") === "google") setNotice("Google sign-in could not be completed. Try again.");
-    });
-    return () => { active = false; };
+    void loadOptions();
   }, []);
 
   async function login() {
     setBusy(true);
     setError("");
-    setError("");
     try {
       await api("/auth/development", { method: "POST" });
-      router.replace(safeDestination(new URLSearchParams(window.location.search).get("next")));
+      router.replace("/dashboard");
     } catch (e) {
       setError(String(e));
     } finally {
@@ -103,7 +88,6 @@ export default function Login() {
                 workspace.
               </p>
 
-              {notice && <p role="alert">{notice}</p>}
               {error && (
                 <div className="stack">
                   <ErrorMessage message={error} />
@@ -122,7 +106,7 @@ export default function Login() {
               )}
 
               {options?.google && (
-                <a className="p1f-google-btn" href={`/api/v1/auth/google?${new URLSearchParams({next})}`}>
+                <a className="p1f-google-btn" href="/api/v1/auth/google">
                   <svg
                     width="18"
                     height="18"
@@ -152,7 +136,8 @@ export default function Login() {
 
               {options && !options.google && (
                 <p>
-                  Google sign-in is currently unavailable.
+                  Google sign-in is ready to enable once OAuth credentials are
+                  configured.
                 </p>
               )}
 

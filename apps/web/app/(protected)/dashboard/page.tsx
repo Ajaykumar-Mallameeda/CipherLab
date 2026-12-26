@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import type { Domain, Progress } from "@/lib/types";
 import { DomainIcon, DomainVisual } from "@/components/domain-visuals";
 
 export default function Dashboard() {
+  const router = useRouter();
   const [domains, setDomains] = useState<Domain[]>();
   const [activeSlug, setActiveSlug] = useState<string>("cryptography");
-  const [cryptoReviewed, setCryptoReviewed] = useState<number | null>(null);
+  const [cryptoReviewed, setCryptoReviewed] = useState<number>(0);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function Dashboard() {
         );
       })
       .catch(() => {
-        setCryptoReviewed(null);
+        setCryptoReviewed(0);
       });
   }, []);
 
@@ -85,7 +87,6 @@ export default function Dashboard() {
                       type="button"
                       role="option"
                       aria-selected={isActive}
-                      tabIndex={isActive ? 0 : -1}
                       data-active={isActive}
                       className="p1f-domain-row"
                       onMouseEnter={() => setActiveSlug(domain.slug)}
@@ -93,6 +94,9 @@ export default function Dashboard() {
                       onKeyDown={(e) => onListKeyDown(e, index)}
                       onClick={() => {
                         setActiveSlug(domain.slug);
+                        if (isAvailable) {
+                          router.push(`/workspace/${domain.slug}`);
+                        }
                       }}
                     >
                       <span className="p1f-domain-row-left">
@@ -135,7 +139,7 @@ export default function Dashboard() {
                     </span>
                     {active.slug === "cryptography" && (
                       <span className="p1f-progress-line">
-                        {cryptoReviewed === null ? "Progress unavailable" : `${Math.min(cryptoReviewed, 16)} / 16 scenes reviewed`}
+                        {Math.min(cryptoReviewed, 16)} / 16 scenes reviewed
                       </span>
                     )}
                   </div>

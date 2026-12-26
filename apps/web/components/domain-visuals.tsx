@@ -57,10 +57,7 @@ export function DomainIcon({ slug }: { slug: string }) {
   }
 }
 
-export function DomainVisual({ slug, exchange }: {
-  slug: string;
-  exchange?: {message: string; ciphertext: string; recovered: string} | null;
-}) {
+export function DomainVisual({ slug }: { slug: string }) {
   switch (slug) {
     case "cryptography":
       return (
@@ -98,7 +95,7 @@ export function DomainVisual({ slug, exchange }: {
             fontSize="11"
             fontFamily="JetBrains Mono, monospace"
           >
-            m = {exchange === undefined ? "65" : exchange?.message ?? "–"}
+            m = 65
           </text>
           <rect
             x="212"
@@ -128,13 +125,13 @@ export function DomainVisual({ slug, exchange }: {
             fontSize="11"
             fontFamily="JetBrains Mono, monospace"
           >
-            m = {exchange === undefined ? "65" : exchange?.recovered ?? "–"}
+            m = 65
           </text>
           <path
             d="M112 96h96"
             stroke="#9fe870"
             strokeWidth="2"
-            className={exchange === undefined ? "p1f-flow-line" : undefined}
+            className="p1f-flow-line"
           />
           <path
             d="M208 128h-96"
@@ -150,7 +147,7 @@ export function DomainVisual({ slug, exchange }: {
             fill="#163300"
             stroke="#9fe870"
             strokeWidth="2"
-            className={exchange === undefined ? "p1f-pulse-node" : undefined}
+            className="p1f-pulse-node"
           />
           <rect
             x="154"
@@ -174,7 +171,7 @@ export function DomainVisual({ slug, exchange }: {
             fontSize="11"
             fontFamily="JetBrains Mono, monospace"
           >
-            c = {exchange === undefined ? "2790" : exchange?.ciphertext ?? "–"}
+            c = 2790
           </text>
           <text
             x="160"
