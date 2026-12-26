@@ -273,7 +273,7 @@
   color: #a9bd9d;
 }
 
-.vt-canvas-heading h3 {
+.vt-canvas-heading h2 {
   font-size: 15px;
   font-weight: 700;
   color: #edf6e6;
@@ -623,7 +623,7 @@
   transition: background 150ms ease, color 150ms ease;
 }
 
-.vt-tab[aria-selected="true"] {
+.vt-tab[aria-pressed="true"] {
   background: var(--paper, #fff);
   color: var(--ink, #0e0f0c);
   font-weight: 800;
@@ -779,7 +779,7 @@
   cursor: pointer;
 }
 
-.vt-quiz-option.correct {
+.vt-quiz-option.selected {
   background: #e2f6d5;
   border-color: #163300;
   color: #163300;
@@ -836,3 +836,44 @@ html[data-theme="dark"] .vt-scene-list-item {
     min-height: 320px;
   }
 }
+
+/* Teaching shell: keep the visualization and its single transport in the same workbench. */
+.vt-center-card.vt-expanded { position: fixed; inset: 8px; z-index: 60; overflow: auto; }
+.vt-caption-area { flex: none; padding: 10px 16px; color: var(--ink); background: var(--paper); border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.vt-caption-area strong { font-size: 12px; color: var(--body); }
+.vt-caption-area p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+.vt-lesson-bar, .vt-header-actions, .vt-canvas-top, .vt-canvas-kicker, .vt-canvas-metrics, .vt-canvas-overlay-bottom, .vt-canvas-tools, .vt-playback-bar, .vt-pb-group { flex-wrap: wrap; min-width: 0; }
+.vt-canvas-legend { white-space: normal; }
+.vt-canvas-svg { touch-action: pan-y; }
+.vt-companion .vt-kicker-badge { background: #e2f6d5; color: #163300; }
+.vt-pb-select { color: var(--ink); }
+.vt-error { color: var(--workbench-bad, #a72027); font-weight: 600; }
+.vt-participant:focus-visible { outline: 3px solid #cdffad; outline-offset: 3px; }
+.vt-chapter p { margin: 0; }
+.vt-chapter-title[data-current="true"] { font-weight: 800; color: var(--ink); }
+.vt-tstep, .vt-pb-chip, .vt-pb-select, .vt-canvas-btn { min-height: 44px; }
+.vt-timeline-wrap { max-width: 100%; }
+.vt-canvas-shell { min-height: 0; }
+.vt-center-card { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .vt-3d-plane, .vt-progress-fill { transition: none; }
+}
+@media (max-width: 900px) {
+  .vt-shell { width: 100%; max-width: 100%; }
+  .vt-center { height: auto; padding: 8px 4px; }
+  .vt-lesson-bar { align-items: flex-start; }
+  .vt-lesson-bar > div:first-child { width: 100%; }
+  .vt-center-card { flex: none; }
+  .vt-canvas-stage { min-height: 240px; }
+  .vt-canvas-svg { min-height: 220px; }
+  .vt-canvas-top { padding: 10px; }
+  .vt-canvas-metrics { max-width: 100%; flex: 1 1 auto; }
+  .vt-canvas-overlay-bottom { padding: 8px; }
+  .vt-expanded .vt-canvas-stage { flex: 1 0 240px; }
+  .vt-caption-area { padding: 10px; }
+}
+
+.vt-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vt-lesson-bar .vt-course-meta { margin: 4px 0 0; }
+.vt-tstep { position: relative; }
+.vt-sr-only { inset: 0 auto auto 0; }

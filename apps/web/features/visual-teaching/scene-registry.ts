@@ -27,7 +27,7 @@ export const rsaScenes: SceneMeta[] = [
     explanation:
       "Bob generates a pair of mathematically linked keys. Alice uses Bob’s public key to lock a message; only Bob’s private key unlocks it.",
     keyIdea:
-      "Public keys can be shared openly because encrypting does not reveal how to decrypt.",
+      "Public keys can be shared openly. Real RSA uses security parameters and padding beyond the classroom calculation.",
     learningGoals: [
       "Distinguish public key from private key roles",
       "Inspect Alice and Bob inside their trust boundaries",
@@ -188,7 +188,7 @@ export const rsaScenes: SceneMeta[] = [
       "Bob transmits (e, n) across the open network to Alice. Anyone watching can copy the public key, and Alice can safely use it to encrypt.",
     formula: "Bob → Alice: (e, n)",
     keyIdea:
-      "Confidentiality of the message is still intact—only authentication requires certificates.",
+      "The public key may be shared—only authentication requires certificates.",
     learningGoals: [
       "Transmit public key (e, n) from Bob to Alice",
       "Keep private key (d, n) strictly inside Bob’s boundary",
@@ -209,7 +209,7 @@ export const rsaScenes: SceneMeta[] = [
       "Alice raises her numerical message m to Bob’s public exponent e and reduces modulo n to produce ciphertext c.",
     formula: "c = m^e mod n",
     keyIdea:
-      "Changing even a single digit of plaintext transforms the resulting ciphertext completely.",
+      "Changing the plaintext changes the textbook RSA ciphertext for a valid RSA key.",
     learningGoals: [
       "Compute ciphertext c = m^e mod n",
       "Validate plaintext is inside 0 ≤ m < n",
@@ -229,7 +229,7 @@ export const rsaScenes: SceneMeta[] = [
       "Alice sends ciphertext c to Bob. An observer on the network sees only the scrambled integer c.",
     formula: "Alice → Bob: c",
     keyIdea:
-      "A passive eavesdropper can read c, but cannot recover m without Bob’s private exponent d.",
+      "A passive observer sees c. With real secure RSA, recovering plaintext is computationally difficult without Bob’s private exponent d.",
     learningGoals: [
       "Observe ciphertext moving along the communication pathway",
       "Note textbook RSA does not detect tampering on its own",
@@ -333,6 +333,6 @@ export const rsaScenes: SceneMeta[] = [
     ],
     kind: "summary",
     captionIdle: "Review all computed values from your guided experiment.",
-    captionActive: "Full textbook RSA + PKI workflow verified.",
+    captionActive: "Review the computed textbook RSA values and the separate certificate check.",
   },
 ];

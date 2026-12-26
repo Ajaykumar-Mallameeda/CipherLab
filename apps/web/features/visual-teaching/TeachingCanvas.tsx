@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ParticipantIllustration, type ParticipantState } from "./participants";
 import type { SceneMeta } from "./scene-registry";
 
@@ -95,30 +95,30 @@ export function TeachingCanvas({
   values,
   playing,
   completed,
-  showCaptions,
   selected,
   onSelect,
-  onTogglePlay,
   onResetView,
-  isFullscreen,
-  onToggleFullscreen,
   speed = 1,
 }: {
   scene: SceneMeta;
   values: TeachingValues;
   playing: boolean;
   completed: boolean;
-  showCaptions: boolean;
   selected?: string;
   onSelect: (name: string) => void;
-  onTogglePlay: () => void;
   onResetView?: () => void;
-  isFullscreen: boolean;
-  onToggleFullscreen: () => void;
   speed?: number;
 }) {
   const [rot, setRot] = useState(DEFAULT_ROT);
   const [zoom, setZoom] = useState(1);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(()=>{
+    const media=matchMedia("(prefers-reduced-motion: reduce)");
+    const update=()=>setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change",update);
+    return ()=>media.removeEventListener("change",update);
+  },[]);
   const dragRef = useRef<{
     x: number;
     y: number;
@@ -169,9 +169,6 @@ export function TeachingCanvas({
           ? "active"
           : "idle";
 
-  const activeCaption =
-    completed ? scene.captionActive : scene.captionIdle;
-
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if ((e.target as Element).closest(".vt-participant, button")) return;
     dragRef.current = {
@@ -219,7 +216,7 @@ export function TeachingCanvas({
 
   return (
     <div
-      className={`vt-canvas-shell ${isFullscreen ? "vt-canvas-fullscreen" : ""}`}
+      className="vt-canvas-shell"
       data-playing={playing}
     >
       {/* Canvas top header bar */}
@@ -228,10 +225,10 @@ export function TeachingCanvas({
           <div className="vt-canvas-kicker">
             <span className="vt-kicker-badge">{scene.category}</span>
             <span className="vt-kicker-step">
-              Scene {scene.number} of 16 · 3D Isometric Stage
+              Scene {scene.number} of 16 · Isometric diagram
             </span>
           </div>
-          <h3>{scene.objective}</h3>
+          <h2>{scene.objective}</h2>
         </div>
         <div className="vt-canvas-metrics">
           {metrics.slice(0, 3).map((m) => (
@@ -256,7 +253,7 @@ export function TeachingCanvas({
       {/* Main large 3D-oriented interactive SVG stage */}
       <div
         className="vt-canvas-stage vt-3d-viewport"
-        onPointerDown={handlePointerDown}
+        onPointerDown={event=>{if(event.pointerType!=="touch")handlePointerDown(event);}}
         onPointerMove={handlePointerMove}
         onPointerUp={() => {
           dragRef.current = null;
@@ -265,10 +262,6 @@ export function TeachingCanvas({
           dragRef.current = null;
         }}
         onDoubleClick={handleReset}
-        onWheel={(e) => {
-          e.preventDefault();
-          setZoom((z) => Math.max(0.8, Math.min(1.45, z - e.deltaY * 0.001)));
-        }}
       >
         <div
           className="vt-3d-plane"
@@ -280,7 +273,7 @@ export function TeachingCanvas({
             viewBox="0 0 920 440"
             className="vt-canvas-svg"
             role="group"
-            aria-label={`${scene.title} 3D isometric visualization`}
+            aria-label={`${scene.title} isometric diagram`}
           >
             <defs>
               {/* Soft isometric floor diamonds */}
@@ -367,7 +360,7 @@ export function TeachingCanvas({
                   className={playing || completed ? "vt-dash-flow" : ""}
                   style={{
                     animationDuration: flowDuration,
-                    animationPlayState: playing ? "running" : "paused",
+                    animationPlayState: playing && !reducedMotion ? "running" : "paused",
                   }}
                   markerEnd="url(#vt-arrow-green)"
                 />
@@ -386,7 +379,7 @@ export function TeachingCanvas({
                     className="vt-participant"
                     role="button"
                     tabIndex={0}
-                    aria-label={`${node.title}: ${node.val}`}
+                    onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onSelect(node.title);}}}
                     onClick={() => onSelect(node.title)}
                     style={{ cursor: "pointer" }}
                   >
@@ -443,7 +436,7 @@ export function TeachingCanvas({
                         x="0"
                         y="16"
                         textAnchor="middle"
-                        fill={node.active ? "#edf6e6" : "#6b7867"}
+                        fill={node.active ? "#edf6e6" : "#a9bd9d"}
                         fontSize="15"
                         fontFamily="JetBrains Mono, monospace"
                         fontWeight="700"
@@ -523,7 +516,7 @@ export function TeachingCanvas({
                   className="vt-dash-flow"
                   style={{
                     animationDuration: flowDuration,
-                    animationPlayState: playing ? "running" : "paused",
+                    animationPlayState: playing && !reducedMotion ? "running" : "paused",
                   }}
                   markerEnd="url(#vt-arrow-green)"
                 />
@@ -537,7 +530,7 @@ export function TeachingCanvas({
                 >
                   {values.ciphertext
                     ? `Ciphertext c = ${values.ciphertext}`
-                    : "Encrypted 3D pathway"}
+                    : "Encrypted communication pathway"}
                 </text>
 
                 {/* Return 3D Arched Bob -> Alice public-key pathway */}
@@ -551,7 +544,7 @@ export function TeachingCanvas({
                   className="vt-dash-flow-reverse"
                   style={{
                     animationDuration: flowDuration,
-                    animationPlayState: playing ? "running" : "paused",
+                    animationPlayState: playing && !reducedMotion ? "running" : "paused",
                   }}
                   markerEnd="url(#vt-arrow-soft)"
                 />
@@ -571,13 +564,13 @@ export function TeachingCanvas({
                 {/* Floating 3D traveling packet pill along Alice -> Bob arc */}
                 {(playing || completed) &&
                   (isSend || isEncrypt || isDecrypt || scene.slug === "start" || scene.slug === "actors") && (
-                    <g>
-                      <animateMotion
+                    <g transform={playing && !reducedMotion ? undefined : "translate(648 180)"}>
+                      {playing && !reducedMotion && <animateMotion
                         dur={packetDuration}
                         repeatCount={playing ? "indefinite" : "1"}
                         fill="freeze"
                         path="M272 180 Q460 72 648 180"
-                      />
+                      />}
                       <rect
                         x="-56"
                         y="-16"
@@ -606,13 +599,13 @@ export function TeachingCanvas({
 
                 {/* Floating 3D traveling public key along Bob -> Alice arc */}
                 {(playing || completed) && isShare && (
-                  <g>
-                    <animateMotion
+                  <g transform={playing && !reducedMotion ? undefined : "translate(272 238)"}>
+                      {playing && !reducedMotion && <animateMotion
                       dur={packetDuration}
                       repeatCount={playing ? "indefinite" : "1"}
                       fill="freeze"
                       path="M648 238 Q460 296 272 238"
-                    />
+                    />}
                     <rect
                       x="-60"
                       y="-16"
@@ -768,57 +761,13 @@ export function TeachingCanvas({
           </svg>
         </div>
 
-        {/* Centered Paused overlay pill */}
-        {!playing && (
-          <button
-            type="button"
-            className="vt-paused-overlay"
-            onClick={onTogglePlay}
-            aria-label="Resume animation"
-          >
-            ▶ Paused
-          </button>
-        )}
-
-        {/* Bottom overlay legend, caption, and camera tools */}
         <div className="vt-canvas-overlay-bottom">
-          <div className="vt-canvas-legend">
-            <span className="vt-dot" />
-            <span>
-              {playing
-                ? "Drag to orbit 3D · scroll to zoom · double-click to reset"
-                : "Paused · drag to orbit 3D · click Resume"}
-            </span>
-          </div>
-          {showCaptions && (
-            <div className="vt-caption-pill" role="status" aria-live="polite">
-              {activeCaption}
-            </div>
-          )}
-          <div className="vt-canvas-tools">
-            <button
-              type="button"
-              className="vt-canvas-btn"
-              onClick={onTogglePlay}
-            >
-              {playing ? "Pause" : "Play"}
-            </button>
-            {isTransformed && (
-              <button
-                type="button"
-                className="vt-canvas-btn"
-                onClick={handleReset}
-              >
-                Reset view
-              </button>
-            )}
-            <button
-              type="button"
-              className="vt-canvas-btn"
-              onClick={onToggleFullscreen}
-            >
-              {isFullscreen ? "Exit" : "Expand"}
-            </button>
+          <span className="vt-canvas-legend">Drag to tilt view</span>
+          <div className="vt-canvas-tools" aria-label="View controls">
+            <button type="button" className="vt-canvas-btn" onClick={()=>setRot(value=>({...value,y:Math.max(-34,value.y-10)}))}>Tilt left</button>
+            <button type="button" className="vt-canvas-btn" onClick={()=>setRot(value=>({...value,y:Math.min(34,value.y+10)}))}>Tilt right</button>
+            <button type="button" className="vt-canvas-btn" onClick={()=>setZoom(value=>Math.min(1.45,value+0.1))}>Zoom in</button>
+            <button type="button" className="vt-canvas-btn" onClick={handleReset} disabled={!isTransformed}>Reset view</button>
           </div>
         </div>
       </div>
