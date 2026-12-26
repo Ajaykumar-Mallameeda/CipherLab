@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ParticipantIllustration, type ParticipantState } from "./participants";
 import type { SceneMeta } from "./scene-registry";
+import type { SemanticEvent } from "./scene-model";
 
 export interface TeachingValues {
   p?: string;
@@ -95,6 +96,7 @@ export function TeachingCanvas({
   values,
   playing,
   completed,
+  semanticEvent,
   selected,
   onSelect,
   onResetView,
@@ -104,6 +106,7 @@ export function TeachingCanvas({
   values: TeachingValues;
   playing: boolean;
   completed: boolean;
+  semanticEvent?: SemanticEvent;
   selected?: string;
   onSelect: (name: string) => void;
   onResetView?: () => void;
@@ -129,7 +132,7 @@ export function TeachingCanvas({
   const flowDuration = `${(1.8 / speed).toFixed(2)}s`;
   const packetDuration = `${(2.5 / speed).toFixed(2)}s`;
 
-  const isShare = scene.slug === "share";
+  const isShare = semanticEvent ? semanticEvent.edge === "bob-alice" : scene.slug === "share";
   const isEncrypt = scene.slug === "encrypt";
   const isSend = scene.slug === "send";
   const isDecrypt = scene.slug === "decrypt";
@@ -365,12 +368,12 @@ export function TeachingCanvas({
                   markerEnd="url(#vt-arrow-green)"
                 />
                 {[
-                  { x: 135, y: 170, title: "Prime p", val: values.p ?? "—", active: scene.number >= 3 },
-                  { x: 135, y: 315, title: "Prime q", val: values.q ?? "—", active: scene.number >= 3 },
-                  { x: 390, y: 170, title: "Modulus n", val: values.n ?? "—", active: scene.number >= 4 },
-                  { x: 390, y: 315, title: "Totient φ(n)", val: values.phi ?? "—", active: scene.number >= 5 },
-                  { x: 615, y: 170, title: "Public e", val: values.e ?? "—", active: scene.number >= 6 },
-                  { x: 615, y: 315, title: "Private d", val: values.d ?? "—", active: scene.number >= 7 },
+                  { x: 135, y: 170, title: "Prime p", val: values.p ?? "—", active: semanticEvent ? semanticEvent.operands.includes("p") : scene.number >= 3 },
+                  { x: 135, y: 315, title: "Prime q", val: values.q ?? "—", active: semanticEvent ? semanticEvent.operands.includes("q") : scene.number >= 3 },
+                  { x: 390, y: 170, title: "Modulus n", val: values.n ?? "—", active: semanticEvent ? semanticEvent.operands.includes("n") : scene.number >= 4 },
+                  { x: 390, y: 315, title: "Totient φ(n)", val: values.phi ?? "—", active: semanticEvent ? semanticEvent.operands.includes("phi") : scene.number >= 5 },
+                  { x: 615, y: 170, title: "Public e", val: values.e ?? "—", active: semanticEvent ? semanticEvent.operands.includes("e") : scene.number >= 6 },
+                  { x: 615, y: 315, title: "Private d", val: values.d ?? "—", active: semanticEvent ? semanticEvent.operands.includes("d") : scene.number >= 7 },
                   { x: 795, y: 170, title: "Public Key", val: values.publicKey ?? "—", active: scene.number >= 8 },
                   { x: 795, y: 315, title: "Private Key", val: values.privateKey ?? "—", active: scene.number >= 8 },
                 ].map((node) => (
@@ -563,7 +566,7 @@ export function TeachingCanvas({
 
                 {/* Floating 3D traveling packet pill along Alice -> Bob arc */}
                 {(playing || completed) &&
-                  (isSend || isEncrypt || isDecrypt || scene.slug === "start" || scene.slug === "actors") && (
+                  (semanticEvent ? semanticEvent.edge === "alice-bob" : (isSend || isEncrypt || isDecrypt || scene.slug === "start" || scene.slug === "actors")) && (
                     <g transform={playing && !reducedMotion ? undefined : "translate(648 180)"}>
                       {playing && !reducedMotion && <animateMotion
                         dur={packetDuration}

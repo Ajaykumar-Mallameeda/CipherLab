@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useIdentity } from "@/components/identity-context";
 import { defaultDraft, experimentTransfer, lessonPath, sceneIntent, transferLink, validScene, type RsaDraft } from "@/lib/experiment-transfer";
@@ -19,7 +20,11 @@ import { api } from "@/lib/api";
 import type { Lesson, Progress } from "@/lib/types";
 import { rsaScenes } from "./scene-registry";
 import { TeachingCanvas, type TeachingValues } from "./TeachingCanvas";
+import { MathematicsProof } from "./MathematicsProof";
+import { proofEvents, sceneDescriptors, type RendererMode } from "./scene-model";
 import "./teaching.css";
+
+const SpatialProof = dynamic(() => import("./SpatialProof").then(module=>module.SpatialProof), {ssr:false, loading:()=> <p role="status" className="vt-spatial-loading">Loading spatial visualization...</p>});
 
 const quizQuestions = [
   {
@@ -74,9 +79,14 @@ export function VisualTeachingWorkspace() {
     "trusted" | "rejected" | undefined
   >();
   const [playing, setPlaying] = useState(false);
+  const [cursor, setCursor] = useState(-1);
+  const [renderer, setRenderer] = useState<RendererMode>();
+  const [fallbackMessage, setFallbackMessage] = useState("");
   const [speed, setSpeed] = useState(1);
   const [captions, setCaptions] = useState(true);
   const [voiceOn, setVoiceOn] = useState(false);
+  const [voiceSupported, setVoiceSupported] = useState(false);
+  useEffect(()=>{queueMicrotask(()=>setVoiceSupported("speechSynthesis" in window));},[]);
   const [navCollapsed, setNavCollapsed] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [tab, setTab] = useState<"explain" | "inspect">("explain");
@@ -90,6 +100,13 @@ export function VisualTeachingWorkspace() {
   const expandButton = useRef<HTMLButtonElement>(null);
 
   const scene = rsaScenes[sceneIndex];
+  const descriptor = sceneDescriptors[sceneIndex];
+  const proofEnabled = search.get("hybrid") === "1" && descriptor.proof;
+  const mode = renderer ?? descriptor.mode;
+  const fallback = useCallback(()=>{
+    setRenderer("isometric");
+    setFallbackMessage("Spatial rendering unavailable. Isometric diagram selected; your event and inputs are preserved.");
+  },[]);
 
   const completed = new Set(localReviewed);
   for (const record of records) {
@@ -162,6 +179,7 @@ export function VisualTeachingWorkspace() {
 
   function clearResult() {
     runToken.current++;
+    setCursor(-1);
     setPlaying(false);
     setBusy(false);
     setOpError("");
@@ -242,7 +260,10 @@ export function VisualTeachingWorkspace() {
 
   const goToScene = useCallback((index: number) => {
     const next = rsaScenes[Math.max(0, Math.min(rsaScenes.length - 1, index))].slug;
-    if (next !== activeScene) window.history.pushState(null, "", lessonPath(next));
+    if (next !== activeScene) window.history.pushState(null, "", lessonPath(next)+(proofEnabled && sceneDescriptors.find(item=>item.id===next)?.proof ? "?hybrid=1" : ""));
+    setCursor(-1);
+    setRenderer(undefined);
+    setFallbackMessage("");
     runToken.current++;
     setPlaying(false);
     setBusy(false);
@@ -251,9 +272,11 @@ export function VisualTeachingWorkspace() {
     setTrustVerdict(undefined);
     setSelected(undefined);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  }, [activeScene]);
+  }, [activeScene, proofEnabled]);
 
-  const activeEvent = runEvent?.operation === scene.slug ? runEvent : undefined;
+  const semanticEvents = useMemo(()=>proofEnabled && computed.data && runEvent?.operation===scene.slug && runEvent.state==="completed" ? proofEvents(scene.slug,computed.data,runEvent.runId) : [],[proofEnabled,computed.data,runEvent,scene.slug]);
+  const activeSemanticEvent = semanticEvents[cursor];
+  const activeEvent = activeSemanticEvent ?? (runEvent?.operation === scene.slug ? runEvent : undefined);
   const isPlaying = playing && activeEvent?.state === "completed";
   const activeCaption = activeEvent?.state === "failed" ? activeEvent.reason ?? "Operation failed" :
     activeEvent?.state === "completed" ? activeEvent.value ?? scene.captionActive :
@@ -266,12 +289,15 @@ export function VisualTeachingWorkspace() {
       return;
     }
     speak(activeCaption);
-    autoTimer.current = window.setTimeout(() => setPlaying(false), 4500 / speed);
+    autoTimer.current = window.setTimeout(() => {
+      if (proofEnabled && cursor < semanticEvents.length - 1) setCursor(value=>value+1);
+      else setPlaying(false);
+    }, (proofEnabled ? 2200 : 4500) / speed);
     return () => {
       if (autoTimer.current) window.clearTimeout(autoTimer.current);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     };
-  }, [isPlaying, activeCaption, speed, speak]);
+  }, [isPlaying, activeCaption, speed, speak, proofEnabled, cursor, semanticEvents.length]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -314,6 +340,7 @@ export function VisualTeachingWorkspace() {
       return;
     }
     setPlaying(false);
+    setCursor(-1);
     setBusy(true);
     const runId = crypto.randomUUID();
     setRunEvent({version: 1, runId, sequence: 1, operation: scene.slug, state: "running"});
@@ -366,6 +393,7 @@ export function VisualTeachingWorkspace() {
       }
       if (token !== runToken.current) return;
       setRunEvent({version: 1, runId, sequence: 2, operation: scene.slug, state: "completed", value: output});
+      if (proofEnabled) setCursor(0);
       if (animate) setPlaying(true);
       if (review) await markLessonReviewed(scene.slug);
     } catch (err) {
@@ -378,6 +406,17 @@ export function VisualTeachingWorkspace() {
     }
   }
 
+  function stepPlayback() {
+    setPlaying(false);
+    if (proofEnabled && semanticEvents.length) setCursor(value=>Math.min(semanticEvents.length-1,value+1));
+    else void runSceneOperation(false);
+  }
+
+  function selectParticipant(name: string) {
+    setSelected(name);
+    setTab("inspect");
+  }
+
   function togglePlayback() {
     if (isPlaying) setPlaying(false);
     else if (activeEvent?.state === "completed") setPlaying(true);
@@ -386,8 +425,6 @@ export function VisualTeachingWorkspace() {
 
   const completedCount = Math.min(rsaScenes.length, completed.size);
   const pct = Math.round((completedCount / rsaScenes.length) * 100);
-  const voiceSupported =
-    typeof window !== "undefined" && "speechSynthesis" in window;
 
   return (
     <div className={`vt-shell ${navCollapsed ? "vt-nav-collapsed" : ""}`} data-execution-state={runEvent?.operation === scene.slug ? runEvent.state : computed.data ? "ready" : "invalid"}>
@@ -475,19 +512,23 @@ export function VisualTeachingWorkspace() {
 
         {/* Unified Floating Center Card: Canvas + Timeline + Playback Bar (Pic-3) */}
         <div className={`vt-center-card ${fullscreen ? "vt-expanded" : ""}`}>
-          <TeachingCanvas
+          {proofEnabled && <div className="vt-proof-controls vt-mode-switch" role="group" aria-label="Visualization mode">
+            {([['spatial','Spatial 3D'],['mathematics','Mathematics'],['hybrid','Hybrid'],['isometric','Isometric diagram']] as const).map(([value,label])=><button type="button" key={value} className="vt-pb-chip" aria-pressed={mode===value} onClick={()=>{setRenderer(value);setFallbackMessage("");}}>{label}</button>)}
+          </div>}
+          {fallbackMessage && proofEnabled && <p className="vt-fallback-message" role="status">{fallbackMessage}</p>}
+          {(!proofEnabled || mode === "isometric") ? <TeachingCanvas
             scene={scene}
             values={teachingValues}
             playing={isPlaying}
-            completed={runEvent?.operation === scene.slug && runEvent.state === "completed"}
+            completed={activeEvent?.state === "completed"}
+            semanticEvent={activeSemanticEvent}
             selected={selected}
-            onSelect={(name) => {
-              setSelected(name);
-              setTab("inspect");
-            }}
+            onSelect={selectParticipant}
             speed={speed}
-          />
-
+          /> : <div className={`vt-proof-stage ${mode === "hybrid" ? "vt-hybrid-stage" : ""}`}>
+            {(mode === "spatial" || mode === "hybrid") && <SpatialProof event={activeSemanticEvent} playing={isPlaying} speed={speed} selected={selected} onSelect={selectParticipant} onUnavailable={fallback}/>}
+            {(mode === "mathematics" || mode === "hybrid") && <MathematicsProof scene={scene.slug} draft={draft} event={activeSemanticEvent} events={semanticEvents} ready={loaded && !busy} error={computed.error} onChange={(field,value)=>{clearResult();setDraft(prior=>({...prior,[field]:value}));}}/>}
+          </div>}
           {captions && <section className="vt-caption-area" aria-label="Scene caption" role="region"><strong>Caption</strong><p role="status" data-execution-state={activeEvent?.state} data-run-id={activeEvent?.runId}>{activeCaption}</p></section>}
           {/* Horizontal 16-Scene Timeline */}
           <div className="vt-timeline-wrap">
@@ -532,7 +573,8 @@ export function VisualTeachingWorkspace() {
                 {sceneIndex + 1}/{rsaScenes.length}
               </span>
               <button type="button" className="vt-pb-chip" disabled={busy || !loaded || scene.kind === "quiz"} onClick={togglePlayback}>{isPlaying ? "Pause" : "Play"}</button>
-              <button type="button" className="vt-pb-chip" disabled={busy || !loaded || scene.kind === "quiz"} onClick={()=>void runSceneOperation(false)}>Step</button>
+              <button type="button" className="vt-pb-chip" disabled={busy || !loaded || scene.kind === "quiz"} onClick={stepPlayback}>Step</button>
+              {proofEnabled && <><button type="button" className="vt-pb-chip" disabled={cursor<=0 || busy} onClick={()=>{setPlaying(false);setCursor(value=>value-1);}}>Back step</button><button type="button" className="vt-pb-chip" onClick={clearResult}>Reset</button></>}
             </div>
 
             <div className="vt-pb-group">
