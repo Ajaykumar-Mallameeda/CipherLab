@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "version": 1,
+      "title": "Sandbox experiment",
+      "type": "sandbox",
+      "draft": {
+        "p": "5",
+        "q": "11",
+        "e": "3",
+        "message": "7",
+        "bits": "4"
+      },
+      "scenario": "normal",
+      "topology": {
+        "nodes": [
+          {
+            "id": "n1",
+            "type": "Alice",
+            "name": "Alice",
+            "x": 145,
+            "y": 205
+          },
+          {
+            "id": "n2",
+            "type": "Relay",
+            "name": "Relay",
+            "x": 408,
+            "y": 164
+          },
+          {
+            "id": "n3",
+            "type": "Bob",
+            "name": "Bob",
+            "x": 674,
+            "y": 205
+          }
+        ],
+        "edges": [
+          {
+            "from": "n1",
+            "to": "n2",
+            "kind": "two"
+          },
+          {
+            "from": "n2",
+            "to": "n3",
+            "kind": "two"
+          }
+        ],
+        "from": "n1",
+        "to": "n3",
+        "draft": {
+          "p": "5",
+          "q": "11",
+          "e": "3",
+          "message": "7",
+          "bits": "4",
+          "mode": "encrypted",
+          "trust": "trusted",
+          "require": false,
+          "scenario": "normal"
+        },
+        "origin": null
+      },
+      "expected": "Recover the message.",
+      "actual": {
+        "runId": "virtual-my3xqgd1-1",
+        "task": "send",
+        "mode": "encrypted",
+        "path": {
+          "nodes": [
+            "n1",
+            "n2",
+            "n3"
+          ],
+          "edges": [
+            "l4",
+            "l5"
+          ]
+        },
+        "key": {
+          "p": "5",
+          "q": "11",
+          "n": "55",
+          "phi": "40",
+          "e": "3",
+          "d": "27"
+        },
+        "input": "7",
+        "payload": "13",
+        "recovered": "7",
+        "verified": true,
+        "cert": null,
+        "blocked": null,
+        "observations": [],
+        "from": "n1",
+        "to": "n3",
+        "originalPayload": "13",
+        "scenario": "normal"
+      },
+      "trace": [
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 1,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "KEY_PAIR_GENERATED",
+          "text": "Bob generated an educational RSA key pair (3, 55).",
+          "node": "n3",
+          "edge": null,
+          "from": null,
+          "to": null,
+          "mark": "Keys",
+          "values": {
+            "publicKey": "(3, 55)"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 2,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "PUBLIC_KEY_SHARED",
+          "text": "Bob passed public key (3, 55) to Relay.",
+          "node": "n2",
+          "edge": "l5",
+          "from": "n3",
+          "to": "n2",
+          "mark": "Public key",
+          "values": {
+            "publicKey": "(3, 55)"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 3,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "PUBLIC_KEY_SHARED",
+          "text": "Relay passed public key (3, 55) to Alice.",
+          "node": "n1",
+          "edge": "l4",
+          "from": "n2",
+          "to": "n1",
+          "mark": "Public key",
+          "values": {
+            "publicKey": "(3, 55)"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 4,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "MESSAGE_PREPARED",
+          "text": "Alice prepared plaintext 7.",
+          "node": "n1",
+          "edge": null,
+          "from": null,
+          "to": null,
+          "mark": "m = 7",
+          "values": {
+            "input": "7"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 5,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "MESSAGE_ENCRYPTED",
+          "text": "7^3 mod 55 = 13.",
+          "node": "n1",
+          "edge": null,
+          "from": null,
+          "to": null,
+          "mark": "c = 13",
+          "values": {
+            "input": "7",
+            "payload": "13"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 6,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "PACKET_SENT",
+          "text": "Alice sent ciphertext 13 to Relay.",
+          "node": "n2",
+          "edge": "l4",
+          "from": "n1",
+          "to": "n2",
+          "mark": "ciphertext 13",
+          "values": {
+            "payload": "13"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 7,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "RELAY_RECEIVED",
+          "text": "Relay received ciphertext 13.",
+          "node": "n2",
+          "edge": null,
+          "from": null,
+          "to": null,
+          "mark": "Received",
+          "values": {
+            "payload": "13"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 8,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "PACKET_FORWARDED",
+          "text": "Relay forwarded ciphertext 13 to Bob.",
+          "node": "n3",
+          "edge": "l5",
+          "from": "n2",
+          "to": "n3",
+          "mark": "ciphertext 13",
+          "values": {
+            "payload": "13"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 9,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "PACKET_RECEIVED",
+          "text": "Bob received ciphertext 13.",
+          "node": "n3",
+          "edge": null,
+          "from": null,
+          "to": null,
+          "mark": "Received",
+          "values": {
+            "payload": "13"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 10,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "MESSAGE_DECRYPTED",
+          "text": "Bob decrypted 13 locally to 7 with the private key.",
+          "node": "n3",
+          "edge": null,
+          "from": null,
+          "to": null,
+          "mark": "m′ = 7",
+          "values": {
+            "recovered": "7"
+          }
+        },
+        {
+          "version": 1,
+          "runId": "virtual-my3xqgd1-1",
+          "sequence": 11,
+          "timestamp": "2026-12-26T04:44:29.653Z",
+          "origin": "virtual",
+          "type": "MESSAGE_VERIFIED",
+          "text": "The delivered value matches the original.",
+          "node": "n3",
+          "edge": null,
+          "from": null,
+          "to": null,
+          "mark": "Verified",
+          "values": {
+            "verified": true
+          }
+        }
+      ],
+      "mathematicalObservations": {
+        "runId": "virtual-my3xqgd1-1",
+        "task": "send",
+        "mode": "encrypted",
+        "path": {
+          "nodes": [
+            "n1",
+            "n2",
+            "n3"
+          ],
+          "edges": [
+            "l4",
+            "l5"
+          ]
+        },
+        "key": {
+          "p": "5",
+          "q": "11",
+          "n": "55",
+          "phi": "40",
+          "e": "3",
+          "d": "27"
+        },
+        "input": "7",
+        "payload": "13",
+        "recovered": "7",
+        "verified": true,
+        "cert": null,
+        "blocked": null,
+        "observations": [],
+        "from": "n1",
+        "to": "n3",
+        "originalPayload": "13",
+        "scenario": "normal"
+      },
+      "securityObservations": "Confidentiality",
+      "recordedTrust": null,
+      "id": "fixture-reh00-sandbox",
+      "created": "2026-12-26T00:00:00.000Z",
+      "notes": ""
+    }
+  ]
+}

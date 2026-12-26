@@ -152,14 +152,11 @@ export default function WorkspaceLayout({
       })
       .catch(() => setSearchUnavailable(true));
   }, [domain]);
-  if (
-    domain === "cryptography" &&
-    (path.endsWith("/teach") || path.includes("/learn"))
-  ) {
-    return <VisualTeachingWorkspace />;
-  }
   if (domain === "cryptography") {
-    return <WisePrototypeClient />;
+    if (path === "/workspace/cryptography/teach" || /^\/workspace\/cryptography\/learn(?:\/|$)/.test(path)) {
+      return <VisualTeachingWorkspace key={user?.id} />;
+    }
+    return <WisePrototypeClient key={user?.id} />;
   }
   const base = `/workspace/${domain}`;
   if (error)

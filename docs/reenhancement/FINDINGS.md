@@ -1,0 +1,5 @@
+﻿# Campaign findings ledger
+
+| Package | Findings | Engineering state | Open verification |
+|---|---|---|---|
+| RE-H01 | F02, F03, F06, F08, F19, F25 | Direct scene, transfer, resume, review retry and backward compatibility verified | RE-H06 caption and accessibility work; legacy computation remains behind the adapters |

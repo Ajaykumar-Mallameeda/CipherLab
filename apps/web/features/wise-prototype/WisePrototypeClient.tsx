@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { experimentTransfer, lessonPath, readTransfer, transferLink, type ExperimentTransfer } from "@/lib/experiment-transfer";
+import { rsaScenes } from "@/features/visual-teaching/scene-registry";
 import { api } from "@/lib/api";
 import { useIdentity } from "@/components/identity-context";
 
@@ -10,8 +12,12 @@ declare global {
     __mountWisePrototype?: (options: {
       storageKey: string;
       initialScreen: string;
-      onNavigate?: (screen: string) => boolean | void;
-      onProgress?: (done: string[]) => void;
+      screenFromHistory?: () => string | undefined;
+      onNavigate?: (screen: string, scene?: number) => boolean | void;
+      transfer?: ExperimentTransfer;
+      transferApplied?: boolean;
+      markTransferApplied?: () => void;
+      onStudioTransfer?: (draft: {p: string; q: string; e: string; message: string; bits: string}) => void;
     }) => () => void;
   }
 }
@@ -46,11 +52,12 @@ const screenToPath: Record<string, string> = {
 
 export function WisePrototypeClient() {
   const user = useIdentity();
+  const router = useRouter();
   const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
   const initialPathRef = useRef(pathname);
   const [error, setError] = useState("");
-  const lastSynced = useRef<Set<string>>(new Set());
+  const [transferNotice, setTransferNotice] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -58,7 +65,10 @@ export function WisePrototypeClient() {
 
     // Determine initial screen from current URL on mount
     const segment = initialPathRef.current.split("/")[3] ?? "";
-    const initialScreen = routeMap[segment] ?? "home";
+    const search = new URLSearchParams(window.location.search);
+    const initialScreen = segment === "resources" && window.location.hash === "#documentation"
+      ? "documentation"
+      : routeMap[segment] ?? "home";
 
     // Inject original Wise Unified stylesheet
     const link = document.createElement("link");
@@ -83,6 +93,17 @@ export function WisePrototypeClient() {
 
     async function boot() {
       try {
+        if (!user?.id) throw new Error("Sign in to open your experiments.");
+        const account = user.id;
+        let incoming: ReturnType<typeof readTransfer>;
+        if (initialScreen === "studio" || initialScreen === "sandbox") {
+          try {
+            incoming = readTransfer(account, initialScreen, search);
+          } catch (error) {
+            setTransferNotice((error as Error).message);
+            return;
+          }
+        }
         const res = await fetch("/wise-prototype/wise-body.html", {
           cache: "no-store",
         });
@@ -132,29 +153,40 @@ export function WisePrototypeClient() {
 
         if (!active || !window.__mountWisePrototype) return;
 
+        const context = incoming?.transfer;
         unmountRuntime = window.__mountWisePrototype({
-          storageKey: user?.id
-            ? `cipherlab-wise-unified-v1:${user.id}`
-            : "cipherlab-wise-unified-v1",
+          storageKey: `cipherlab-wise-unified-v1:${account}`,
           initialScreen,
-          onNavigate: (screen) => {
+          screenFromHistory: () => {
+            const path = window.location.pathname.split("/");
+            if (path[1] !== "workspace" || path[2] !== "cryptography" || ["teach", "learn"].includes(path[3])) return;
+            if (path[3] === "resources" && window.location.hash === "#documentation") return "documentation";
+            return routeMap[path[3]] ?? "home";
+          },
+          transfer: context,
+          transferApplied: incoming ? sessionStorage.getItem(incoming.appliedKey) === "1" : false,
+          markTransferApplied: incoming ? () => sessionStorage.setItem(incoming.appliedKey, "1") : undefined,
+          onStudioTransfer: (draft) => {
+            try {
+              const next = experimentTransfer(
+                {p: draft.p, q: draft.q, e: draft.e, m: draft.message},
+                Number(draft.bits), "studio", "sandbox", context?.scene ?? null,
+              );
+              window.location.href = transferLink(account, next);
+            } catch (error) {
+              setTransferNotice((error as Error).message);
+            }
+          },
+          onNavigate: (screen, scene) => {
             if (screen === "lab") {
-              window.location.assign("/workspace/cryptography/learn");
+              const slug = scene === undefined ? context?.scene : rsaScenes[scene]?.slug;
+              router.push(slug ? lessonPath(slug) : "/workspace/cryptography/learn");
               return true;
             }
             const nextPath = screenToPath[screen];
-            if (nextPath && window.location.pathname !== nextPath) {
-              window.history.replaceState(null, "", nextPath);
-            }
-          },
-          onProgress: (done) => {
-            // Fire-and-forget sync of newly completed scenes to backend
-            for (const slug of done) {
-              if (lastSynced.current.has(slug)) continue;
-              lastSynced.current.add(slug);
-              if (slug === "assessment") continue;
-              // Sync is best-effort against existing lessons registry
-              void slug;
+            const hash = screen === "documentation" ? "#documentation" : "";
+            if (nextPath && (window.location.pathname !== nextPath || window.location.hash !== hash)) {
+              window.history.pushState(null, "", nextPath + hash);
             }
           },
         });
@@ -177,7 +209,7 @@ export function WisePrototypeClient() {
       }
       document.body.className = prevBodyClasses;
     };
-  }, [user?.id]);
+  }, [router, user?.id]);
 
   if (error) {
     return (
@@ -188,5 +220,10 @@ export function WisePrototypeClient() {
     );
   }
 
-  return <div ref={rootRef} className="wise-prototype-host" />;
+  return (
+    <>
+      {transferNotice && <p role="alert">{transferNotice} <a href={pathname}>Open saved workspace</a></p>}
+      <div ref={rootRef} className="wise-prototype-host" />
+    </>
+  );
 }

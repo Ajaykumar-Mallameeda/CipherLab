@@ -170,7 +170,7 @@ export function TeachingCanvas({
           : "idle";
 
   const activeCaption =
-    completed || playing ? scene.captionActive : scene.captionIdle;
+    completed ? scene.captionActive : scene.captionIdle;
 
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if ((e.target as Element).closest(".vt-participant, button")) return;

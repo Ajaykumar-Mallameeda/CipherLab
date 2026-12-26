@@ -2,6 +2,10 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useIdentity } from "@/components/identity-context";
+import { defaultDraft, experimentTransfer, lessonPath, sceneIntent, transferLink, validScene, type RsaDraft } from "@/lib/experiment-transfer";
+import type { WorkbenchEvent } from "../../../../packages/contracts/workbench";
 import {
   isPrime,
   primeChoices,
@@ -47,21 +51,29 @@ const quizQuestions = [
 ];
 
 export function VisualTeachingWorkspace() {
-  const [sceneIndex, setSceneIndex] = useState(0);
-  const [completed, setCompleted] = useState<Set<string>>(() => new Set());
+  const user = useIdentity();
+  const account = user?.id;
+  const pathname = usePathname();
+  const search = useSearchParams();
+  const router = useRouter();
+  const intent = sceneIntent(pathname, new URLSearchParams(search.toString()));
+  const [resume, setResume] = useState("start");
+  const activeScene = intent ?? resume;
+  const sceneIndex = Math.max(0, rsaScenes.findIndex(({ slug }) => slug === activeScene));
+  const [localReviewed, setLocalReviewed] = useState<Set<string>>(() => new Set());
+  const [records, setRecords] = useState<Progress[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [draft, setDraft] = useState({
-    p: "61",
-    q: "53",
-    e: "17",
-    m: "65",
-  });
+  const [draft, setDraft] = useState<RsaDraft>(defaultDraft);
   const [bits, setBits] = useState(6);
+  const [loaded, setLoaded] = useState(false);
+  const [syncError, setSyncError] = useState("");
+  const [runEvent, setRunEvent] = useState<WorkbenchEvent>();
+  const [pendingReview, setPendingReview] = useState("");
   const [trustCase, setTrustCase] = useState<Scenario>("normal");
   const [trustVerdict, setTrustVerdict] = useState<
     "trusted" | "rejected" | undefined
   >();
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [guided, setGuided] = useState(true);
   const [captions, setCaptions] = useState(true);
@@ -80,32 +92,91 @@ export function VisualTeachingWorkspace() {
 
   const scene = rsaScenes[sceneIndex];
 
-  // Load lesson metadata & progress from backend (gracefully falls back offline)
+  const completed = new Set(localReviewed);
+  for (const record of records) {
+    if (record.status !== "reviewed") continue;
+    const lesson = lessons.find(({ id }) => id === record.lesson_id);
+    if (lesson) completed.add(lesson.slug);
+  }
+
   useEffect(() => {
-    api<Lesson[]>("/modules/rsa/lessons")
-      .then(setLessons)
-      .catch(() => {});
-    api<Progress[]>("/progress?domain=cryptography")
-      .then((records) => {
-        const done = new Set<string>();
-        for (const r of records) {
-          if (r.assessment_score != null) setAssessmentScore(r.assessment_score);
-          if (r.status === "reviewed") done.add(r.lesson_id);
-        }
-        // Map reviewed lesson IDs to slugs once lessons arrive
-        if (done.size) {
-          setLessons((curr) => {
-            const matched = new Set<string>();
-            for (const l of curr) {
-              if (done.has(l.id)) matched.add(l.slug);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const stored = JSON.parse(localStorage.getItem(`cipherlab-teaching-v1:${account}`) ?? "null");
+        if (stored?.version === 1) {
+          if (validScene(stored.scene)) setResume(stored.scene);
+          if (stored.draft && Object.keys(defaultDraft).every(key => typeof stored.draft[key] === "string" && /^\d{0,9}$/.test(stored.draft[key]))) {
+            const {p,q,e,m} = stored.draft;
+            setDraft({p,q,e,m});
+          }
+          if (Number.isInteger(stored.bits) && stored.bits >= 3 && stored.bits <= 8) setBits(stored.bits);
+          if (Array.isArray(stored.answers) && stored.answers.length === 3 &&
+            stored.answers.every((value: unknown) => typeof value === "number" && [-1, 0, 1, 2].includes(value))) setAnswers(stored.answers);
+          if (validScene(stored.pendingReview)) {
+            setPendingReview(stored.pendingReview);
+            setLocalReviewed(new Set([stored.pendingReview]));
+            setSyncError("Review pending server sync.");
+          }
+        } else if (stored === null && account) {
+          const legacy = JSON.parse(localStorage.getItem(`cipherlab-wise-unified-v1:${account}`) ?? "null");
+          if (legacy?.version === 1 && legacy.lesson) {
+            const { index, draft: prior } = legacy.lesson;
+            if (Number.isInteger(index) && rsaScenes[index]) setResume(rsaScenes[index].slug);
+            const started = index > 0 || legacy.lesson.done?.length > 0 ||
+              (prior && [prior.p, prior.q, prior.e, prior.message, prior.bits].join(",") !== "5,11,3,7,4");
+            if (started && prior && ["p", "q", "e", "message"].every(key => typeof prior[key] === "string" && /^\d{1,9}$/.test(prior[key]))) {
+              setDraft({p: prior.p, q: prior.q, e: prior.e, m: prior.message});
+              if (/^[3-8]$/.test(prior.bits)) setBits(Number(prior.bits));
             }
-            if (matched.size) setCompleted((prev) => new Set([...prev, ...matched]));
-            return curr;
-          });
+          }
         }
+      } catch {
+        // A fresh, visible draft is available if browser storage cannot be read.
+      }
+      setLoaded(true);
+    });
+    api<Lesson[]>("/modules/rsa/lessons")
+      .then(value => { if (active) setLessons(value); })
+      .catch(() => { if (active) setSyncError("Lesson metadata unavailable."); });
+    api<Progress[]>("/progress?domain=cryptography")
+      .then(value => {
+        if (!active) return;
+        setRecords(value);
+        const scored = value.find(record => record.assessment_score != null);
+        if (scored) setAssessmentScore(prior => prior ?? scored.assessment_score ?? null);
       })
-      .catch(() => {});
-  }, []);
+      .catch(() => { if (active) setSyncError("Saved progress unavailable."); });
+    return () => { active = false; };
+  }, [account]);
+
+  useEffect(() => {
+    if (!account || !loaded) return;
+    try {
+      localStorage.setItem(`cipherlab-teaching-v1:${account}`, JSON.stringify({
+        version: 1, scene: activeScene, draft, bits, answers, pendingReview,
+      }));
+    } catch {
+      // The active draft remains available for this visit.
+    }
+  }, [account, activeScene, answers, bits, draft, loaded, pendingReview]);
+
+  function clearResult() {
+    setOpOutput("");
+    setOpError("");
+    setRunEvent(undefined);
+    setTrustVerdict(undefined);
+  }
+
+  function sendExperiment(target: "studio" | "sandbox") {
+    try {
+      if (!account || !loaded) throw new Error("Wait for your learning draft to load before transferring.");
+      router.push(transferLink(account, experimentTransfer(draft, bits, "teaching", target, scene.slug)));
+    } catch (error) {
+      setOpError((error as Error).message);
+    }
+  }
 
   // Live computed RSA values (never hardcoded!)
   const computed = useMemo(() => {
@@ -169,32 +240,32 @@ export function VisualTeachingWorkspace() {
     };
   }, []);
 
+  const goToScene = useCallback((index: number) => {
+    const next = rsaScenes[Math.max(0, Math.min(rsaScenes.length - 1, index))].slug;
+    if (next !== activeScene) window.history.pushState(null, "", lessonPath(next));
+    setOpOutput("");
+    setOpError("");
+    setRunEvent(undefined);
+    setSelected(undefined);
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, [activeScene]);
+
   // Optional guided auto-advance when playing
   useEffect(() => {
     if (!playing) {
       if (autoTimer.current) window.clearTimeout(autoTimer.current);
       return;
     }
-    speak(`${scene.title}. ${scene.captionActive}`);
+    speak(`${scene.title}. ${opOutput && runEvent?.operation === scene.slug ? opOutput : scene.captionIdle}`);
     if (guided && sceneIndex < rsaScenes.length - 1) {
       autoTimer.current = window.setTimeout(() => {
-        setSceneIndex((i) => Math.min(rsaScenes.length - 1, i + 1));
+        goToScene(sceneIndex + 1);
       }, 4500 / speed);
     }
     return () => {
       if (autoTimer.current) window.clearTimeout(autoTimer.current);
     };
-  }, [playing, sceneIndex, speed, guided, scene.title, scene.captionActive, speak]);
-
-  function goToScene(index: number) {
-    setSceneIndex(Math.max(0, Math.min(rsaScenes.length - 1, index)));
-    setOpOutput("");
-    setOpError("");
-    setSelected(undefined);
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  }
+  }, [playing, sceneIndex, speed, guided, scene.title, scene.captionIdle, scene.slug, opOutput, runEvent, speak, goToScene]);
 
   // Classroom keyboard shortcuts: Space play/pause, ←/→ step scenes
   useEffect(() => {
@@ -209,31 +280,36 @@ export function VisualTeachingWorkspace() {
         e.preventDefault();
         setPlaying((p) => !p);
       } else if (e.key === "ArrowRight") {
-        setSceneIndex((i) => Math.min(rsaScenes.length - 1, i + 1));
+        goToScene(sceneIndex + 1);
       } else if (e.key === "ArrowLeft") {
-        setSceneIndex((i) => Math.max(0, i - 1));
+        goToScene(sceneIndex - 1);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [goToScene, sceneIndex]);
 
   async function markLessonReviewed(slug: string) {
-    setCompleted((prev) => new Set([...prev, slug]));
-    const lesson = lessons.find((l) => l.slug === slug);
-    if (!lesson) return;
+    setLocalReviewed(previous => new Set([...previous, slug]));
     try {
-      await api(`/progress/${lesson.id}`, {
-        method: "PUT",
-        body: JSON.stringify({ status: "reviewed" }),
-      });
+      const available = lessons.length ? lessons : await api<Lesson[]>("/modules/rsa/lessons");
+      if (!lessons.length) setLessons(available);
+      const lesson = available.find((l) => l.slug === slug);
+      if (!lesson) throw new Error("Lesson metadata unavailable.");
+      await api(`/progress/${lesson.id}`, {method: "PUT", body: JSON.stringify({status: "reviewed"})});
+      setPendingReview("");
+      setSyncError("");
     } catch {
-      // Keep local completion visible when offline
+      setPendingReview(slug);
+      setSyncError("Review recorded for this visit. Sync failed.");
     }
   }
 
   async function runSceneOperation() {
     setBusy(true);
+    const runId = crypto.randomUUID();
+    setRunEvent({version: 1, runId, sequence: 1, operation: scene.slug, state: "running"});
+    setOpOutput("");
     setOpError("");
     try {
       if (scene.slug === "primes") {
@@ -289,10 +365,12 @@ export function VisualTeachingWorkspace() {
         };
         setOpOutput(map[scene.slug] ?? "Step completed.");
       }
-      setPlaying(true);
+      setRunEvent({version: 1, runId, sequence: 2, operation: scene.slug, state: "completed"});
       await markLessonReviewed(scene.slug);
     } catch (err) {
-      setOpError((err as Error).message);
+      const reason = (err as Error).message;
+      setRunEvent({version: 1, runId, sequence: 2, operation: scene.slug, state: "failed", reason});
+      setOpError(reason);
     } finally {
       setBusy(false);
     }
@@ -310,7 +388,7 @@ export function VisualTeachingWorkspace() {
     typeof window !== "undefined" && "speechSynthesis" in window;
 
   return (
-    <div className={`vt-shell ${navCollapsed ? "vt-nav-collapsed" : ""}`}>
+    <div className={`vt-shell ${navCollapsed ? "vt-nav-collapsed" : ""}`} data-execution-state={runEvent?.operation === scene.slug ? runEvent.state : computed.data ? "ready" : "invalid"}>
       {/* Left Curriculum Navigator */}
       <aside className="vt-curriculum" aria-label="Curriculum navigator">
         <div className="vt-course-head">
@@ -410,20 +488,12 @@ export function VisualTeachingWorkspace() {
             >
               Dashboard
             </Link>
-            <Link
-              className="vt-pb-chip"
-              style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
-              href="/workspace/cryptography/studio"
-            >
+            <button type="button" className="vt-pb-chip" disabled={!loaded} onClick={() => sendExperiment("studio")}>
               Studio
-            </Link>
-            <Link
-              className="vt-pb-chip"
-              style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
-              href={`/workspace/cryptography/sandbox?p=${draft.p}&q=${draft.q}&e=${draft.e}&m=${draft.m}`}
-            >
+            </button>
+            <button type="button" className="vt-pb-chip" disabled={!loaded} onClick={() => sendExperiment("sandbox")}>
               Sandbox
-            </Link>
+            </button>
             <Link
               className="vt-pb-chip"
               style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
@@ -440,7 +510,7 @@ export function VisualTeachingWorkspace() {
             scene={scene}
             values={teachingValues}
             playing={playing}
-            completed={completed.has(scene.slug)}
+            completed={runEvent?.operation === scene.slug && runEvent.state === "completed"}
             showCaptions={captions}
             selected={selected}
             onSelect={(name) => {
@@ -615,18 +685,20 @@ export function VisualTeachingWorkspace() {
                       Prime p
                       <input
                         value={draft.p}
-                        onChange={(e) =>
-                          setDraft((d) => ({ ...d, p: e.target.value }))
-                        }
+                        onChange={(e) => {
+                          clearResult();
+                          setDraft((d) => ({ ...d, p: e.target.value }));
+                        }}
                       />
                     </label>
                     <label>
                       Prime q
                       <input
                         value={draft.q}
-                        onChange={(e) =>
-                          setDraft((d) => ({ ...d, q: e.target.value }))
-                        }
+                        onChange={(e) => {
+                          clearResult();
+                          setDraft((d) => ({ ...d, q: e.target.value }));
+                        }}
                       />
                     </label>
                     <label>
@@ -646,7 +718,8 @@ export function VisualTeachingWorkspace() {
                       onClick={() => {
                         const list = primeChoices(bits);
                         const i = Math.floor(Math.random() * list.length);
-                        setDraft((d) => ({
+                        clearResult();
+                          setDraft((d) => ({
                           ...d,
                           p: String(list[i]),
                           q: String(list[(i + 1) % list.length]),
@@ -663,9 +736,10 @@ export function VisualTeachingWorkspace() {
                     Public exponent e
                     <input
                       value={draft.e}
-                      onChange={(e) =>
-                        setDraft((d) => ({ ...d, e: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        clearResult();
+                          setDraft((d) => ({ ...d, e: e.target.value }));
+                      }}
                     />
                   </label>
                 )}
@@ -675,9 +749,10 @@ export function VisualTeachingWorkspace() {
                     Plaintext m
                     <input
                       value={draft.m}
-                      onChange={(e) =>
-                        setDraft((d) => ({ ...d, m: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        clearResult();
+                          setDraft((d) => ({ ...d, m: e.target.value }));
+                      }}
                     />
                   </label>
                 )}
@@ -731,7 +806,7 @@ export function VisualTeachingWorkspace() {
                   type="button"
                   className="button primary"
                   style={{ width: "100%", borderRadius: "9999px" }}
-                  disabled={busy}
+                  disabled={busy || !loaded}
                   onClick={() => void runSceneOperation()}
                 >
                   {busy
@@ -742,8 +817,15 @@ export function VisualTeachingWorkspace() {
                         ? "Verify certificate"
                         : "Run & mark reviewed"}
                 </button>
-                {opOutput && (
-                  <div className="vt-formula-box" role="status">
+                {syncError && (
+                  <p className="vt-formula-box" role="status">
+                    {syncError} {pendingReview && (
+                      <button type="button" onClick={() => void markLessonReviewed(pendingReview)}>Retry progress sync</button>
+                    )}
+                  </p>
+                )}
+                {opOutput && runEvent?.operation === scene.slug && runEvent.state === "completed" && (
+                  <div className="vt-formula-box" role="status" data-execution-state={runEvent.state} data-run-id={runEvent.runId}>
                     {opOutput}
                   </div>
                 )}
