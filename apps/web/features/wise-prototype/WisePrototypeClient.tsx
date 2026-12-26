@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { experimentTransfer, lessonPath, readTransfer, transferLink, type ExperimentTransfer } from "@/lib/experiment-transfer";
+import { experimentTransfer, lessonPath, readTransfer, transferLink, validScene, type ExperimentTransfer } from "@/lib/experiment-transfer";
 import { rsaScenes } from "@/features/visual-teaching/scene-registry";
 import { api } from "@/lib/api";
+import type { Lesson, Progress } from "@/lib/types";
 import { useIdentity } from "@/components/identity-context";
 
 declare global {
@@ -12,6 +13,7 @@ declare global {
     __mountWisePrototype?: (options: {
       storageKey: string;
       initialScreen: string;
+      learning: { reviewed: number | null; resume: boolean; title: string };
       screenFromHistory?: () => string | undefined;
       onNavigate?: (screen: string, scene?: number) => boolean | void;
       transfer?: ExperimentTransfer;
@@ -68,6 +70,7 @@ export function WisePrototypeClient() {
     const search = new URLSearchParams(window.location.search);
     const initialScreen = segment === "resources" && window.location.hash === "#documentation"
       ? "documentation"
+      : segment === "resources" && window.location.hash === "#hardware" ? "hardware"
       : routeMap[segment] ?? "home";
 
     // Inject original Wise Unified stylesheet
@@ -154,13 +157,31 @@ export function WisePrototypeClient() {
         if (!active || !window.__mountWisePrototype) return;
 
         const context = incoming?.transfer;
+        let resumeScene: string | undefined;
+        try {
+          const stored = JSON.parse(localStorage.getItem(`cipherlab-teaching-v1:${account}`) ?? "null");
+          if (stored?.version === 1 && validScene(stored.scene)) resumeScene = stored.scene;
+          else if (stored === null) {
+            const legacy = JSON.parse(localStorage.getItem(`cipherlab-wise-unified-v1:${account}`) ?? "null");
+            if (legacy?.version === 1 && legacy.lesson?.index > 0) resumeScene = rsaScenes[legacy.lesson.index]?.slug;
+          }
+        } catch { /* Existing Teaching restoration handles unavailable storage. */ }
+        const progress = await Promise.all([api<Lesson[]>("/modules/rsa/lessons"), api<Progress[]>("/progress?domain=cryptography")]).then(([lessons, records]) => {
+          const reviewed = new Set(records.filter(record => record.status === "reviewed").map(record => lessons.find(lesson => lesson.id === record.lesson_id)?.slug).filter(validScene));
+          return {reviewed: reviewed.size, next: rsaScenes.find(scene => !reviewed.has(scene.slug))?.slug ?? "summary"};
+        }).catch(() => ({reviewed: null, next: "start"}));
+        if (!active) return;
+        const nextScene = resumeScene ?? progress.next;
+        const learning = {reviewed: progress.reviewed, resume: Boolean(resumeScene || progress.reviewed), title: rsaScenes.find(scene => scene.slug === nextScene)?.title ?? ""};
         unmountRuntime = window.__mountWisePrototype({
           storageKey: `cipherlab-wise-unified-v1:${account}`,
           initialScreen,
+          learning,
           screenFromHistory: () => {
             const path = window.location.pathname.split("/");
             if (path[1] !== "workspace" || path[2] !== "cryptography" || ["teach", "learn"].includes(path[3])) return;
             if (path[3] === "resources" && window.location.hash === "#documentation") return "documentation";
+            if (path[3] === "resources" && window.location.hash === "#hardware") return "hardware";
             return routeMap[path[3]] ?? "home";
           },
           transfer: context,
@@ -179,12 +200,12 @@ export function WisePrototypeClient() {
           },
           onNavigate: (screen, scene) => {
             if (screen === "lab") {
-              const slug = scene === undefined ? context?.scene : rsaScenes[scene]?.slug;
+              const slug = scene === undefined ? context?.scene ?? nextScene : rsaScenes[scene]?.slug;
               router.push(slug ? lessonPath(slug) : "/workspace/cryptography/learn");
               return true;
             }
             const nextPath = screenToPath[screen];
-            const hash = screen === "documentation" ? "#documentation" : "";
+            const hash = screen === "documentation" ? "#documentation" : screen === "hardware" ? "#hardware" : "";
             if (nextPath && (window.location.pathname !== nextPath || window.location.hash !== hash)) {
               window.history.pushState(null, "", nextPath + hash);
             }

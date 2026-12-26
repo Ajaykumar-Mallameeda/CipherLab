@@ -6,3 +6,4 @@
 | RE-H02 | F24 | Local auth gate verified with isolated production negative checks | Google OAuth and staging remain blocked |
 | RE-H03 | F04, F05, F09, F19, F21, F22 | Workbench design, component states and accessible preview verified | Teaching shell continues in RE-H06 |
 | RE-H04 | F01, F20 | Editable RSA preview, exact arithmetic and invalidation verified | Manual contrast and comparable performance delta |
+| RE-H05 | F18, F19 | Real reviewed progress, resume, directory recovery and preset navigation verified | Manual contrast and performance delta |
