@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./p1f.css";
 import { Theme } from "@/components/theme";
 export const metadata: Metadata = {
   title: "CipherLab",

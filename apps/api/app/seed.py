@@ -55,7 +55,7 @@ def seed(db: Session):
                 category_id=category.id,
                 slug="rsa",
                 name="RSA",
-                description="Textbook RSA key generation and message exchange. Two orientation scenes are available; fourteen source scenes await migration.",
+                description="Textbook RSA key generation and message exchange.",
                 availability="metadata",
                 scene_count=16,
             )
@@ -64,12 +64,26 @@ def seed(db: Session):
             db.add(Lesson(module_id=module.id, slug="orientation", title="RSA orientation"))
     module = db.scalar(select(Module).where(Module.slug == "rsa"))
     if module is not None:
-        if (
-            module.description
-            == "Textbook RSA key generation and message exchange. Sixteen source scenes await migration."
-        ):
-            module.description = "Textbook RSA key generation and message exchange. Two orientation scenes are available; fourteen source scenes await migration."
-        for slug, title in [("start", "Two keys, two roles"), ("actors", "Meet Alice and Bob")]:
+        if module.description.startswith("Textbook RSA key generation and message exchange."):
+            module.description = "Textbook RSA key generation and message exchange."
+        for slug, title in [
+            ("start", "Two keys, two roles"),
+            ("actors", "Meet Alice and Bob"),
+            ("primes", "Choose two primes"),
+            ("modulus", "Calculate the modulus"),
+            ("totient", "Calculate Euler's totient"),
+            ("exponent", "Choose a public exponent"),
+            ("inverse", "Derive the private exponent"),
+            ("keys", "Assemble the key pair"),
+            ("share", "Share Bob's public key"),
+            ("encrypt", "Encrypt a message"),
+            ("send", "Send ciphertext"),
+            ("decrypt", "Decrypt and verify"),
+            ("authority", "Request a certificate"),
+            ("trust", "Verify certificate trust"),
+            ("assessment", "Test your understanding"),
+            ("summary", "Review your results"),
+        ]:
             if not db.scalar(
                 select(Lesson).where(Lesson.module_id == module.id, Lesson.slug == slug)
             ):

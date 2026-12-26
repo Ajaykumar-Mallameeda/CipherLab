@@ -93,3 +93,57 @@ def test_ownership_and_constraint():
         finally:
             db.delete(db.get(User, user_id))
             db.commit()
+
+
+def test_assessment_persists_server_score():
+    headers = {"origin": settings.public_origin}
+    with TestClient(app) as client, Session(engine) as db:
+        user_id = uuid4()
+        token = uuid4().hex
+        db.add(
+            User(id=user_id, email=f"{user_id}@cipherlab.invalid", display_name="Assessment test")
+        )
+        db.flush()
+        db.add(
+            LoginSession(
+                user_id=user_id,
+                token_hash=token_hash(token),
+                expires_at=utcnow() + timedelta(minutes=1),
+            )
+        )
+        db.commit()
+        try:
+            client.cookies.set(COOKIE, token)
+            lessons = client.get("/api/v1/modules/rsa/lessons").json()
+            assessment = next(lesson for lesson in lessons if lesson["slug"] == "assessment")
+            url = f"/api/v1/progress/{assessment['id']}"
+            assert (
+                client.post(
+                    url + "/assessment", json={"answers": [0, 0, 0], "score": 3}, headers=headers
+                ).status_code
+                == 422
+            )
+            response = client.post(
+                url + "/assessment", json={"answers": [0, 0, 1]}, headers=headers
+            )
+            assert response.json()["assessment_score"] == 2
+            response = client.post(
+                url + "/assessment", json={"answers": [0, 2, 1]}, headers=headers
+            )
+            assert response.json()["assessment_score"] == 3
+            assert client.get("/api/v1/progress").json()[0]["assessment_score"] == 3
+            assert (
+                client.put(url, json={"status": "reviewed"}, headers=headers).json()[
+                    "assessment_score"
+                ]
+                == 3
+            )
+            assert (
+                client.put(url, json={"status": "started"}, headers=headers).json()[
+                    "assessment_score"
+                ]
+                is None
+            )
+        finally:
+            db.delete(db.get(User, user_id))
+            db.commit()

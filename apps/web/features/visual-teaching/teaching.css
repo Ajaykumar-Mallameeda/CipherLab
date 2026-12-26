@@ -1,0 +1,838 @@
+/* CipherLab P2 Visual Teaching System — Floating 3-Card Viewport Layout */
+/* Proportions harmonized to fit cleanly inside 100dvh with Wise Unified tokens */
+
+.vt-shell {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr) 340px;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: var(--soft, #e8ebe6);
+  color: var(--ink, #0e0f0c);
+  padding: 6px;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.vt-shell.vt-nav-collapsed {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+/* Shared Floating Card surface (Pic-2, Pic-3, Pic-4) */
+.vt-curriculum,
+.vt-companion,
+.vt-center-card {
+  background: var(--paper, #fff);
+  border: 1px solid var(--border, #c9cec4);
+  border-radius: 20px;
+  box-shadow: 0 2px 14px rgba(14, 15, 12, 0.05);
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Left Floating Card — Curriculum Navigator (Pic-2) */
+.vt-curriculum {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.vt-nav-collapsed .vt-curriculum {
+  display: none;
+}
+
+.vt-course-head {
+  display: grid;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--soft, #e8ebe6);
+}
+
+.vt-course-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vt-course-head h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.vt-course-meta {
+  font-size: 12px;
+  color: var(--body, #454745);
+}
+
+.vt-progress-track {
+  height: 5px;
+  background: var(--soft, #e8ebe6);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.vt-progress-fill {
+  height: 100%;
+  background: #9fe870;
+  border-radius: 9999px;
+  transition: width 220ms ease;
+}
+
+.vt-search-input {
+  width: 100%;
+  padding: 7px 11px;
+  border: 1px solid var(--border, #c9cec4);
+  border-radius: 12px;
+  background: var(--paper, #fff);
+  font-size: 12.5px;
+  color: var(--ink, #0e0f0c);
+}
+
+.vt-chapter {
+  display: grid;
+  gap: 2px;
+}
+
+.vt-chapter-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--body, #454745);
+  padding: 6px 6px 2px;
+}
+
+.vt-chapter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 11px;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #0e0f0c);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.vt-chapter-item:hover:not(:disabled) {
+  background: var(--soft, #e8ebe6);
+}
+
+.vt-chapter-item[aria-current="step"] {
+  background: #e2f6d5;
+  color: #163300;
+  font-weight: 700;
+}
+
+.vt-chapter-item:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.vt-scene-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1.5px solid var(--border, #c9cec4);
+  flex: none;
+}
+
+.vt-scene-dot.done {
+  background: #9fe870;
+  border-color: #163300;
+  color: #163300;
+}
+
+.vt-scene-dot.active {
+  border-color: #163300;
+  background: #163300;
+  color: #9fe870;
+}
+
+/* Center Column (Header + Single Unified Floating Stage Card — Pic-3) */
+.vt-center {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 12px 24px;
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+}
+
+.vt-lesson-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+  flex: none;
+}
+
+.vt-breadcrumb {
+  font-size: 11.5px;
+  color: var(--body, #454745);
+  margin: 0 0 1px;
+  line-height: 1.25;
+}
+
+.vt-lesson-bar h1 {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.vt-header-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+}
+
+/* Unified Center Floating Card: Dark Canvas + Timeline + Playback Bar */
+.vt-center-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  min-height: 0;
+}
+
+/* Dark Interactive Stage inside the Floating Card */
+.vt-canvas-shell {
+  background: #0e140c;
+  display: flex;
+  flex-direction: column;
+  color: #edf6e6;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.vt-canvas-shell.vt-canvas-fullscreen {
+  position: fixed;
+  inset: 12px;
+  z-index: 60;
+  border-radius: 20px;
+  border: 1px solid #2a3824;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.vt-canvas-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid #212e1c;
+  flex: none;
+}
+
+.vt-canvas-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.vt-kicker-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(159, 232, 112, 0.14);
+  color: #9fe870;
+}
+
+.vt-kicker-step {
+  font-size: 11px;
+  color: #a9bd9d;
+}
+
+.vt-canvas-heading h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #edf6e6;
+  margin: 0;
+}
+
+.vt-canvas-metrics {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+  flex: none;
+}
+
+.vt-metric-chip {
+  background: #172313;
+  border: 1px solid #2c3f25;
+  border-radius: 10px;
+  padding: 4px 10px;
+  display: grid;
+  gap: 0;
+  min-width: 78px;
+}
+
+.vt-metric-chip span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #98b08c;
+}
+
+.vt-metric-chip strong {
+  font: 700 12.5px/1.2 var(--mono, "JetBrains Mono", monospace);
+  color: #edf6e6;
+}
+
+.vt-metric-chip strong.ok {
+  color: #9fe870;
+}
+
+.vt-metric-chip strong.bad {
+  color: #ffa7a9;
+}
+
+.vt-canvas-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  cursor: grab;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #192914 0%, #0d130b 75%);
+}
+
+.vt-canvas-stage:active {
+  cursor: grabbing;
+}
+
+.vt-3d-plane {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  transform-style: preserve-3d;
+  transition: transform 140ms cubic-bezier(0.22, 0.72, 0.24, 1);
+  will-change: transform;
+}
+
+.vt-canvas-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.vt-canvas-overlay-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 14px;
+  border-top: 1px solid #212e1c;
+  background: #11180e;
+  flex: none;
+}
+
+.vt-canvas-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #a4b898;
+  white-space: nowrap;
+}
+
+.vt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #9fe870;
+  flex: none;
+}
+
+.vt-caption-pill {
+  background: #0b0f0a;
+  border: 1px solid #35472f;
+  color: #edf6e6;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 440px;
+}
+
+.vt-canvas-tools {
+  display: flex;
+  gap: 5px;
+  flex: none;
+}
+
+.vt-canvas-btn {
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid #3c5135;
+  background: #182314;
+  color: #edf6e6;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vt-canvas-btn:hover {
+  background: #24361d;
+}
+
+.vt-paused-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 20px;
+  border-radius: 9999px;
+  border: 1px solid #9fe870;
+  background: rgba(14, 20, 12, 0.9);
+  color: #edf6e6;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Dashed arrow motion */
+@keyframes vt-dash-forward {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes vt-dash-backward {
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+.vt-dash-flow {
+  stroke-dasharray: 7 7;
+  animation: vt-dash-forward 1.8s linear infinite;
+}
+
+.vt-dash-flow-reverse {
+  stroke-dasharray: 7 7;
+  animation: vt-dash-backward 1.8s linear infinite;
+}
+
+/* Docked Scene Timeline (Pic-3) */
+.vt-timeline-wrap {
+  border-top: 1px solid var(--soft, #e8ebe6);
+  padding: 7px 12px;
+  overflow-x: auto;
+  flex: none;
+  background: var(--paper, #fff);
+}
+
+.vt-timeline {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+}
+
+.vt-tstep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--body, #454745);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 48px;
+}
+
+.vt-tstep:hover {
+  background: var(--soft, #e8ebe6);
+}
+
+.vt-tstep[aria-current="step"] {
+  background: #e2f6d5;
+  border-color: #9fe870;
+  color: #163300;
+  font-weight: 700;
+}
+
+.vt-tstep-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font: 700 10.5px/1 var(--mono, "JetBrains Mono", monospace);
+  border: 1.5px solid var(--border, #c9cec4);
+  background: var(--paper, #fff);
+  color: var(--ink, #0e0f0c);
+}
+
+.vt-tstep[aria-current="step"] .vt-tstep-circle {
+  background: #163300;
+  border-color: #163300;
+  color: #9fe870;
+}
+
+.vt-tstep.done .vt-tstep-circle {
+  background: #9fe870;
+  border-color: #163300;
+  color: #163300;
+}
+
+/* Docked Single-Row Playback Bar (Pic-3) */
+.vt-playback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: nowrap;
+  border-top: 1px solid var(--soft, #e8ebe6);
+  padding: 7px 10px;
+  flex: none;
+  background: var(--paper, #fff);
+}
+
+.vt-pb-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.vt-play-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 0;
+  background: #9fe870;
+  color: #0e0f0c;
+  font-weight: 900;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.vt-play-circle:hover {
+  background: #cdffad;
+}
+
+.vt-pb-chip {
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--border, #c9cec4);
+  background: var(--soft, #e8ebe6);
+  color: var(--ink, #0e0f0c);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vt-pb-chip[aria-pressed="true"] {
+  background: #e2f6d5;
+  border-color: #9fe870;
+  color: #163300;
+}
+
+.vt-pb-select {
+  min-height: 30px;
+  padding: 3px 7px;
+  border-radius: 9999px;
+  border: 1px solid var(--border, #c9cec4);
+  background: var(--soft, #e8ebe6);
+  color: var(--ink, #0e0f0c);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Right Floating Card — Segmented Pill Tabs (Pic-4) */
+.vt-companion {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: 12px;
+  gap: 12px;
+}
+
+.vt-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--soft, #e8ebe6);
+  border-radius: 9999px;
+  padding: 4px;
+  gap: 2px;
+  flex: none;
+}
+
+.vt-tab {
+  padding: 7px 6px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--body, #454745);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.vt-tab[aria-selected="true"] {
+  background: var(--paper, #fff);
+  color: var(--ink, #0e0f0c);
+  font-weight: 800;
+  box-shadow: 0 1px 4px rgba(14, 15, 12, 0.08);
+}
+
+.vt-companion-body {
+  padding: 2px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vt-companion-body h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.vt-companion-body p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--body, #454745);
+  margin: 0;
+}
+
+.vt-formula-box {
+  background: var(--soft, #e8ebe6);
+  border: 1px solid var(--border, #c9cec4);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font: 700 12.5px/1.4 var(--mono, "JetBrains Mono", monospace);
+  color: var(--ink, #0e0f0c);
+}
+
+/* Key Idea callout with left accent bar (Pic-4) */
+.vt-key-idea {
+  background: #e2f6d5;
+  border: 1px solid #b9e59c;
+  border-left: 4px solid #163300;
+  border-radius: 14px;
+  padding: 11px 13px;
+  display: grid;
+  gap: 4px;
+}
+
+.vt-key-idea strong {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #163300;
+}
+
+.vt-key-idea p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #163300;
+}
+
+.vt-op-box {
+  background: var(--soft, #e8ebe6);
+  border: 1px solid var(--border, #c9cec4);
+  border-radius: 14px;
+  padding: 11px;
+  display: grid;
+  gap: 8px;
+}
+
+.vt-op-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vt-op-box label {
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.vt-op-box input,
+.vt-op-box select {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #c9cec4);
+  background: var(--paper, #fff);
+  font-family: var(--mono, "JetBrains Mono", monospace);
+  font-size: 12.5px;
+  width: 78px;
+}
+
+.vt-op-box select {
+  width: auto;
+}
+
+.vt-goals {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.vt-goals li {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--body, #454745);
+}
+
+.vt-goals li span {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--soft, #e8ebe6);
+  color: var(--ink, #0e0f0c);
+  font: 700 10px/1 var(--mono, "JetBrains Mono", monospace);
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+}
+
+.vt-scene-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border, #c9cec4);
+  background: var(--paper, #fff);
+  cursor: pointer;
+}
+
+.vt-scene-list-item[aria-current="step"] {
+  background: #e2f6d5;
+  border-color: #9fe870;
+}
+
+.vt-quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #c9cec4);
+  background: var(--paper, #fff);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vt-quiz-option.correct {
+  background: #e2f6d5;
+  border-color: #163300;
+  color: #163300;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .vt-dash-flow,
+  .vt-dash-flow-reverse {
+    animation: none;
+  }
+}
+
+/* Dark theme */
+html[data-theme="dark"] .vt-shell,
+body[data-theme="dark"] .vt-shell {
+  background: #0e130c;
+  color: #edf3e9;
+}
+
+html[data-theme="dark"] .vt-curriculum,
+html[data-theme="dark"] .vt-companion,
+html[data-theme="dark"] .vt-center-card,
+html[data-theme="dark"] .vt-timeline-wrap,
+html[data-theme="dark"] .vt-playback-bar,
+html[data-theme="dark"] .vt-scene-list-item {
+  background: #141a12;
+  border-color: #2f3b2b;
+  color: #edf3e9;
+}
+
+/* Responsive — allow normal scroll below 1024px */
+@media (max-width: 1220px) {
+  .vt-shell {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .vt-curriculum {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .vt-shell,
+  .vt-shell.vt-nav-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .vt-playback-bar {
+    flex-wrap: wrap;
+  }
+  .vt-canvas-stage {
+    min-height: 320px;
+  }
+}

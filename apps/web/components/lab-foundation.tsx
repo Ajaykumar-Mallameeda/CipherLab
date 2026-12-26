@@ -1,134 +1,85 @@
-const layouts: Record<string, [string, string, string, string]> = {
-  studio: [
-    "Parameters",
-    "Experiment visualization",
-    "Mathematical inspector",
-    "Results and event log",
-  ],
-  playground: [
-    "Scenario selection",
-    "Baseline comparison",
-    "Modified experiment",
-    "First divergence and interpretation",
-  ],
-  sandbox: [
-    "Node palette",
-    "Topology canvas",
-    "Contextual inspector",
-    "Results and trace",
-  ],
-  challenges: ["Challenge list", "Challenge panel", "Feedback", "Completion"],
-  notebook: [
-    "Record list",
-    "Experiment report",
-    "Student observations",
-    "Calculated results",
-  ],
-};
+import { Studio } from "@/features/studio";
+import { Playground } from "@/features/playground";
+import { Sandbox } from "@/features/sandbox";
+import { Notebook } from "@/features/notebook";
+import { Challenges } from "@/features/challenges";
+import { PKI } from "@/features/pki";
+import Link from "next/link";
+import { glossary } from "@/lib/glossary";
 
-function PendingPanel({ title }: { title: string }) {
+export function LabFoundation({
+  section,
+  domain,
+}: {
+  section: string;
+  domain: string;
+}) {
+  if (section === "studio") return <Studio />;
+  if (section === "playground") return <Playground />;
+  if (section === "sandbox") return <Sandbox />;
+  if (section === "notebook") return <Notebook />;
+  if (section === "challenges") return <Challenges />;
+  if (section === "pki") return <PKI />;
   return (
-    <section className="panel">
-      <h2>{title}</h2>
-      <p>Pending migration</p>
-    </section>
-  );
-}
-
-function PendingCanvas({ title }: { title: string }) {
-  return (
-    <figure className="instrument">
-      <figcaption>{title}</figcaption>
-      <div className="channel-canvas">
-        <p className="pending-visual">Visualization available in P2</p>
-      </div>
-    </figure>
-  );
-}
-
-export function LabFoundation({ section }: { section: string }) {
-  const regions = layouts[section];
-  if (!regions)
-    return (
-      <section className="panel">
-        <h2 id="hardware">Hardware availability</h2>
+    <div className="stack resource-library">
+      <nav className="row" aria-label="Resource sections">
+        <a className="button" href="#glossary">
+          Glossary
+        </a>
+        <a className="button" href="#documentation">
+          Documentation
+        </a>
+        <a className="button" href="#hardware">
+          Hardware Lab
+        </a>
+      </nav>
+      <section id="hardware" className="panel">
+        <h2>Hardware availability</h2>
         <p>
-          Virtual learning is available. Physical execution awaits device
-          specifications.
+          Virtual execution is available. Physical execution is unavailable
+          while device specifications and integration are pending.
         </p>
-        <h2 id="documentation">Documentation</h2>
+        <Link className="button" href={`/workspace/${domain}/studio`}>
+          Open virtual Studio
+        </Link>
+      </section>
+      <section id="documentation" className="panel">
+        <h2>Documentation</h2>
         <p>
-          Start with RSA orientation in Learning Paths. Full laboratory
-          documentation is pending.
+          Start with the guided RSA lessons, configure an experiment in Studio,
+          then use Sandbox to build a network route. Save completed experiments
+          to Notebook for review and printing.
         </p>
-        <h2 id="glossary">Glossary</h2>
+        <Link className="button" href={`/workspace/${domain}/learn`}>
+          Open Learning Paths
+        </Link>
+      </section>
+      <section id="glossary" className="panel">
+        <h2>Glossary</h2>
         <dl>
-          <dt>
-            <strong>Public key</strong>
-          </dt>
-          <dd>Shareable key used to encrypt a message for Bob.</dd>
-          <dt>
-            <strong>Private key</strong>
-          </dt>
-          <dd>Bob’s private key is used to recover the message.</dd>
-          <dt>
-            <strong>Ciphertext</strong>
-          </dt>
-          <dd>
-            The encrypted numerical message transmitted through the channel.
-          </dd>
+          {glossary.map(([title, description, lesson], index) => (
+            <div id={`concept-${index}`} key={title}>
+              <dt>
+                <strong>{title}</strong>
+              </dt>
+              <dd>
+                {description}
+                {lesson && domain === "cryptography" && (
+                  <>
+                    {" "}
+                    <Link
+                      href={`/workspace/${domain}/learn/rsa/${lesson}`}
+                      aria-label={`Study ${title}`}
+                    >
+                      Study concept
+                    </Link>
+                  </>
+                )}
+              </dd>
+            </div>
+          ))}
         </dl>
       </section>
-    );
-  return (
-    <section aria-label="Pending workspace layout" className="stack">
-      <p>
-        Migration pending. The layout below identifies the future laboratory
-        regions.
-      </p>
-      {section === "studio" ? (
-        <div className="dashboard-lower">
-          <div className="stack">
-            <PendingCanvas title={regions[1]} />
-            <PendingPanel title="Execution controls" />
-          </div>
-          <aside className="stack">
-            <PendingPanel title={regions[0]} />
-            <PendingPanel title={regions[2]} />
-          </aside>
-        </div>
-      ) : section === "playground" ? (
-        <div className="dashboard-lower">
-          <div className="stack">
-            <div className="grid">
-              <PendingCanvas title={regions[1]} />
-              <PendingCanvas title={regions[2]} />
-            </div>
-          </div>
-          <aside className="stack">
-            <PendingPanel title={regions[0]} />
-            <PendingPanel title="Mathematical inspector" />
-          </aside>
-        </div>
-      ) : section === "sandbox" ? (
-        <div className="lab-foundation">
-          <PendingPanel title={regions[0]} />
-          <PendingCanvas title={regions[1]} />
-          <PendingPanel title={regions[2]} />
-        </div>
-      ) : (
-        <div className="dashboard-lower">
-          <PendingPanel title={regions[1]} />
-          <aside className="stack">
-            <PendingPanel title={regions[0]} />
-            <PendingPanel title={regions[2]} />
-          </aside>
-        </div>
-      )}
-      <section className="panel">
-        <h2>{regions[3]}</h2>
-        <p>Available when the experiment engine is migrated.</p>
-      </section>
-    </section>
+    </div>
   );
 }

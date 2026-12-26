@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Record(BaseModel):
@@ -57,7 +57,13 @@ class ProgressUpdate(BaseModel):
 class Progress(ProgressUpdate):
     lesson_id: UUID
     updated_at: datetime
+    assessment_score: int | None = None
     model_config = ConfigDict(from_attributes=True)
+
+
+class AssessmentAttempt(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    answers: list[Literal[0, 1, 2]] = Field(min_length=3, max_length=3)
 
 
 class ErrorResponse(BaseModel):

@@ -1,0 +1,17 @@
+﻿.cache/
+.env
+.impeccable/hook.cache.json
+.ruff_cache/
+apps/api/.pytest_cache/
+apps/api/.ruff_cache/
+apps/api/.venv/
+apps/api/app/__pycache__/
+apps/api/migrations/__pycache__/
+apps/api/migrations/versions/__pycache__/
+apps/api/tests/__pycache__/
+apps/web/.next/
+apps/web/node_modules/
+apps/web/test-results/
+apps/web/tsconfig.tsbuildinfo
+docs/audits/p2-a/evidence/test-results/
+node_modules/

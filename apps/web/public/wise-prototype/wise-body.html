@@ -1,0 +1,172 @@
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="i-brand" viewBox="0 0 24 24"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4ZM4 7l8 4 8-4m-8 4v10"/><path d="M8 14l1.5.8m5-.8 1.5-.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.8 6M4 5v6h6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="9" r="4.5"/><path d="m11 12 8 8m-3-3 2-2m0 4 2-2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-cert" viewBox="0 0 24 24"><path d="M13 21H5V3h11l3 3v6M15 3v4h4M8 8h4m-4 4h4m-4 4h2"/><circle cx="17" cy="16" r="2.6"/><path d="m15.5 18-1 3 2.5-1 2.5 1-1-3"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><path d="M4 7h6M7 4v6m7 6h6m-6 4h6M4 16l6 5m0-5-6 5M15 5l4 4m0-4-4 4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4Zm16 0h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5Z"/></symbol>
+ </defs>
+</svg>
+<aside id="unified-nav" aria-label="Application navigation"><h2>CipherLab</h2><button class="ghost" id="u-collapse" title="Collapse navigation" aria-label="Collapse navigation">☰ <span class="nav-label">Collapse</span></button><div id="u-nav-groups"></div><div id="nav-progress"></div></aside>
+<header class="topbar"><button class="ghost u-mobile" id="u-mobile-menu" aria-label="Open navigation">☰</button>
+ <button class="brand ghost" data-action="brand"><span class="brandmark" id="brandmark"></span>Cipher Lab</button>
+ <nav class="sb-nav" id="workspace-nav" aria-label="Product navigation" hidden><button class="ghost" data-action="home" data-workspace="home">Dashboard</button><button class="ghost" data-action="learn" data-workspace="lab">Learn</button><button class="ghost" data-action="challenges" data-workspace="challenges">Challenges</button><button class="ghost" data-action="sandbox" data-workspace="sandbox">Sandbox</button><button class="ghost" data-action="hardware" data-workspace="hardware">Hardware Lab</button></nav>
+ <span id="u-page-title" class="u-header-crumb" aria-live="polite"></span><div class="topright"><button class="ghost" id="u-entry-open" data-view="home" hidden>Open workspace</button><button class="ghost" id="u-search-open" title="Search (Ctrl+K)">Search</button><button class="ghost" id="u-theme" aria-label="Switch theme">Theme</button><button class="ghost" id="u-teach" hidden>Teach</button><button class="ghost" id="u-teach-details" hidden>Hide math</button><button class="ghost" data-action="home" id="library" hidden>Lab library</button><div class="mode" title="No physical hardware connected" id="mode"><span>Virtual lab</span></div></div>
+</header>
+<main id="main" tabindex="-1">
+ <section id="entry" class="entry" aria-labelledby="entry-title">
+  <div class="entry-inner">
+   <div>
+    <h1 id="entry-title" tabindex="-1"><span>Cryptography</span><span>in action.</span></h1>
+    <p class="intro">Learn the mathematics, run virtual experiments, and explore how encrypted communication behaves when security assumptions change.</p>
+    <button class="primary" data-action="home" id="enter">Open workspace</button>
+    <p class="entry-meta">16 guided lessons · Virtual experiments · No account required</p>
+   </div>
+   <figure class="converter" aria-labelledby="preview-title">
+    <figcaption><h2 id="preview-title">Try an RSA round trip</h2><span class="key-label" id="preview-key"></span></figcaption>
+    <label class="amount editable"><span class="amount-body"><span id="preview-input-label">Plaintext</span><input id="preview-message" aria-labelledby="preview-input-label" type="text" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="preview-range preview-error" value="65"></span><span class="amount-mark" id="preview-message-icon"></span></label>
+    <div class="path" id="preview-path"></div>
+    <div class="amount output"><div class="amount-body"><span id="preview-output-label">Ciphertext</span><output id="preview-output" for="preview-message" aria-labelledby="preview-output-label"></output></div><span class="amount-mark" id="preview-output-icon"></span></div>
+    <div class="preview-foot"><p id="preview-range"></p><p id="preview-recovered" role="status"></p><p id="preview-error" class="error" role="alert" hidden></p></div>
+   </figure>
+  </div>
+ </section>
+ <section id="home" class="home" hidden aria-labelledby="home-title">
+  <header><h1 id="home-title" tabindex="-1">Lab library</h1><p>Start with the working cryptography experiment, or browse the kit’s planned modules.</p></header>
+  <article class="feature">
+   <div class="feature-copy"><h2>Asymmetric encryption</h2><p>Build an RSA key pair, send a numerical message, and test the trust behind Bob’s public key.</p><button data-action="lab" id="open-lab">Open RSA &amp; PKI lab</button><div class="sb-launch"><button class="ghost" data-action="sandbox" id="dashboard-sandbox">Open Sandbox</button></div></div>
+   <div id="home-art" aria-hidden="true"></div>
+  </article>
+  <nav class="domains" aria-labelledby="domains-title"><h2 id="domains-title">Learning domains</h2><div id="domain-list"></div></nav>
+ </section>
+ <section id="lab" class="lab-shell" hidden aria-labelledby="lab-title">
+  <aside class="sidebar" aria-label="Module navigation">
+   <nav aria-labelledby="module-title"><h2 id="module-title">Lab curriculum</h2><div id="tree"></div></nav>
+   <div class="lab-state"><strong id="device">Virtual demonstration</strong><p>No physical hardware connected. Integration planned.</p></div>
+  </aside>
+  <div class="lab-main">
+   <nav class="crumb" aria-label="Breadcrumb" id="crumb"></nav>
+   <header class="lesson-head"><div><h1 id="lab-title" tabindex="-1">RSA &amp; PKI laboratory</h1><p>Generate keys, exchange a message, and verify a certificate.</p></div><button class="sb-bridge" id="lesson-sandbox" data-action="sb-open" hidden>Open in Sandbox</button></header>
+   <div class="workspace">
+    <section class="workbench" aria-label="Experiment">
+     <figure class="instrument" id="instrument">
+      <figcaption class="instrument-head"><strong id="scope-title">Communication channel</strong><div class="tools"><button data-action="replay" id="replay">Replay</button><button data-action="pause" id="pause">Pause</button></div></figcaption>
+      <div class="diagram-slot" id="diagram"></div>
+      <div class="instrument-foot"><span class="signal" aria-hidden="true"></span><span id="visual-status"></span></div>
+     </figure>
+     <section class="operation" id="operation" aria-label="Experiment controls">
+      <form id="operation-form" novalidate></form>
+      <p class="hint" id="operation-hint"></p>
+      <p class="error" id="error" role="alert" hidden></p>
+     </section>
+    </section>
+    <aside class="theory" aria-labelledby="scene-title" tabindex="0">
+     <div class="topic" id="topic"></div>
+     <h2 id="scene-title" tabindex="-1"></h2>
+     <p class="objective" id="objective"></p>
+     <p id="explanation"></p>
+     <div class="readout" id="formula" hidden></div>
+     <section class="inspector" id="inspector" aria-live="polite"></section>
+    </aside>
+   </div>
+   <nav class="guide" aria-label="Lesson steps">
+    <div class="steps" id="step-buttons"></div>
+    <div class="guide-row"><div class="caption" id="progress" aria-live="polite"></div><div class="controls"><button class="ghost" data-action="reset">Reset</button><button data-action="prev" id="prev">Previous</button><button class="primary" data-action="next" id="next">Next</button></div></div>
+   </nav>
+  </div>
+ </section>
+<section id="sandbox" class="sb-page" hidden aria-labelledby="sandbox-title">
+ <header class="sb-heading">
+  <div><h1 id="sandbox-title" tabindex="-1">Experiment Sandbox</h1><p>Build a virtual route, send a message, and inspect what each node receives.</p></div>
+  <div class="sb-actions"><button data-u="save">Save experiment</button><button data-u="restart-lesson">Restart from lesson</button><button data-action="sb-return">Return to Lesson</button><button data-action="sb-exit" id="sb-exit" hidden>Exit challenge</button></div>
+ </header>
+ <section id="sb-challenge" class="sb-challenge" aria-label="Active challenge" hidden></section>
+ <p id="sb-origin" class="sb-origin" hidden></p>
+ <div class="sb-layout">
+  <aside class="sb-palette" aria-label="Topology building">
+   <section><h2>Add a node</h2><div id="sb-palette"></div><p>Drag onto the canvas or select a node type to add it.</p></section>
+   <section><h2>Presets</h2><label class="sb-field">Topology<select id="sb-preset"><option value="keys">RSA key generation</option><option value="exchange" selected>Message exchange</option><option value="observe">Plaintext vs. ciphertext</option><option value="certificate">Certificate trust</option></select></label>
+   <div class="sb-actions"><button data-sb="preset">Load preset</button><button data-sb="clear">Clear topology</button></div></section>
+  </aside>
+  <section class="sb-graph" aria-label="Virtual topology">
+   <div class="sb-graph-bar"><strong>Topology</strong><div class="sb-actions">
+    <button data-sb="zoom-out" aria-label="Zoom out">−</button><output id="sb-zoom">100%</output><button data-sb="zoom-in" aria-label="Zoom in">+</button>
+    <button data-sb="fit">Fit view</button><button data-sb="view">Reset view</button>
+   </div></div>
+   <svg id="sb-canvas" viewBox="0 0 820 410" role="group" aria-label="Virtual topology. Drag empty space to pan or use the view controls. Arrow keys move a focused node.">
+    <defs>
+     <pattern id="sb-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor"/></pattern>
+     <marker id="sb-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 5 3-5 3" fill="none" stroke="context-stroke"/></marker>
+    </defs>
+    <rect class="sb-grid" width="820" height="410" fill="url(#sb-grid)"/>
+    <g id="sb-view"><g id="sb-edges"></g><g id="sb-nodes"></g><g id="sb-packet" aria-hidden="true" hidden><rect x="-60" y="-13" width="120" height="26" rx="6"/><text text-anchor="middle" y="4"></text></g></g>
+   </svg>
+   <div class="sb-graph-foot"><span id="sb-status" role="status"></span><span id="sb-canvas-hint">Drag the background to pan</span></div>
+   <div class="sb-execution">
+    <div class="sb-actions"><button class="primary" data-sb="run" id="sb-run">Run experiment</button><button data-sb="step" id="sb-step">Step operation</button><button data-sb="pause" id="sb-pause" disabled>Pause</button><button data-sb="replay" id="sb-replay" disabled>Replay</button><button data-sb="cancel" id="sb-cancel" disabled>Cancel</button><button data-sb="reset">Reset run</button></div>
+    <p id="sb-error" role="alert" hidden></p>
+   </div>
+   <div class="sb-record">
+    <section><h2>Experiment result</h2><div id="sb-result"><p>Run an experiment to see its computed results.</p></div></section>
+    <section><h2>Execution trace</h2><label class="sb-field">Filter trace<input id="sb-log-filter" type="search" placeholder="Operation or node"></label><ol id="sb-events"></ol><p id="sb-log-empty">Events appear here during the simulation.</p></section>
+   </div>
+  </section>
+  <aside class="sb-side" aria-label="Experiment controls and inspector">
+   <section><h2>Communication</h2>
+    <div class="sb-fields"><label class="sb-field">Sender<select id="sb-from"></select></label><label class="sb-field">Recipient<select id="sb-to"></select></label></div>
+    <div class="sb-fields"><label class="sb-field">Payload<select id="sb-mode"><option value="encrypted">RSA encrypted</option><option value="plain">Plaintext</option></select></label><label class="sb-field">Message<input id="sb-message" type="text" inputmode="numeric" maxlength="9"></label></div>
+    <label class="sb-field">Transmission scenario<select id="sb-scenario"><option value="normal">Normal transmission</option><option value="tamper">Modify ciphertext in transit</option></select></label><details><summary>Educational RSA keys</summary>
+     <div class="sb-fields sb-primes"><label class="sb-field">Prime p<input id="sb-p" type="text" inputmode="numeric" maxlength="9"></label><label class="sb-field">Prime q<input id="sb-q" type="text" inputmode="numeric" maxlength="9"></label><label class="sb-field">Exponent e<input id="sb-e" type="text" inputmode="numeric" maxlength="9"></label></div>
+     <div class="sb-fields"><label class="sb-field">Prime bit length<select id="sb-bits"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><button data-sb="primes">New primes</button></div><button data-sb="keys">Generate recipient keys</button>
+    </details>
+    <details><summary>Certificate trust</summary>
+     <p>Connect a CA to the recipient with a certificate link. Checks use a simulated lab clock and signature.</p>
+     <label class="sb-field">Scenario<select id="sb-trust"></select></label>
+     <label class="sb-check"><input type="checkbox" id="sb-require">Require trust before encrypted delivery</label>
+     <button data-sb="trust">Check certificate</button>
+    </details>
+   </section>
+   <section><h2>Connections</h2>
+    <div class="sb-fields"><label class="sb-field">Connect from<select id="sb-link-from"></select></label><label class="sb-field">Connect to<select id="sb-link-to"></select></label></div>
+    <div class="sb-fields"><label class="sb-field">Link type<select id="sb-link-kind"><option value="two">Two-way data</option><option value="one">One-way data</option><option value="observe">Observation point</option><option value="trust">Certificate link</option></select></label><button data-sb="connect">Connect</button></div>
+   <details><summary>Inspect connections</summary><div id="sb-link-list" class="sb-link-list"></div></details>
+   </section>
+   <section class="sb-inspection"><h2>Inspector</h2><div id="sb-inspector"></div></section>
+  </aside>
+ </div>
+ <p class="sb-disclaimer">Virtual education only. Textbook RSA is deliberately insecure. Packets and certificates represent a simulation.</p>
+</section>
+<section id="challenges" class="sb-page" hidden aria-labelledby="challenges-title">
+ <header class="sb-heading"><div><h1 id="challenges-title" tabindex="-1">Challenges</h1><p>Complete each objective with a working virtual experiment.</p></div><button data-action="learn">Return to Learn</button></header>
+ <div id="u-practical" class="u-list"></div><h2>Topology challenges</h2><div id="sb-challenge-list" class="sb-challenge-list"></div>
+</section>
+<section id="hardware" class="sb-page" hidden aria-labelledby="hardware-title">
+ <header class="sb-heading"><div><h1 id="hardware-title" tabindex="-1">Hardware Lab</h1><p>Physical execution unavailable</p></div></header>
+ <section class="sb-hardware"><h2>No physical hardware connected</h2><p>Hardware integration is pending device specifications, a supported interface, and authorized validation.</p>
+ <p>A future adapter will verify a device, read its capabilities, map it to an experiment, and display measured events from the hardware.</p><div class="u-hardware-flow" aria-label="Future execution flow"><span>Browser application</span><span>Experiment engine</span><span>Device adapter</span><span>Physical hardware</span><span>Returned results</span><span>Visualization and comparison</span></div>
+ <div class="sb-actions"><button disabled>Run physical experiment</button><button class="primary" data-action="sandbox">Continue in virtual Sandbox</button></div></section>
+</section>
+
+
+<section id="studio" class="u-page" hidden><header class="u-head"><div><h1 id="studio-title" tabindex="-1">Experiment Studio</h1><p>Configure and execute a complete RSA communication experiment.</p></div><div class="u-controls"><button data-u="save">Save experiment</button><button data-u="to-sandbox">Open in Sandbox</button></div></header><div id="studio-work"></div></section>
+<section id="playground" class="u-page" hidden><header class="u-head"><div><h1 id="playground-title" tabindex="-1">Security Playground</h1><p>Change a security assumption and inspect the first point of divergence.</p></div><button data-u="save">Save experiment</button></header><div id="playground-work"></div></section>
+<section id="notebook" class="u-page" hidden><header class="u-head"><div><h1 id="notebook-title" tabindex="-1">Experiment Notebook</h1><p>Keep a local record of your experiments and observations.</p></div><div class="u-controls no-print"><button data-u="export">Export JSON</button><label class="u-field">Import JSON<input type="file" id="u-import" accept="application/json,.json"></label></div></header><label class="u-field no-print">Search records<input id="u-book-search" class="u-input" type="search"></label><p id="u-book-status" role="status"></p><div id="u-book-list" class="u-list"></div></section>
+<section id="glossary" class="u-page" hidden><header class="u-head"><div><h1 id="glossary-title" tabindex="-1">Glossary</h1><p>Cryptography concepts and linked lessons.</p></div></header><label class="u-field">Search concepts<input id="u-gloss-search" type="search"></label><div id="u-gloss-list" class="u-list"></div></section>
+<section id="documentation" class="u-page" hidden><header class="u-head"><div><h1 id="documentation-title" tabindex="-1">Documentation</h1><p>How to use this virtual learning laboratory.</p></div></header><div class="u-panel u-stack"><h2>Learning and experiments</h2><p>Follow all 16 learning scenes, or use the nine-stage Studio. Transfer your lesson configuration to Sandbox, modify routes and save your experiment to the Notebook.</p><h2>Educational scope</h2><p>Textbook RSA uses tiny primes and is deliberately unsuitable for protecting real data. The virtual topology models explicit message routes and observation links. The PKI demonstration uses local ECDSA signatures with a classroom date.</p><h2>Physical integration</h2><p>The virtual adapter executes local experiments. Physical execution remains unavailable pending device specifications.</p></div></section>
+<section id="settings" class="u-page" hidden><header class="u-head"><div><h1 id="settings-title" tabindex="-1">Settings</h1><p>Local preferences and learning progress.</p></div></header><div class="u-panel u-stack"><button data-u="theme">Switch light / dark theme</button><button data-action="reset">Reset lesson progress</button><p id="u-storage-status" role="status"></p></div></section>
+<section id="pki" class="u-page" hidden><header class="u-head"><div><h1 id="pki-title" tabindex="-1">PKI and certificate trust</h1><p>Educational certificate-like records signed with ECDSA P-256.</p></div><button data-view="lab" data-lesson="12">Open PKI lessons</button></header><div class="u-grid"><div class="u-panel u-stack"><h2>Root → intermediate → Bob</h2><p>The local authority signs a record binding Bob's textbook RSA public key. Verification checks identity, key binding, issuer, dates and cryptographic signatures.</p><label class="u-field">Scenario<select id="u-pki-case"><option value="normal">Trusted chain</option><option value="expired">Expired certificate</option><option value="future">Future validity</option><option value="untrusted">Untrusted issuer</option><option value="edited">Modified signed record</option><option value="substituted">Presented key mismatch</option></select></label><label class="u-field">Classroom verification date<input id="u-pki-date" type="date" value="2026-12-18"></label><button class="primary" data-u="verify-pki">Generate and verify chain</button><p id="u-pki-status" role="status">Ready to verify using Web Crypto.</p><pre id="u-pki-result" class="u-report"></pre></div><div class="u-panel"><h2>Scope</h2><p>This is an educational trust demonstration outside browser X.509 validation.</p><p>RSA parameters come from Experiment Studio.</p></div></div></section>
+
+</main>
+<dialog id="u-command" class="u-search" aria-labelledby="u-search-title"><div class="u-controls"><h2 id="u-search-title">Search CipherLab</h2><button id="u-search-close" aria-label="Close search">Close</button></div><label class="u-field">Search pages, lessons, concepts and presets<input id="u-query" type="search" autocomplete="off"></label><div id="u-search-results" role="listbox" aria-label="Search results"></div></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset experiment?</h2><p>This clears your calculations, answers, and lesson progress for this session.</p><form method="dialog"><button value="cancel" autofocus>Cancel</button><button class="primary" value="reset">Reset experiment</button></form></dialog>
