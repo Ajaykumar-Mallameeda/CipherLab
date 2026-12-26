@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ThemeButton } from "@/components/theme-button";
-import { DomainVisual } from "@/components/domain-visuals";
+import { LandingRsaDemo } from "@/components/landing-rsa-demo";
 
 export default function Home() {
   return (
@@ -35,34 +35,10 @@ export default function Home() {
                 </Link>
               </div>
               <p className="p1f-meta">
-                16 guided lessons · Interactive experiments · Domain-isolated
-                workspaces
+                16 guided RSA scenes · Cryptography available
               </p>
             </div>
-            <figure
-              className="p1f-visual-stage"
-              aria-label="Interactive Cryptography communication preview"
-            >
-              <div className="p1f-visual-svg-wrap">
-                <DomainVisual slug="cryptography" />
-              </div>
-              <figcaption className="p1f-visual-meta">
-                <h2 className="p1f-visual-title">Cryptography Lab</h2>
-                <p className="p1f-visual-desc">
-                  Generate RSA keys, exchange encrypted messages, compare
-                  tampered transmissions, and verify certificate chains in real
-                  time.
-                </p>
-                <div className="p1f-visual-foot">
-                  <span className="p1f-pill available">
-                    Available workspace
-                  </span>
-                  <span className="p1f-progress-line">
-                    Virtual execution · No hardware required
-                  </span>
-                </div>
-              </figcaption>
-            </figure>
+            <LandingRsaDemo />
           </section>
 
           <section className="p1f-steps" aria-label="How CipherLab works">
@@ -86,8 +62,8 @@ export default function Home() {
               <span className="p1f-step-num">03 / VERIFY</span>
               <h2>Isolated domain progress</h2>
               <p>
-                Enter dedicated workspaces per cybersecurity discipline while
-                your progress stays securely tied to your account.
+                Review your Cryptography work and pick up where you left off.
+                Additional domain workspaces are planned.
               </p>
             </article>
           </section>

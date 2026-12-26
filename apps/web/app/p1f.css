@@ -522,3 +522,21 @@ html[data-theme="dark"] .p1f-google-btn {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.p1f-rsa-demo {
+  --ink: #edf6e6;
+  --body: #d9ead1;
+  --paper: #182d10;
+  --soft: #102707;
+  --border: #769060;
+  --focus: #b3ef90;
+  --workbench-fg: var(--ink);
+  --workbench-muted: var(--body);
+  --workbench-bad: #ffb4aa;
+}
+.p1f-rsa-demo .p1f-visual-svg-wrap { min-height: 110px; }
+.p1f-rsa-demo .p1f-visual-svg-wrap svg { max-height: 165px; }
+.p1f-demo-fields { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+.p1f-demo-fields > .stack { flex: 1 1 9rem; min-width: 0; }
+.p1f-demo-fields input { width: 100%; }
+.p1f-demo-fields button { min-height: 44px; }
+.p1f-rsa-demo .workbench-result { margin-block: 0 .55rem; }
