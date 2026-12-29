@@ -15,6 +15,7 @@ from app.auth import router as auth_router
 from app.core import settings
 from app.database import Category, Domain, Lesson, LessonProgress, Module, utcnow
 from app.schemas import (
+    AssessmentAttempt,
     CategoryMetadata,
     DomainMetadata,
     ErrorResponse,
@@ -179,10 +180,53 @@ def update_progress(lesson_id: UUID, update: ProgressUpdate, db: DB, user: Curre
         .values(**data)
         .on_conflict_do_update(
             index_elements=[LessonProgress.user_id, LessonProgress.lesson_id],
-            set_={"status": update.status, "updated_at": data["updated_at"]},
+            set_={
+                "status": update.status,
+                "updated_at": data["updated_at"],
+                **({"assessment_score": None} if update.status == "started" else {}),
+            },
         )
     )
     db.execute(statement)
+    db.commit()
+    return db.get(LessonProgress, (user.id, lesson_id))
+
+
+@api.post(
+    "/progress/{lesson_id}/assessment",
+    response_model=Progress,
+    dependencies=[Depends(origin_check)],
+)
+def assess(lesson_id: UUID, attempt: AssessmentAttempt, db: DB, user: CurrentUser):
+    lesson = db.scalar(
+        select(Lesson)
+        .join(Module)
+        .where(Lesson.id == lesson_id, Lesson.slug == "assessment", Module.slug == "rsa")
+    )
+    if lesson is None:
+        raise HTTPException(404, "Assessment not found")
+    score = sum(
+        answer == expected for answer, expected in zip(attempt.answers, (0, 2, 1), strict=True)
+    )
+    data = {
+        "user_id": user.id,
+        "lesson_id": lesson_id,
+        "status": "reviewed",
+        "updated_at": utcnow(),
+        "assessment_score": score,
+    }
+    db.execute(
+        insert(LessonProgress)
+        .values(**data)
+        .on_conflict_do_update(
+            index_elements=[LessonProgress.user_id, LessonProgress.lesson_id],
+            set_={
+                "status": "reviewed",
+                "updated_at": data["updated_at"],
+                "assessment_score": score,
+            },
+        )
+    )
     db.commit()
     return db.get(LessonProgress, (user.id, lesson_id))
 

@@ -11,3 +11,10 @@
 | Docker Compose, installed Docker Desktop | Started the existing local engine and built the source under the distinct Compose project `cipherlab-p1x`, with loopback web on port 3200 and a dedicated PostgreSQL volume. | Containers for the web, API and database passed health checks. Migrations and catalog seed completed in the new audit database. Existing project data was outside this startup. |
 
 Chrome DevTools profiling is operational through CDP. Impeccable’s motion workflow was read and its state, lifecycle and reduced-motion criteria informed the audit. The primary motion capture used Playwright and CDP. No separate motion plugin execution or Superpowers verification is claimed. The default command and Node REPL sandbox reported `helper_unknown_error: setup refresh had errors`. Approved narrow shell calls and the Playwright runtime were used for local verification.
+
+## Reconstruction use
+
+- REA reran the supported development sign-in and workspace entry on the reconstructed shell, verifying that its header and dashboard appeared under the persistent layout. The original's recorded viewport and CSS measurements drove the shell reconstruction.
+- Read Impeccable’s craft floor before editing. The installed hook scanned the changed frontend source and the local detector was run separately across edited workspaces. The independent motion review used a fresh delegated reviewer through the host, since this session has no selector for Impeccable’s named reviewer. [Final source scan](../verification/p1x/reconstructed/impeccable-reconstruction.json)
+- Unslop's visual review informed the original-sized dashboard and converter, rail density, and the grouping of transport and workbench controls. The prototype's tinted surfaces and heavy display heading remain intentional.
+- The design-system workflow tracked measured values and preserved semantic tokens, self-hosted fonts, and motion preference. Screenshots were inspected in Chrome during the iteration. [Reconstructed verification](../verification/p1x/reconstructed/)

@@ -3,7 +3,9 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 
-const root = "docs/verification/p1x/baseline";
+const root = process.argv.includes("--reconstructed")
+  ? "docs/verification/p1x/reconstructed/journey"
+  : "docs/verification/p1x/baseline";
 const review = root + "/review";
 await mkdir(review, { recursive: true });
 const names = (await readdir(root + "/comparisons")).filter((name) => name.endsWith(".png"));

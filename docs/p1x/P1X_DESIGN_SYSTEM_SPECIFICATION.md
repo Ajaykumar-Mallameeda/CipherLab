@@ -19,3 +19,5 @@ Extracted from the approved HTML and initial Chrome baseline. Implementation sta
 | Motion | Preserve explicit progress, transient packet states, replay, interruption and equivalent feedback with reduced motion. Use original durations where verified in matching states. |
 
 Use the existing semantic tokens for shared surfaces and introduce component-level values only when they describe a real prototype role. The paired screenshot and computed style baselines are named per state. [Baseline measurements](../verification/p1x/baseline/measurements.json)
+
+The reconstruction uses those shared values for the rail, content toolbar, dashboard tracks, converter focus, command search palette, guidance SVG geometry and workbench layouts. The fixed rail becomes an independent mobile drawer and the guided instrument can scroll within the canvas on narrow screens. The wide header keeps the current application's sign-out action. [Rendered measurements](../verification/p1x/reconstructed/shell-dashboard/measurements.json)

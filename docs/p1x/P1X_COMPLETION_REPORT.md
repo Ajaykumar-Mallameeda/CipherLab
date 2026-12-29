@@ -1,10 +1,12 @@
 # P1-X owner review status
 
-**Baseline evidence available. P1-X remains in progress.**
+**Reconstruction available for interim review. P1-X engineering acceptance remains open.**
 
-The immutable Wise Unified prototype matches its specified size and SHA-256. The authenticated pre-P1-X application was built from the existing working tree and is available at [localhost:3200](http://localhost:3200). The owner-facing reconstruction review remains pending. Stage 1 artifacts and the initial architecture and component audit are in the [progress tracker](P1X_PROGRESS.md).
+The immutable Wise Unified prototype matches its specified size and SHA-256. The reconstructed authenticated application is available at [localhost:3200](http://localhost:3200).
 
-The stage gate remains open for complete control-level comparison, broader motion and accessibility evidence, and full Playground acceptance. Verification concentrated on standard educational computation and defensive checks. Implementation, performance acceptance, final parity scoring and full post-change regression are pending.
+The implementation restores the measured rail, toolbar and converter, three guided SVG instruments, original Studio packet timing and the three-column topology workbench. The Playground comparison uses the existing computed results. Topology challenge completion is saved locally per signed-in account. Notebook and PKI use their existing storage and verification boundaries. The dashboard and sidebar share one progress request, and a curriculum registry outage leaves the converter usable.
+
+Full acceptance remains open for every-control comparison, broader motion and assistive-technology coverage, and full Playground verification. Playback was tested with standard educational computations and defensive validation cases. Hardware remains unavailable pending integration specifications. The owner has not given final visual acceptance.
 
 ## Review the baseline
 
@@ -13,4 +15,4 @@ The stage gate remains open for complete control-level comparison, broader motio
 3. Follow the guided lessons, Studio, Playground, Sandbox, Challenges, Notebook, PKI and resources in that order. Use the default educational RSA example with primes 61 and 53, public exponent 17 and plaintext 65. Inspect Stage 7 transmission separately from the final certificate check.
 4. Compare **Teach** and **Theme**, and inspect the mobile navigation at 390 × 844 in existing captures.
 
-The starting Git checkpoint is `4fa38c8`. The running pre-P1-X build also includes the observed pre-existing P1-R working-tree changes. The evidence was generated against a distinct local Compose database, so learner progress may reflect audit activity. [Visual baseline](P1X_VISUAL_PARITY_REPORT.md) · [Component recovery options](P1X_COMPONENT_RECOVERY_PLAN.md)
+The pre-reconstruction evidence checkpoint is `5bd7b9b`. The complete local source snapshot is on `p1x-verified`, including the P1-R source dependencies required to build it. The original working branch and staging area were preserved. Verification uses a distinct local Compose database, so learner progress may reflect audit activity. [Visual comparison](P1X_VISUAL_PARITY_REPORT.md) · [Regression results](P1X_REGRESSION_REPORT.md) · [Progress tracker](P1X_PROGRESS.md)

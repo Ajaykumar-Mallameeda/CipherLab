@@ -15,4 +15,20 @@ These runs validate the pre-P1-X application from the existing P1-R working tree
 | `node docs/verification/p1x/render-baseline-review.mjs` | Generated contact sheets, recording frames and four unmasked baseline image differences. |
 | `Get-FileHash -LiteralPath template-03-Wise-Unified.html` | Both checks match SHA-256 `83a91ddd5141b6335ca954bddc73a05adc54fe6592b2dbf9aebcf97608aa28b7`; file size 313787 bytes. |
 
-The frontend suite was filtered. Full-suite, post-reconstruction, and complete cross-workspace performance and accessibility acceptance checks remain open. [Progress tracker](P1X_PROGRESS.md)
+The baseline frontend suite was filtered. The reconstruction run below used the full existing test suite.
+
+## Post-reconstruction
+
+| Check | Observed result |
+|---|---|
+| Production Compose build and web readiness | Passed against the isolated local stack. |
+| Full existing frontend suite | 42 passed in eight files. |
+| PostgreSQL-backed API tests | 7 passed. The two existing dependency deprecation warnings remain. |
+| Existing Chrome regressions | 2 passed, including protected-route sign-in and database-backed lesson progress. |
+| Static verification | ESLint, TypeScript, Prettier and Ruff passed. The dependency scan returned zero known npm vulnerabilities. |
+| Matched journey | 94 paired states with a clean harness run, including all 16 lesson scenes and nine Studio stages. |
+| Focused Studio transport | Pause, resume, reset, reduced motion, Notebook save and Sandbox handoff passed. |
+| Focused supporting workflows | Sandbox drag and keyboard placement, persisted topology completion, Notebook duplicate-safe import and restore, PKI verification dates, one progress request and local feedback during a curriculum API failure passed. |
+| Accessibility | 33 automated scope-limited axe runs across 11 surfaces. The final sweep returned zero automatic violations and zero document overflow. Manual review flags remain. |
+
+The build and test results establish regression and baseline interaction coverage. Complete visual, device, assistive-technology and resilience acceptance remains open. [Progress tracker](P1X_PROGRESS.md)

@@ -1,0 +1,8 @@
+{
+  "sandboxPlacement": true,
+  "topologyCompletion": true,
+  "notebookRoundTrip": true,
+  "certificateDates": true,
+  "progressRequests": 1,
+  "curriculumFailurePreservesPreview": true
+}
